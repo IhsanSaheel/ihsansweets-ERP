@@ -148,7 +148,7 @@ export function PeopleWorkspace({orgId,userId,role,rows,onRefresh}:Props){
   try{
    const employeeId=String(p.user_id||p.employee_code||"");if(!employeeId){w.close();setNotice("This employee has no permanent ID.");return;}
    const qr=await QRCode.toDataURL("EMPLOYEE:"+String(p.employee_code||employeeId)+"|"+employeeId,{width:320,margin:1,errorCorrectionLevel:"H"});
-   const logo="/ihsan-sweets-logo.webp";
+   const logo=window.location.origin+"/ihsan-sweets-logo.webp";
    const safe=(v:any)=>String(v??"—").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
    const name=safe(p.full_name||"Employee"),code=safe(p.employee_code||"—"),phone=safe(p.phone||"—"),email=safe(p.email||"—"),designation=safe(p.designation||"Staff");
    const branchNames=(Array.isArray(membership?.branch_ids)?membership.branch_ids:[]).map((id:any)=>branches.find((b:any)=>String(b.id)===String(id))?.name).filter(Boolean);
