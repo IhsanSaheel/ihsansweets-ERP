@@ -4,7 +4,6 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
 
-const LOGO = "https://njzhtxrmrqhuxhytxaay.supabase.co/storage/v1/object/public/etihad-branding/d343ea3c-6c19-48f8-bf06-d47f883debcb/logo.png?v=1795698484241";
 
 export default function ResetPasswordPage() {
   const supabase = getSupabase();
@@ -49,8 +48,11 @@ export default function ResetPasswordPage() {
   return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"linear-gradient(145deg,#f4f6f1,#e9eee7)",fontFamily:"Arial,sans-serif",color:"#18352b"}}>
     <section style={{width:"100%",maxWidth:440,background:"#fff",border:"1px solid #e1e8df",borderRadius:22,padding:32,boxShadow:"0 18px 55px rgba(19,54,39,.10)"}}>
       <div style={{textAlign:"center",marginBottom:24}}>
-        <img src={LOGO} alt="Etihad Prime Supplies" style={{width:170,height:86,objectFit:"contain",margin:"0 auto 12px"}}/>
-        <div style={{fontSize:11,fontWeight:800,letterSpacing:2,color:"#a47b31"}}>ETIHAD PRIME SUPPLIES</div>
+        <div aria-label="Ihsan Sweets & Supplies" style={{display:"inline-flex",flexDirection:"column",alignItems:"center",justifyContent:"center",margin:"0 auto 12px",padding:"12px 22px",border:"2px solid #b88a32",borderRadius:18,background:"linear-gradient(145deg,#171717,#302719)",boxShadow:"0 8px 24px rgba(0,0,0,.12)"}}>
+          <span style={{fontSize:34,fontWeight:900,letterSpacing:-1.5,lineHeight:1,color:"#e8bd58",textShadow:"0 2px 3px #000"}}>Ihsan</span>
+          <span style={{fontSize:13,fontWeight:800,letterSpacing:1.1,color:"#fff",marginTop:5}}>SWEETS <span style={{color:"#e8bd58"}}>&amp;</span> SUPPLIES</span>
+        </div>
+        <div style={{fontSize:11,fontWeight:800,letterSpacing:2,color:"#a47b31"}}>IHSAN SWEETS & SUPPLIES</div>
         <h1 style={{fontSize:26,margin:"10px 0 8px",color:"#18352b"}}>Create a new password</h1>
         <p style={{fontSize:14,lineHeight:1.6,color:"#66756c",margin:0}}>Secure your account with a new password.</p>
       </div>
@@ -60,7 +62,7 @@ export default function ResetPasswordPage() {
         <button disabled={busy} type="submit" style={{border:0,borderRadius:11,padding:14,background:"#174b37",color:"#fff",fontWeight:800,fontSize:15,cursor:"pointer",opacity:busy?.7:1}}>{busy?"Updating password…":"Update password"}</button>
         {message&&<p role="status" style={{fontSize:13,lineHeight:1.5,color:message.includes("successfully")?"#23734e":"#a33b35",margin:0}}>{message}</p>}
       </form>}
-      <p style={{textAlign:"center",fontSize:11,color:"#87938b",margin:"24px 0 0"}}>Secure account access · Etihad Prime Supplies</p>
+      <p style={{textAlign:"center",fontSize:11,color:"#87938b",margin:"24px 0 0"}}>Sweetness in Every Moment · Ihsan Sweets & Supplies</p>
     </section>
   </main>;
 }
