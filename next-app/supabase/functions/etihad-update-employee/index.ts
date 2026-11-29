@@ -16,6 +16,8 @@ Deno.serve(async(req:Request)=>{
  const body=await req.json().catch(()=>null);if(!body)return reply(400,{error:"Invalid request body."});
  const {org_id,user_id,full_name,employee_code,email,phone,designation,base_salary}=body;
  if(!org_id||!user_id||!String(full_name||"").trim()||!String(employee_code||"").trim()||!String(email||"").trim())return reply(400,{error:"Employee name, code and email are required."});
+ const requestedPassword=typeof body.password==="string"?body.password:"";
+ if(requestedPassword&&requestedPassword.length<12)return reply(400,{error:"New employee password must be at least 12 characters."});
  const normalizedEmail=String(email).trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail))return reply(400,{error:"Enter a valid email address."});
  const salary=Number(base_salary);if(!Number.isFinite(salary)||salary<0)return reply(400,{error:"Enter a valid non-negative salary."});
@@ -64,6 +66,9 @@ Deno.serve(async(req:Request)=>{
   if(emailChanged&&oldEmail)await admin.auth.admin.updateUserById(user_id,{email:oldEmail,email_confirm:true});
   return reply(400,{error:"Employee profile could not be updated; access settings and email change were rolled back. "+updateProfileError.message});
  }
- if(!emailChanged)await admin.auth.admin.updateUserById(user_id,{user_metadata:{...(authUser.user.user_metadata||{}),full_name:String(full_name).trim()}});
- return reply(200,{success:true,email_changed:emailChanged,email:normalizedEmail,role:String(body.role),branch_ids:uniqueBranches,permissions:cleanPermissions,message:"Employee profile, login account and access settings updated."});
+ const authUpdate:Record<string,unknown>={user_metadata:{...(authUser.user.user_metadata||{}),full_name:String(full_name).trim()}};
+ if(requestedPassword)authUpdate.password=requestedPassword;
+ const {error:authUpdateError}=await admin.auth.admin.updateUserById(user_id,authUpdate);
+ if(authUpdateError)return reply(400,{error:"Employee details were saved, but the login password could not be updated: "+authUpdateError.message});
+ return reply(200,{success:true,password_changed:!!requestedPassword,email_changed:emailChanged,email:normalizedEmail,role:String(body.role),branch_ids:uniqueBranches,permissions:cleanPermissions,message:"Employee profile, login password and access settings updated."});
 });
