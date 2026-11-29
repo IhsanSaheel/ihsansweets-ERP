@@ -1154,7 +1154,7 @@ export function ProductManager({ orgId, userId, role, branchIds, rows, allRows, 
   if(supplierQty>0){
    const paid=Number(editorAmountPaid);
    const dateParts=editorPurchaseDate.split("-").map(Number);const parsedDate=dateParts.length===3?new Date(Date.UTC(dateParts[0],dateParts[1]-1,dateParts[2])):null;
-   const dateOk=/^\\d{4}-\\d{2}-\\d{2}$/.test(editorPurchaseDate)&&!!parsedDate&&!Number.isNaN(parsedDate.getTime())&&parsedDate.getUTCFullYear()===dateParts[0]&&parsedDate.getUTCMonth()===dateParts[1]-1&&parsedDate.getUTCDate()===dateParts[2];
+   const dateOk=/^\d{4}-\d{2}-\d{2}$/.test(editorPurchaseDate)&&!!parsedDate&&!Number.isNaN(parsedDate.getTime())&&parsedDate.getUTCFullYear()===dateParts[0]&&parsedDate.getUTCMonth()===dateParts[1]-1&&parsedDate.getUTCDate()===dateParts[2];
    if(!(supplierCostValue>0)){setError("Supplier cost must be greater than zero when receiving stock as a purchase.");setBusy(false);return;}
    if(!dateOk){setError("Enter a valid purchase date.");setBusy(false);return;}
    if(!Number.isFinite(paid)||paid<0||paid>supplierTotal+0.000001){setError("Amount paid must be between Rs 0 and "+cash(supplierTotal)+".");setBusy(false);return;}
