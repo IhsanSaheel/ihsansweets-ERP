@@ -1,0 +1,46 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
+const reply=(status:number,body:Record<string,unknown>)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
+Deno.serve(async(req:Request)=>{
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
+ if(req.method!=="POST")return reply(405,{error:"Method not allowed"});
+ const token=(req.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");
+ if(!token)return reply(401,{error:"Sign in as the business owner first."});
+ const url=Deno.env.get("SUPABASE_URL"),serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ if(!url||!serviceKey)return reply(500,{error:"Employee account editing is not configured."});
+ const admin=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data:authData,error:authError}=await admin.auth.getUser(token);
+ if(authError||!authData.user)return reply(401,{error:"Your session is invalid or expired. Sign in again."});
+ const body=await req.json().catch(()=>null);if(!body)return reply(400,{error:"Invalid request body."});
+ const {org_id,user_id,full_name,employee_code,email,phone,designation,base_salary}=body;
+ if(!org_id||!user_id||!String(full_name||"").trim()||!String(employee_code||"").trim()||!String(email||"").trim())return reply(400,{error:"Employee name, code and email are required."});
+ const normalizedEmail=String(email).trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail))return reply(400,{error:"Enter a valid email address."});
+ const salary=Number(base_salary);if(!Number.isFinite(salary)||salary<0)return reply(400,{error:"Enter a valid non-negative salary."});
+ if(String(employee_code).trim().length<2||String(employee_code).trim().length>40)return reply(400,{error:"Employee code must be between 2 and 40 characters."});
+ const {data:owner,error:ownerError}=await admin.from("etihad_memberships").select("role,active").eq("org_id",org_id).eq("user_id",authData.user.id).maybeSingle();
+ if(ownerError||!owner?.active||owner.role!=="owner")return reply(403,{error:"Only the active business owner can edit employee accounts."});
+ const {data:profile,error:profileError}=await admin.from("etihad_employee_profiles").select("user_id,full_name,employee_code,email").eq("org_id",org_id).eq("user_id",user_id).maybeSingle();
+ if(profileError||!profile)return reply(404,{error:"Employee profile not found in this business."});
+ if(user_id===authData.user.id)return reply(400,{error:"Use your own account settings to change your owner login details."});
+ const {data:duplicate,error:duplicateError}=await admin.from("etihad_employee_profiles").select("user_id").eq("org_id",org_id).eq("employee_code",String(employee_code).trim()).neq("user_id",user_id).limit(1);
+ if(duplicateError)return reply(400,{error:"Could not verify employee code uniqueness."});
+ if(duplicate?.length)return reply(409,{error:"That employee code is already used by another employee."});
+ const {data:authUser,error:getUserError}=await admin.auth.admin.getUserById(user_id);
+ if(getUserError||!authUser.user)return reply(404,{error:"Employee login account was not found."});
+ const oldEmail=authUser.user.email||profile.email||"";
+ const emailChanged=oldEmail.toLowerCase()!==normalizedEmail;
+ if(emailChanged){
+  const {error:updateAuthError}=await admin.auth.admin.updateUserById(user_id,{email:normalizedEmail,email_confirm:true,user_metadata:{...(authUser.user.user_metadata||{}),full_name:String(full_name).trim()}});
+  if(updateAuthError)return reply(400,{error:"Login email could not be changed: "+updateAuthError.message});
+ }
+ const {error:updateProfileError}=await admin.from("etihad_employee_profiles").update({full_name:String(full_name).trim(),employee_code:String(employee_code).trim(),email:normalizedEmail,phone:String(phone||"").trim(),designation:String(designation||"").trim(),base_salary:salary,updated_at:new Date().toISOString()}).eq("org_id",org_id).eq("user_id",user_id);
+ if(updateProfileError){
+  if(emailChanged&&oldEmail)await admin.auth.admin.updateUserById(user_id,{email:oldEmail,email_confirm:true});
+  return reply(400,{error:"Employee profile could not be updated; any email change was rolled back. "+updateProfileError.message});
+ }
+ if(!emailChanged)await admin.auth.admin.updateUserById(user_id,{user_metadata:{...(authUser.user.user_metadata||{}),full_name:String(full_name).trim()}});
+ return reply(200,{success:true,email_changed:emailChanged,email:normalizedEmail,message:"Employee profile and login account updated."});
+});
