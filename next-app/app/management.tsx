@@ -68,7 +68,7 @@ export function PeopleWorkspace({orgId,userId,role,rows,onRefresh}:Props){
   if(!owner||!editingEmployee)return;
   const normalizedEmail=editEmail.trim().toLowerCase();
   if(!editName.trim()||!editCode.trim()||!normalizedEmail){setNotice("Employee name, code and email are required.");return;}
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail)){setNotice("Enter a valid employee email address.");return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)){setNotice("Enter a valid employee email address.");return;}
   if(editCode.trim().length<2||editCode.trim().length>40){setNotice("Employee code must be between 2 and 40 characters.");return;}
   const salaryValue=Number(editSalary);if(!Number.isFinite(salaryValue)||salaryValue<0){setNotice("Enter a valid base salary.");return;}
   setBusy(true);setNotice("");
