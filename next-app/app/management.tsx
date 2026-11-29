@@ -37,9 +37,10 @@ export function PeopleWorkspace({orgId,userId,role,rows,onRefresh}:Props){
    db.from("etihad_payroll").select("*").eq("org_id",orgId).order("period_month",{ascending:false}).limit(200),
    db.from("etihad_employee_documents").select("*").eq("org_id",orgId).order("created_at",{ascending:false}).limit(200),
    db.from("etihad_performance_reviews").select("*").eq("org_id",orgId).order("period_end",{ascending:false}).limit(200),
-   db.from("etihad_records").select("record_id,data").eq("org_id",orgId).eq("collection","mberp_branches")
+   db.from("etihad_records").select("record_id,data").eq("org_id",orgId).eq("collection","mberp_branches"),
+   db.from("etihad_memberships").select("user_id,role,branch_ids,permissions,active").eq("org_id",orgId)
   ]);
-  if(p.error||a.error||l.error||py.error||d.error||r.error){setNotice("Some HR records could not be loaded. Your account's database permissions control which records are visible.");}
+  if(p.error||a.error||l.error||py.error||d.error||r.error||b.error||m.error){setNotice("Some employee access or HR records could not be loaded. Your account's database permissions control which records are visible.");}
   setProfiles(p.data||[]);setEmployeeMemberships(m.data||[]);setAttendance(a.data||[]);setLeaves(l.data||[]);setPayroll(py.data||[]);setDocuments(d.data||[]);setReviews(r.data||[]);setBranches((b.data||[]).filter((x:any)=>x.data?.active!==false).map((x:any)=>({...x.data,id:x.record_id})));
  }
  useEffect(()=>{void load();},[orgId,userId]);
