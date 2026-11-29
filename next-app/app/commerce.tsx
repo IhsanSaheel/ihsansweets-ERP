@@ -163,11 +163,11 @@ export function SupplierWorkspace({orgId,userId,role,rows,onSaved}:Props){
   setLegacyPurchaseBusyId(key);setMessage("");
   try{
    const {data,error}=await db.rpc("etihad_create_bulk_import_purchase",{p_org_id:orgId,p_branch_id:branchId,p_purchase:purchase,p_paid:paid,p_method:method});
-   if(error||!data?.success){setMessage("Historical purchase not confirmed for "+String(product.name||"product")+": "+(error?.message||data?.message||"Please refresh and retry. No stock should be changed."));setLegacyPurchaseBusyId("");return;}
+   if(error||!data?.success){setMessage("Historical purchase not confirmed for "+String(product.name||"product")+": "+(error?.message||data?.message||"Please refresh and retry. No stock should be changed."));setLegacyPurchaseBusyId("");return false;}
    setMessage((data.alreadyRecorded?"Historical purchase was already recorded.":"Historical purchase recorded for ")+String(product.name||"product")+". "+money(total)+" · Paid "+money(paid)+" · Due "+money(Math.max(0,total-paid))+". Stock unchanged.");
    setLegacyPurchaseDrafts(prev=>({...prev,[key]:{...draft,qty:String(qty),date,paid:String(paid),invoiceNo:String(draft.invoiceNo||"")}}));
-   setLegacyPurchaseBusyId("");onSaved();
-  }catch(e){setMessage("Connection interrupted while recording "+String(product.name||"product")+". Check Supplier Account before retrying; the stable reference prevents duplicate stock.");setLegacyPurchaseBusyId("");}
+   setLegacyPurchaseBusyId("");if(notify)onSaved();return true;
+  }catch(e){setMessage("Connection interrupted while recording "+String(product.name||"product")+". Check Supplier Account before retrying; the stable reference prevents duplicate stock.");setLegacyPurchaseBusyId("");return false;}
  }
  const filtered=suppliers.filter(s=>(s.name+" "+s.phone+" "+s.address).toLowerCase().includes(search.toLowerCase()));const currentSupplier=suppliers.find(s=>String(s.id)===selectedSupplier);
  async function verifySelectedLegacyPurchases(){
