@@ -1510,3 +1510,40 @@ table td,table th{border-color:#eee9df}
  .supplier-legacy-actions .primary-btn{width:100%}
 }
 @media(max-width:420px){.supplier-legacy-fields{grid-template-columns:minmax(0,1fr)}.supplier-legacy-product{align-items:flex-start}.supplier-legacy-stock,.supplier-legacy-cost{width:100%}}
+
+/* Mobile-first inventory and restock registers: wide desktop tables become readable cards. */
+@media (max-width: 760px) {
+  .responsive-product-table,.responsive-purchase-table{overflow:visible!important;border:0!important;background:transparent!important}
+  .responsive-product-table table,.responsive-purchase-table table{display:block;width:100%!important;min-width:0!important;border:0!important;border-collapse:separate!important;border-spacing:0 10px!important}
+  .responsive-product-table thead,.responsive-purchase-table thead{display:none!important}
+  .responsive-product-table tbody,.responsive-purchase-table tbody{display:grid;gap:10px}
+  .responsive-product-table tbody tr,.responsive-purchase-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:12px 14px;border:1px solid var(--border,#e5eaf0);border-radius:13px;background:var(--panel,#fff);box-shadow:0 2px 8px rgba(16,24,40,.045);min-width:0}
+  .responsive-product-table tbody td,.responsive-purchase-table tbody td{display:flex!important;flex-direction:column;justify-content:flex-start;gap:4px;min-width:0;padding:9px 0!important;border:0!important;border-bottom:1px solid var(--border,#edf0f4)!important;overflow-wrap:anywhere;white-space:normal!important;font-size:13px;line-height:1.35}
+  .responsive-product-table tbody td::before,.responsive-purchase-table tbody td::before{color:var(--muted,#667085);font-size:10px;font-weight:700;letter-spacing:.055em;line-height:1.2}
+  .responsive-product-table tbody td:nth-child(1),.responsive-purchase-table tbody td:nth-child(1){grid-column:1/-1;font-size:15px;font-weight:700;border-bottom:1px solid var(--border,#e5eaf0)!important}
+  .responsive-product-table tbody td:nth-child(1)::before{content:"PRODUCT"}
+  .responsive-product-table tbody td:nth-child(2)::before{content:"SKU / BARCODE"}
+  .responsive-product-table tbody td:nth-child(3)::before{content:"CATEGORY"}
+  .responsive-product-table tbody td:nth-child(4)::before{content:"UNIT"}
+  .responsive-product-table tbody td:nth-child(5)::before{content:"BRANCH"}
+  .responsive-product-table tbody td:nth-child(6)::before{content:"STOCK"}
+  .responsive-product-table tbody td:nth-child(7)::before{content:"COST"}
+  .responsive-product-table tbody td:nth-child(8)::before{content:"RETAILER PRICE"}
+  .responsive-product-table tbody td:nth-child(9)::before{content:"SALESMAN PRICE"}
+  .responsive-product-table tbody td:nth-child(10)::before{content:"NOTE / OBSERVATION"}
+  .responsive-product-table tbody td:nth-child(11){grid-column:1/-1;border-bottom:0!important;padding-top:12px!important}
+  .responsive-product-table tbody td:nth-child(11)::before{content:"ACTIONS"}
+  .responsive-purchase-table tbody td:nth-child(1)::before{content:"DATE / INVOICE"}
+  .responsive-purchase-table tbody td:nth-child(2)::before{content:"PRODUCT"}
+  .responsive-purchase-table tbody td:nth-child(3)::before{content:"SUPPLIER"}
+  .responsive-purchase-table tbody td:nth-child(4)::before{content:"BRANCH"}
+  .responsive-purchase-table tbody td:nth-child(5)::before{content:"QUANTITY"}
+  .responsive-purchase-table tbody td:nth-child(6)::before{content:"SUBTOTAL"}
+  .responsive-purchase-table tbody td:nth-child(7)::before{content:"GST"}
+  .responsive-purchase-table tbody td:nth-child(8)::before{content:"TOTAL"}
+  .responsive-purchase-table tbody td:nth-child(9)::before{content:"PAID"}
+  .responsive-purchase-table tbody td:nth-child(10)::before{content:"BALANCE"}
+  .responsive-purchase-table tbody td:nth-child(11){grid-column:1/-1;border-bottom:0!important;padding-top:12px!important}
+  .responsive-purchase-table tbody td:nth-child(11)::before{content:"ACTIONS"}
+  .responsive-product-table tbody td:nth-child(11) button,.responsive-purchase-table tbody td:nth-child(11) button{min-height:38px;margin:3px 6px 3px 0;padding:7px 10px;border:1px solid var(--border,#d0d5dd);border-radius:8px;background:var(--panel,#fff)}
+}
