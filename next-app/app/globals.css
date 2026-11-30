@@ -2401,3 +2401,20 @@ label{color:#52637a}
    font-size:11px!important;
  }
 }
+
+
+/* Final responsive polish: keep scrolling at page level and use the approved navy brand sidebar. */
+:root{--navy:#14243b;--navy2:#1d3452}
+.sidebar{background:#14243b!important}
+.sidebar .nav-item.active{background:linear-gradient(90deg,#c8a96a2b,#c8a96a0d)!important;color:#f3dfb2!important}
+@media(max-width:760px){
+  .sidebar{background:#14243b!important}
+  .page-content .table-wrap{overflow:visible!important;max-width:100%!important}
+  .page-content .pos-products{max-height:none!important;height:auto!important;overflow:visible!important}
+  .page-content .bill-items{max-height:none!important;height:auto!important;overflow:visible!important}
+  .page-content .pos-category-bar{flex-wrap:wrap!important;overflow:visible!important;padding-bottom:0!important}
+  .page-content .pos-category-bar>button{white-space:normal!important}
+}
+@media(min-width:761px){
+  .page-content .table-wrap{overflow:visible!important;max-width:100%!important}
+}
