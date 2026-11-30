@@ -1,6 +1,6 @@
-const CACHE = "etihad-prime-shell-v23";
+const CACHE = "ihsan-sweets-shell-v24";
 const OFFLINE = "/offline";
-const SHELL = ["/", OFFLINE, "/icon.svg", "/brand-logo.svg", "/receipt-logo.svg", "/manifest.webmanifest"];
+const SHELL = ["/", OFFLINE, "/icon.svg", "/brand-logo.svg", "/receipt-logo.svg", "/ihsan-sweets-logo.webp", "/manifest.webmanifest"];
 
 function cacheKey(input) {
   const url = new URL(typeof input === "string" ? input : input.url, self.location.origin);
@@ -49,7 +49,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    // This origin is dedicated to Etihad Prime Supplies. Remove every older
+    // This origin is dedicated to Ihsan Sweets & Supplies. Remove every older
     // Cache Storage entry so stale HTML/JS cannot keep booting an old auth UI.
     // IndexedDB (encrypted business snapshots and queued sales) is untouched.
     await Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)));
@@ -81,7 +81,7 @@ self.addEventListener("fetch", event => {
         }
         const offline = await cache.match(cacheKey(OFFLINE));
         return offline || new Response(
-          "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Etihad Prime Supplies</title></head><body style=\"font-family:Arial;padding:28px;background:#f5f3ee;color:#24221d\"><h2>Etihad Prime Supplies</h2><p>This page is unavailable offline. Reconnect to continue.</p></body></html>",
+          "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Ihsan Sweets & Supplies</title></head><body style=\"font-family:Arial;padding:28px;background:#f5f3ee;color:#24221d\"><h2>Ihsan Sweets & Supplies</h2><p>This page is unavailable offline. Reconnect to continue.</p></body></html>",
           { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
         );
       }
