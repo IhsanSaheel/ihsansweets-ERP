@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   title: "Ihsan Sweets & Supplies | General Trading & Wholesale",
   description: "Ihsan Sweets & Supplies general trading and wholesale management system.",
   applicationName: "Ihsan Sweets & Supplies",
-  icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Ihsan Sweets" },
+  icons: { icon: "/icon.svg?v=ihsan-20261130", shortcut: "/icon.svg?v=ihsan-20261130", apple: "/icon.svg?v=ihsan-20261130" },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Ihsan Sweets & Supplies" },
 };
 export const viewport: Viewport = { themeColor: "#080807", width: "device-width", initialScale: 1 };
 
