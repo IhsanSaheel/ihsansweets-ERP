@@ -2217,3 +2217,87 @@ label{color:#52637a}
  .page-content .table-wrap td{font-size:10px!important;padding:9px 6px!important}
  .page-content .table-wrap td :where(button,a){white-space:normal!important}
 }
+
+
+/* Accessible contrast pass: gold remains an accent, never low-contrast body text. */
+.page-content .activity-drilldown,
+.page-content .activity-drilldown :where(p,span,small,b,strong,time,div){
+  color:#34445a!important;
+}
+.page-content .activity-drilldown h4{color:#172943!important}
+.page-content .activity-sale-row :where(*){color:#34445a!important}
+.page-content .activity-sale-row :where(b,strong){color:#172943!important}
+.page-content .branch-rank,
+.page-content .panel-badge,
+.page-content .record-count,
+.page-content .dashboard-range-controls button.active,
+.page-content .metric-open-hint,
+.page-content .stock-number,
+.page-content .pos-panel-kicker,
+.page-content .pos-quick-manager-head span,
+.page-content .payroll-period-chip,
+.page-content .payroll-owner-chip,
+.page-content .payroll-fields label small,
+.page-content .payroll-employee-code,
+.page-content .payroll-empty span,
+.page-content .employee-security-tag,
+.page-content .employee-section-number,
+.page-content .employee-form-hint,
+.page-content .employee-create-footer>div span,
+.page-content .supplier-return-history-count,
+.page-content .returns-step,
+.page-content .digital-clock,
+.page-content .section-kicker{
+  color:#654b1c!important;
+}
+.page-content .stock-number{color:#72521d!important}
+.page-content .branch-rank,
+.page-content .panel-badge,
+.page-content .record-count,
+.page-content .dashboard-range-controls button.active{
+  background:#f8f1e3!important;border-color:#dfc991!important;
+}
+.page-content .pos-panel-kicker{color:#72551f!important}
+.page-content .pos-quick-manager-head span{color:#654b1c!important}
+.page-content .employee-section-title p,
+.page-content .employee-branch-grid small,
+.page-content .employee-create-footer>div span,
+.page-content .payroll-intro p,
+.page-content .payroll-summary-card span,
+.page-content .payroll-summary-card small,
+.page-content .payroll-fields label small,
+.page-content .payroll-employee-code,
+.page-content .payroll-empty span,
+.page-content .payroll-help,
+.page-content .metric-open-hint,
+.page-content .customer-directory-table .table-subline{
+  color:#59677a!important;
+}
+.page-content .dashboard-range-heading>b,
+.page-content .panel-head p,
+.page-content .data-toolbar p,
+.page-content .stock-name small,
+.page-content .stock-qty small,
+.page-content .pos-catalog-head p,
+.page-content .bill-title p,
+.page-content .empty-inline,
+.page-content .bill-empty{
+  color:#65748a!important;
+}
+.page-content .status.pending,
+.page-content .status.partially-returned{
+  color:#765018!important;background:#fff3dc!important;
+}
+.page-content .pos-products.pos-quick-grid .pos-product strong{color:#604719!important}
+.page-content .pos-quick-options label small{color:#64748b!important}
+.page-content .shift-report-actions .retry-closing-email{color:#654b1c!important}
+.page-content :where(.gold-text,.text-gold,.accent-gold,.text-amber-600,.text-amber-700){
+  color:#654b1c!important;
+}
+.page-content :where(p,span,small,label,td,th,a,button){
+  text-decoration-color:currentColor;
+}
+@media(max-width:760px){
+ .page-content .activity-sale-row :where(*){color:#34445a!important}
+ .page-content .activity-sale-row :where(b,strong){color:#172943!important}
+}
