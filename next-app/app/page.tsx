@@ -289,7 +289,7 @@ export default function Home() {
     if(!root)return;
     const labelTables=()=>{
       root.querySelectorAll<HTMLTableElement>(".table-wrap table:not(.customer-directory-table):not(.responsive-product-table)").forEach(table=>{
-        const headers=Array.from(table.querySelectorAll("thead tr:last-child th")).map(th=>(th.innerText||"").replace(/\\s+/g," ").trim());
+        const headers=Array.from(table.querySelectorAll("thead tr:last-child th")).map(th=>(th.textContent||"").replace(/\\s+/g," ").trim());
         if(!headers.length)return;
         table.querySelectorAll("tbody tr").forEach(row=>{
           Array.from(row.cells).forEach((cell,index)=>{
