@@ -1753,3 +1753,54 @@ table td,table th{border-color:#eee9df}
     table-layout: fixed!important;
   }
 }
+
+
+/* No nested horizontal or vertical scrolling in workspace content. Fit and wrap content instead. */
+.page-content,
+.page-content :where(*) {
+  overflow-x: visible!important;
+  overflow-y: visible!important;
+  scroll-behavior: auto;
+}
+.page-content :where(.table-wrap, .table-responsive, .overflow-auto, .overflow-x-auto, .overflow-y-auto) {
+  width: 100%!important;
+  max-width: 100%!important;
+  height: auto!important;
+  max-height: none!important;
+  overflow: visible!important;
+}
+.page-content :where(table) {
+  width: 100%!important;
+  max-width: 100%!important;
+  min-width: 0!important;
+  table-layout: fixed!important;
+}
+.page-content :where(th,td) {
+  min-width: 0!important;
+  max-width: 100%!important;
+  white-space: normal!important;
+  overflow-wrap: anywhere!important;
+  word-break: break-word!important;
+}
+.page-content :where(input,select,textarea,button,img,video,canvas) {
+  max-width: 100%!important;
+  box-sizing: border-box;
+}
+.page-content :where(.flex,.grid) {
+  min-width: 0!important;
+}
+.page-content :where(pre,code) {
+  white-space: pre-wrap!important;
+  overflow-wrap: anywhere!important;
+}
+@media(max-width:760px) {
+  .page-content :where(*) {
+    min-width: 0;
+  }
+  .page-content :where(.table-wrap, .table-responsive) {
+    display: block!important;
+  }
+  .page-content :where(table) {
+    font-size: 12px!important;
+  }
+}
