@@ -282,6 +282,30 @@ export default function Home() {
   const visibleNav=NAV.map(group=>({...group,items:group.items.filter(item=>permitted(item.id))})).filter(group=>group.items.length>0);
   useEffect(()=>{if(session&&!permitted(module))setModule("overview");},[role,permissions,module,session]);
 
+  // Add accessible field labels to data tables so dense desktop tables become
+  // readable record cards on narrow screens without horizontal scrolling.
+  useEffect(()=>{
+    const root=document.querySelector(".page-content");
+    if(!root)return;
+    const labelTables=()=>{
+      root.querySelectorAll<HTMLTableElement>(".table-wrap table:not(.customer-directory-table):not(.responsive-product-table)").forEach(table=>{
+        const headers=Array.from(table.querySelectorAll("thead tr:last-child th")).map(th=>(th.innerText||"").replace(/\\s+/g," ").trim());
+        if(!headers.length)return;
+        table.querySelectorAll("tbody tr").forEach(row=>{
+          Array.from(row.cells).forEach((cell,index)=>{
+            if(cell.hasAttribute("colspan"))return;
+            const label=headers[index]|| (index===row.cells.length-1?"Actions":"Details");
+            if(label&&!cell.dataset.label)cell.dataset.label=label;
+          });
+        });
+      });
+    };
+    labelTables();
+    const observer=new MutationObserver(()=>labelTables());
+    observer.observe(root,{childList:true,subtree:true});
+    return ()=>observer.disconnect();
+  },[module,rows.length]);
+
   const sales = records("mberp_sales");
   const products = records("mberp_products");
   const branches = records("mberp_branches");
