@@ -2179,3 +2179,41 @@ label{color:#52637a}
  .table-wrap td{font-size:9px;padding:8px 4px}
  .metric-card{padding:12px}
 }
+
+
+/* Final responsive table readability override for every module. */
+.page-content table,
+.page-content .table-wrap table{
+  table-layout:auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.page-content th,
+.page-content td{
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:manual!important;
+  min-width:0!important;
+  max-width:none!important;
+  line-height:1.4!important;
+  vertical-align:middle!important;
+}
+.page-content th{font-size:10px;letter-spacing:.2px}
+.page-content td{font-size:11px}
+.page-content td :where(b,strong,small,span){
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.page-content td :where(a,button){max-width:100%}
+.page-content .table-wrap{
+  width:100%!important;
+  max-width:100%!important;
+  border-radius:12px;
+}
+@media(max-width:760px){
+ .page-content .table-wrap th{font-size:9px!important;letter-spacing:0!important;padding:9px 6px!important}
+ .page-content .table-wrap td{font-size:10px!important;padding:9px 6px!important}
+ .page-content .table-wrap td :where(button,a){white-space:normal!important}
+}
