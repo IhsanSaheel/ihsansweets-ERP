@@ -1547,3 +1547,24 @@ table td,table th{border-color:#eee9df}
   .responsive-purchase-table tbody td:nth-child(11)::before{content:"ACTIONS"}
   .responsive-product-table tbody td:nth-child(11) button,.responsive-purchase-table tbody td:nth-child(11) button{min-height:38px;margin:3px 6px 3px 0;padding:7px 10px;border:1px solid var(--border,#d0d5dd);border-radius:8px;background:var(--panel,#fff)}
 }
+
+/* Clear, high-contrast separators for every product catalogue entry. */
+.responsive-product-table table{border-collapse:separate!important;border-spacing:0!important}
+.responsive-product-table tbody tr{border-bottom:2px solid #171717!important}
+.responsive-product-table tbody td{border-bottom:1px solid #b8b8b8}
+@media(max-width:760px){
+  .responsive-product-table tbody tr{
+    border:1.5px solid #171717!important;
+    border-bottom:2px solid #171717!important;
+    box-shadow:0 2px 5px rgba(0,0,0,.07)!important;
+  }
+  .responsive-product-table tbody td{
+    border-bottom:1px solid #555!important;
+  }
+  .responsive-product-table tbody td:nth-child(1){
+    border-bottom:2px solid #171717!important;
+  }
+  .responsive-product-table tbody td:nth-child(11){
+    border-bottom:0!important;
+  }
+}
