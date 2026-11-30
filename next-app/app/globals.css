@@ -2055,3 +2055,127 @@ tbody tr:hover td{background:#fbfcfe}
   .customer-directory-table tbody td{font-size:11px!important}
   .customer-directory-table tbody td:nth-child(9) .text-action{font-size:10px!important;padding:7px 8px!important}
 }
+
+
+/* Premium Light system-wide workspace polish — shared across every ERP module. */
+:root{
+ --navy:#172943;--navy2:#203957;--ink:#25364d;--muted:#718096;
+ --line:#e6ebf1;--paper:#f4f7fb;--white:#fff;--green:#238467;
+ --red:#c94b48;--gold:#b88a2e;--gold2:#e8c77d;color-scheme:light;
+}
+html,body{background:var(--paper);color:var(--ink)}
+.app-shell,.main-area{background:var(--paper)}
+.sidebar{background:linear-gradient(180deg,#172943 0%,#122238 100%);border-right:1px solid #0d1d31;box-shadow:5px 0 24px rgba(18,34,56,.06)}
+.workspace-switch{border-color:#ffffff20;background:#ffffff0b;border-radius:12px}
+.nav-group{margin-bottom:18px}
+.nav-item{min-height:42px;border-radius:10px;font-size:12px;gap:13px}
+.nav-item.active{background:linear-gradient(90deg,rgba(232,199,125,.19),rgba(232,199,125,.07));box-shadow:inset 3px 0 var(--gold2);color:#ffe4ae}
+.nav-item:hover{background:#ffffff12}
+.topbar{height:70px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(22,41,67,.035);backdrop-filter:blur(12px)}
+.crumb{font-size:12px}.crumb b{color:var(--navy)}
+.page-content{padding:30px 34px 42px;max-width:1580px}
+.welcome-row{margin-bottom:22px;align-items:center}
+.welcome-row h1{font-size:29px;letter-spacing:-1px;color:var(--navy)}
+.welcome-row p{font-size:13px;color:#7c899a;line-height:1.55}
+.section-kicker{color:#9a762f;letter-spacing:1.5px}
+.panel,.data-panel,.settings-card,.summary-card,.loading-panel{
+ background:#fff;border:1px solid #e5eaf1;border-radius:15px;
+ box-shadow:0 5px 18px rgba(23,41,67,.045);
+}
+.panel{padding:20px 22px}
+.panel-head{gap:12px}
+.panel-head h3,.data-toolbar h3{font-size:14px;color:#1c304a;letter-spacing:-.15px}
+.panel-head p,.data-toolbar p{font-size:11px;color:#8491a2;line-height:1.5}
+.panel-badge,.record-count{border-radius:8px;background:#f8f1e3;color:#8b6828;font-weight:700}
+.outline-btn,.secondary-btn,.danger-btn,.text-action,.primary-btn,.checkout-btn{
+ min-height:38px;border-radius:9px;font-size:12px;font-weight:700;
+ transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.outline-btn{padding:9px 14px;border:1px solid #dce4ed;background:#fff;color:#40536c;box-shadow:0 2px 5px rgba(23,41,67,.035)}
+.outline-btn:hover{border-color:#c6a35c;background:#fffdf8;color:#76591f}
+.primary-btn,.checkout-btn{background:var(--navy);border:1px solid var(--navy);color:#fff;box-shadow:0 5px 14px rgba(23,41,67,.13)}
+.primary-btn:hover,.checkout-btn:hover{background:#233d5e;transform:translateY(-1px)}
+.secondary-btn{background:#f7f9fc;border:1px solid #dfe6ee;color:#344963}
+.danger-btn{background:#fff5f4;border:1px solid #f0d3d0;color:#b34440}
+.text-action{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid #e1e7ee;background:#fff;color:#29415e;white-space:normal}
+.text-action:hover{background:#f7f9fc;border-color:#c9d4e1}
+.search-input,input,select,textarea{
+ max-width:100%;border:1px solid #dfe6ee;border-radius:9px;
+ background:#fff;color:#26384f;outline:none;
+}
+.search-input:focus,input:focus,select:focus,textarea:focus{
+ border-color:#c5a25b;box-shadow:0 0 0 3px rgba(184,138,46,.12);
+}
+label{color:#52637a}
+.table-wrap{margin-top:15px;max-width:100%;border:1px solid #e8edf3;border-radius:12px;background:#fff}
+.table-wrap table{width:100%;border-collapse:separate;border-spacing:0}
+.table-wrap th{background:#f7f9fc;color:#758399;font-size:10px;font-weight:750;letter-spacing:.35px;padding:12px 11px;border-bottom:1px solid #e8edf3}
+.table-wrap td{font-size:11px;line-height:1.45;padding:12px 11px;color:#4e6078;border-bottom:1px solid #edf1f5;vertical-align:middle}
+.table-wrap tbody tr:last-child td{border-bottom:0}
+.table-wrap tbody tr:hover td{background:#fbfcfe}
+.table-wrap td b,.table-wrap td strong{color:#273b55}
+.status{font-size:9px;padding:6px 9px;border-radius:20px;font-weight:750}
+.status.paid{background:#eaf6f0;color:#237b60}
+.status.pending{background:#fff5e8;color:#a66d22}
+.notice-error,.form-error,.error-box{border-radius:10px}
+.hr-tabs,.pos-tabs,.product-stock-nav,.supplier-section-nav{
+ display:flex;flex-wrap:wrap;gap:7px;padding:5px;background:#edf1f6;border-radius:12px;
+}
+.hr-tabs button,.pos-tabs button,.product-stock-nav button,.supplier-section-nav button{
+ min-height:36px;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:650;
+}
+.product-form-grid,.hr-form-grid,.employee-details-grid,.customer-fields,.payroll-fields{
+ gap:14px;
+}
+.product-editor,.employee-form-section,.payroll-create-panel,.pos-bill,.pos-catalog{
+ border:1px solid #e5eaf1;border-radius:14px;background:#fff;
+}
+.product-editor,.employee-form-section{padding:18px}
+.editor-actions,.employee-create-footer,.payroll-actions{gap:9px;flex-wrap:wrap}
+.metric-card{border:1px solid #e5eaf1;border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(23,41,67,.04)}
+.metric-card>strong{color:#172943}
+.summary-grid,.hr-stat-grid,.payroll-summary-grid{gap:12px}
+.pos-heading h1,.pos-heading h2{color:#172943}
+.pos-product{border:1px solid #e5eaf1;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgba(23,41,67,.035)}
+.pos-product:hover{border-color:#cbb27d;box-shadow:0 7px 18px rgba(23,41,67,.08)}
+.pos-bill{box-shadow:0 6px 20px rgba(23,41,67,.05)}
+.bill-item{border-bottom:1px solid #edf1f5}
+.qty-control{border:1px solid #dfe6ee;border-radius:9px;background:#f8fafc}
+.bill-grand{background:#f5f8fb;border:1px solid #e7edf3;border-radius:12px}
+.payment-box,.overpayment-box,.settlement-preview{border:1px solid #e5eaf1;border-radius:12px;background:#fbfcfe}
+.checkout-btn{width:100%;min-height:46px;font-size:13px}
+.settings-card{padding:18px}
+.eps-modal{border:1px solid #e5eaf1;border-radius:17px;box-shadow:0 22px 65px rgba(18,34,56,.2)}
+.app-footer{background:#fff;border-color:var(--line);color:#8b98a9}
+@media(min-width:1500px){.page-content{padding-left:40px;padding-right:40px}}
+@media(max-width:1100px){.page-content{padding:24px 22px 34px}}
+@media(max-width:760px){
+ .topbar{height:60px}
+ .page-content{padding:20px 14px 30px}
+ .welcome-row{gap:12px;align-items:flex-start;flex-wrap:wrap}
+ .welcome-row h1{font-size:23px;letter-spacing:-.6px}
+ .welcome-row p{font-size:12px}
+ .panel{padding:15px}
+ .data-panel{padding:13px}
+ .table-wrap{border-radius:10px}
+ .table-wrap th{font-size:9px;padding:9px 6px}
+ .table-wrap td{font-size:10px;padding:9px 6px}
+ .product-form-grid,.hr-form-grid,.employee-details-grid,.customer-fields,.payroll-fields{grid-template-columns:minmax(0,1fr)!important}
+ .editor-actions,.employee-create-footer,.payroll-actions{display:flex;flex-wrap:wrap}
+ .editor-actions>* ,.employee-create-footer>* ,.payroll-actions>*{flex:1 1 auto;min-width:0}
+ .pos-layout{grid-template-columns:minmax(0,1fr)!important}
+ .pos-catalog,.pos-bill{min-width:0}
+ .pos-category-bar{gap:6px}
+ .pos-category-bar button{white-space:normal}
+ .pos-product{min-width:0}
+ .bill-item{gap:8px}
+ .top-actions{gap:6px}
+}
+@media(max-width:420px){
+ .page-content{padding-left:11px;padding-right:11px}
+ .welcome-row h1{font-size:21px}
+ .outline-btn,.primary-btn,.secondary-btn,.danger-btn,.text-action{font-size:11px}
+ .table-wrap th{font-size:8px;padding:8px 4px}
+ .table-wrap td{font-size:9px;padding:8px 4px}
+ .metric-card{padding:12px}
+}
