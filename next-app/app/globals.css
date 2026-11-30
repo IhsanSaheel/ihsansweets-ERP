@@ -1656,3 +1656,22 @@ table td,table th{border-color:#eee9df}
   .responsive-product-table tbody td{font-size:12px!important}
   .responsive-product-table tbody td:nth-child(1){font-size:16px!important}
 }
+
+
+/* App-wide page-flow correction: content must grow naturally instead of scrolling inside cards. */
+.page-content{min-height:0;overflow:visible!important}
+.page-content .table-wrap,.page-content .returns-register-panel .table-wrap{height:auto!important;max-height:none!important;overflow-x:auto!important;overflow-y:visible!important;overscroll-behavior:initial!important}
+.page-content .pos-products,.page-content .bill-items,.page-content .pos-quick-options{height:auto!important;max-height:none!important;overflow:visible!important;overscroll-behavior:initial!important}
+.page-content .pos-bill{position:static!important;top:auto!important;align-self:start}
+.page-content .pos-catalog{height:auto!important;max-height:none!important}
+.page-content .statement-items,.page-content .customer-statement,.page-content .data-panel{max-height:none!important;height:auto!important;overflow:visible!important}
+.page-content .hr-tabs,.page-content .pos-tabs,.page-content .pos-category-bar,.page-content .product-stock-nav{overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important}
+/* Prevent flex/grid children from becoming accidental nested scrollports. */
+.page-content :where(.panel,.data-panel,.directory-workspace,.people-workspace,.reports-workspace,.settings-workspace,.pos-workspace,.pos-layout,.pos-catalog,.pos-bill){min-height:0}
+@media(max-width:760px){
+ .page-content .pos-products{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:none!important;overflow:visible!important}
+ .page-content .bill-items{max-height:none!important;overflow:visible!important}
+ .page-content .pos-bill{grid-row:auto!important}
+ .page-content .pos-catalog{grid-row:auto!important}
+ .page-content .table-wrap{max-height:none!important}
+}
