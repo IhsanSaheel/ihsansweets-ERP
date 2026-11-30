@@ -291,7 +291,7 @@ export default function Home() {
       root.querySelectorAll<HTMLTableElement>(".table-wrap table:not(.customer-directory-table):not(.responsive-product-table)").forEach(table=>{
         const headers=Array.from(table.querySelectorAll("thead tr:last-child th")).map(th=>(th.textContent||"").replace(/\\s+/g," ").trim());
         if(!headers.length)return;
-        table.querySelectorAll("tbody tr").forEach(row=>{
+        table.querySelectorAll<HTMLTableRowElement>("tbody tr").forEach(row=>{
           Array.from(row.cells).forEach((cell,index)=>{
             if(cell.hasAttribute("colspan"))return;
             const label=headers[index]|| (index===row.cells.length-1?"Actions":"Details");
