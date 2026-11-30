@@ -70,7 +70,7 @@ function buildReceiptDocument(data: Record<string, any>) {
   const totalRows = (Array.isArray(data.rows) ? data.rows : []).map(([label, amount]: [string, any]) => {
     const shown=String(label||"");const translated=data.language==="ur"?(urduTotals[shown]||shown):shown;return `<tr><td>${esc(translated)}</td><td class="r">${cash(n(amount))}</td></tr>`;
   }).join("");
-  const logoUrl = String(data.logoUrl || "https://njzhtxrmrqhuxhytxaay.supabase.co/storage/v1/object/public/etihad-branding/d343ea3c-6c19-48f8-bf06-d47f883debcb/logo.png?v=1795278776451");
+  const logoUrl = String(data.logoUrl || "(typeof window !== "undefined" ? `${window.location.origin}/brand-logo.svg?v=ihsan-20261130` : "/brand-logo.svg?v=ihsan-20261130")");
   return `<!doctype html><html lang="${data.language==="ur"?"ur":"en"}" dir="${data.language==="ur"?"rtl":"ltr"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>${esc(data.invoiceNo || "Sales receipt")}</title>
   <style>
     *{box-sizing:border-box}html{background:#eef0f3}body{font:11px/1.65 "Noto Nastaliq Urdu","Noto Naskh Arabic",Arial,sans-serif;color:#202b3d;width:100%;max-width:420px;margin:18px auto;padding:16px;background:#fff;border:1px solid #e7e9ed;box-shadow:0 8px 28px #17243a12}
@@ -452,7 +452,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
       ||savedCustomers.find((c:any)=>salePhone&&[c.phone,c.whatsapp,c.whatsappNumber,c.mobile].some((v:any)=>normalizeDigits(v)===salePhone))
       ||savedCustomers.find((c:any)=>saleName&&searchText(c.name)===saleName);
     const email=String(profile?.email||profile?.emailAddress||profile?.contactEmail||sale.customerEmail||"").trim();
-    const rowsBrandLogo=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||"https://njzhtxrmrqhuxhytxaay.supabase.co/storage/v1/object/public/etihad-branding/d343ea3c-6c19-48f8-bf06-d47f883debcb/logo.png?v=1795278776451");
+    const rowsBrandLogo=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||"(typeof window !== "undefined" ? `${window.location.origin}/brand-logo.svg?v=ihsan-20261130` : "/brand-logo.svg?v=ihsan-20261130")");
     const rawPhone=String(profile?.whatsapp||profile?.whatsappNumber||profile?.phone||profile?.mobile||sale.customerPhone||"").trim();
     let digits=normalizeDigits(rawPhone);
     if(digits.startsWith("00"))digits=digits.slice(2);
