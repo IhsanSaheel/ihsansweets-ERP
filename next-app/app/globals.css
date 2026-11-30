@@ -1804,3 +1804,119 @@ table td,table th{border-color:#eee9df}
     font-size: 12px!important;
   }
 }
+
+
+/* IHsan Sweets & Supplies — Premium Light visual system (presentation only). */
+:root{
+  --navy:#172943;
+  --navy2:#203957;
+  --ink:#25364d;
+  --muted:#718096;
+  --line:#e6ebf1;
+  --paper:#f4f7fb;
+  --white:#ffffff;
+  --green:#238467;
+  --red:#c94b48;
+  --gold:#b88a2e;
+  --gold2:#e8c77d;
+}
+html,body{background:var(--paper);color:var(--ink)}
+.app-shell{background:var(--paper)}
+.sidebar{
+  background:linear-gradient(180deg,#172943 0%,#122238 100%);
+  border-right:1px solid #0d1d31;
+  box-shadow:5px 0 24px rgba(18,34,56,.06);
+}
+.workspace-switch{border-color:#ffffff20;background:#ffffff0b;border-radius:12px}
+.nav-group{margin-bottom:18px}
+.nav-item{min-height:42px;border-radius:10px;font-size:12px;gap:13px}
+.nav-item.active{background:linear-gradient(90deg,rgba(232,199,125,.19),rgba(232,199,125,.07));box-shadow:inset 3px 0 var(--gold2);color:#ffe4ae}
+.nav-item:hover{background:#ffffff12}
+.nav-icon{font-size:17px}
+.topbar{
+  height:70px;background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 12px rgba(22,41,67,.035);
+  backdrop-filter:blur(12px);
+}
+.crumb{font-size:12px}
+.crumb b{color:var(--navy)}
+.page-content{padding:30px 34px 40px;max-width:1580px}
+.welcome-row{margin-bottom:22px;align-items:center}
+.welcome-row h1{font-size:30px;letter-spacing:-1.1px;color:var(--navy)}
+.welcome-row p{font-size:13px;color:#7c899a}
+.section-kicker{color:#9a762f;letter-spacing:1.7px}
+.outline-btn{
+  min-height:40px;padding:10px 15px;border:1px solid #dce4ed;
+  border-radius:10px;background:#fff;color:#40536c;font-size:12px;font-weight:700;
+  box-shadow:0 2px 5px rgba(23,41,67,.035);
+}
+.outline-btn:hover{border-color:#c6a35c;background:#fffdf8;color:#76591f}
+.dashboard-range-toolbar,.metric-card,.panel,.data-panel,.loading-panel{
+  border:1px solid #e5eaf1;border-radius:15px;
+  box-shadow:0 5px 18px rgba(23,41,67,.045);
+}
+.dashboard-range-toolbar{padding:15px 17px;margin-bottom:17px}
+.dashboard-range-controls button{min-height:36px;border-radius:9px;font-size:11px}
+.dashboard-range-controls button.active{background:#f8f1e3;border-color:#dfc991;color:#795b20}
+.metrics-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.metric-card{min-height:132px;padding:17px 18px;background:#fff;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.metric-card:hover{border-color:#d8c69f;box-shadow:0 9px 22px rgba(23,41,67,.075)}
+.metric-top{font-size:11px;color:#718096}
+.metric-icon{width:34px;height:34px;border-radius:10px}
+.metric-card>strong{font-size:24px;color:#172943;letter-spacing:-.8px}
+.metric-card>small{font-size:10px;line-height:1.45;color:#8491a2}
+.dashboard-grid{gap:17px;margin-bottom:18px}
+.panel{padding:21px 22px}
+.panel-head h3,.data-toolbar h3{font-size:14px;color:#1c304a}
+.panel-head p,.data-toolbar p{font-size:11px;color:#8491a2}
+.panel-badge{border-radius:7px;background:#f8f1e3;color:#8b6828}
+.chart-total{font-size:22px;color:#172943}
+.bar-chart{height:128px;gap:15px}
+.bar-track{height:98px;background:#f1f4f8;border-radius:7px 7px 3px 3px}
+.bar-fill{background:linear-gradient(180deg,#e0c27f,#b88a2e)}
+.bar-col small{font-size:9px;font-weight:650}
+.stock-summary{padding:20px 0 16px}
+.stock-number{font-size:32px;color:#a77c2e}
+.stock-name b{font-size:11px;color:#2a3d56}
+.stock-name small,.stock-qty small{font-size:9px}
+.stock-row{padding:10px 0}
+.stock-avatar{width:31px;height:31px;border-radius:9px}
+.branch-performance-panel{padding:21px 23px}
+.branch-performance-row{border-color:#edf0f4}
+.branch-rank{background:#f8f1e3;color:#8b6828}
+.branch-performance-track{background:#edf1f6}
+.branch-performance-track>span{background:linear-gradient(90deg,#a77c2e,#dfc17c)}
+.recent-panel{padding-bottom:8px}
+.table-wrap{margin-top:17px}
+table{border-collapse:separate;border-spacing:0}
+th{background:#f8fafc;color:#758399;font-size:9px;padding:12px 11px}
+td{font-size:11px;padding:13px 11px;color:#4e6078;border-bottom:1px solid #edf1f5}
+tbody tr:hover td{background:#fbfcfe}
+.invoice-id{color:#233d5d;font-size:11px}
+.status{font-size:9px;padding:6px 9px}
+.status.paid{background:#eaf6f0;color:#237b60}
+.status.pending{background:#fff5e8;color:#a66d22}
+.app-footer{background:#fff;border-color:var(--line);color:#8b98a9}
+.record-count{background:#f8f1e3;color:#8b6828;border-radius:9px;font-weight:750}
+.data-panel{background:#fff}
+.search-input{border-radius:10px;border-color:#dfe6ee;font-size:12px}
+.search-input:focus{border-color:#c5a25b;box-shadow:0 0 0 3px rgba(184,138,46,.12)}
+.loading-panel{background:#fff;color:#7b899b}
+@media(min-width:1500px){.metrics-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.page-content{padding-left:40px;padding-right:40px}}
+@media(max-width:1100px){.metrics-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .topbar{height:60px}
+  .page-content{padding:22px 15px 30px}
+  .welcome-row h1{font-size:24px}
+  .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .metric-card{min-height:122px;padding:14px}
+  .metric-card>strong{font-size:19px}
+  .panel{padding:16px}
+  .dashboard-range-toolbar{border-radius:13px}
+}
+@media(max-width:390px){
+  .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric-card>strong{font-size:17px}
+  .metric-card>small{font-size:8px}
+}
