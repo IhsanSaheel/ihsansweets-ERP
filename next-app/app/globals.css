@@ -2569,3 +2569,41 @@ html, body {
     min-width: 150px;
   }
 }
+
+
+/* Compact one-line product actions: restore the original horizontal button row. */
+.page-content .responsive-product-table .product-row-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+.page-content .responsive-product-table .product-row-actions > button {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  border-radius: 7px !important;
+}
+.page-content .responsive-product-table tbody td:nth-child(11) {
+  min-width: 0 !important;
+  overflow-x: auto !important;
+}
+@media (max-width: 760px) {
+  .page-content .responsive-product-table tbody td:nth-child(11) {
+    grid-column: 1 / -1 !important;
+    padding-top: 10px !important;
+  }
+  .page-content .responsive-product-table .product-row-actions {
+    max-width: 100% !important;
+  }
+}
