@@ -2651,3 +2651,47 @@ html, body {
     font-size: 9px !important;
   }
 }
+
+
+/* POS selected-customer history: restore strong, accessible text contrast. */
+.page-content .pos-workspace :is(.customer-history,.customer-records,.customer-previous-records,.previous-customer-records,.customer-history-panel,.customer-records-panel) {
+  background: #ffffff !important;
+  color: #263449 !important;
+  border: 1px solid #dfe5ed !important;
+  border-radius: 12px !important;
+}
+.page-content .pos-workspace :is(.customer-history,.customer-records,.customer-previous-records,.previous-customer-records,.customer-history-panel,.customer-records-panel) :is(h2,h3,h4,b,strong,th,td,span,small,p,label,div) {
+  color: #263449 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #263449 !important;
+}
+.page-content .pos-workspace :is(.customer-history,.customer-records,.customer-previous-records,.previous-customer-records,.customer-history-panel,.customer-records-panel) :is(th,.section-title,.history-heading) {
+  color: #172b4d !important;
+  font-weight: 750 !important;
+}
+.page-content .pos-workspace :is(.customer-history,.customer-records,.customer-previous-records,.previous-customer-records,.customer-history-panel,.customer-records-panel) :is(small,.muted,.history-subline,.record-meta) {
+  color: #58677c !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #58677c !important;
+}
+.page-content .pos-workspace :is(.customer-history,.customer-records,.customer-previous-records,.previous-customer-records,.customer-history-panel,.customer-records-panel) tr,
+.page-content .pos-workspace :is(.customer-history,.customer-records,.customer-previous-records,.previous-customer-records,.customer-history-panel,.customer-records-panel) td,
+.page-content .pos-workspace :is(.customer-history,.customer-records,.customer-previous-records,.previous-customer-records,.customer-history-panel,.customer-records-panel) th {
+  background: #ffffff !important;
+  border-color: #e5eaf1 !important;
+}
+.page-content .pos-workspace .customer-box,
+.page-content .pos-workspace .customer-box * {
+  color: #263449 !important;
+  opacity: 1 !important;
+}
+.page-content .pos-workspace .customer-box>label {
+  color: #35445a !important;
+  font-weight: 750 !important;
+}
+.page-content .pos-workspace .customer-results button b {
+  color: #172b4d !important;
+}
+.page-content .pos-workspace .customer-results button small {
+  color: #58677c !important;
+}
