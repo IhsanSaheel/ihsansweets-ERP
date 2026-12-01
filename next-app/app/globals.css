@@ -2418,3 +2418,62 @@ label{color:#52637a}
 @media(min-width:761px){
   .page-content .table-wrap{overflow:visible!important;max-width:100%!important}
 }
+
+
+/* Restore natural vertical page scrolling; keep horizontal scrolling disabled. */
+html, body {
+  height: auto!important;
+  min-height: 100%!important;
+  overflow-x: hidden!important;
+  overflow-y: auto!important;
+}
+.app-shell {
+  height: auto!important;
+  min-height: 100vh!important;
+  overflow: visible!important;
+  align-items: stretch;
+}
+.main-area {
+  height: auto!important;
+  min-height: 100vh!important;
+  overflow: visible!important;
+}
+.page-content {
+  height: auto!important;
+  min-height: 0!important;
+  overflow: visible!important;
+}
+/* Only the navigation gets its own vertical scroll when its links exceed the screen. */
+.sidebar {
+  height: 100vh;
+  max-height: 100vh;
+}
+.sidebar nav {
+  min-height: 0!important;
+  overflow-x: hidden!important;
+  overflow-y: auto!important;
+  overscroll-behavior-y: contain;
+}
+/* Tables and workspaces grow with the page; columns wrap instead of scrolling sideways. */
+.page-content .table-wrap,
+.page-content .returns-register-panel .table-wrap {
+  height: auto!important;
+  max-height: none!important;
+  overflow-x: hidden!important;
+  overflow-y: visible!important;
+}
+.page-content table {
+  width: 100%!important;
+  max-width: 100%!important;
+  table-layout: fixed!important;
+}
+@media(max-width:760px) {
+  .sidebar {
+    height: 100dvh!important;
+    max-height: 100dvh!important;
+  }
+  .sidebar nav {
+    overflow-y: auto!important;
+    overflow-x: hidden!important;
+  }
+}
