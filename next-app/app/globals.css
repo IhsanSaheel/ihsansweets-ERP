@@ -2607,3 +2607,47 @@ html, body {
     max-width: 100% !important;
   }
 }
+
+
+/* Keep all product actions visible: shift the compact row left and tighten spacing. */
+.page-content .responsive-product-table tbody td:nth-child(11) {
+  overflow: visible !important;
+  position: relative !important;
+}
+.page-content .responsive-product-table .product-row-actions {
+  position: relative !important;
+  left: -18px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  width: max-content !important;
+  max-width: none !important;
+  min-width: max-content !important;
+}
+.page-content .responsive-product-table .product-row-actions > button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 28px !important;
+  padding: 4px 6px !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 760px) {
+  .page-content .responsive-product-table tbody td:nth-child(11) {
+    overflow: visible !important;
+  }
+  .page-content .responsive-product-table .product-row-actions {
+    left: -8px !important;
+    max-width: calc(100vw - 38px) !important;
+    min-width: 0 !important;
+  }
+  .page-content .responsive-product-table .product-row-actions > button {
+    padding: 4px 5px !important;
+    font-size: 9px !important;
+  }
+}
