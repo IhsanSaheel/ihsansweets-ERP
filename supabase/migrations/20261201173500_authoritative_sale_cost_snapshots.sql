@@ -114,11 +114,12 @@ BEGIN
   SELECT pg_catalog.pg_get_functiondef(
     'private.etihad_create_sale(uuid,text,jsonb,numeric,numeric,numeric,numeric,text)'::regprocedure
   ) INTO v_definition;
-  IF pg_catalog.strpos(v_definition, v_old) = 0 THEN
+  IF pg_catalog.strpos(v_definition, v_old) > 0 THEN
+    v_definition := pg_catalog.replace(v_definition, v_old, v_new);
+    EXECUTE v_definition;
+  ELSIF pg_catalog.strpos(v_definition, v_new) = 0 THEN
     RAISE EXCEPTION 'Expected sale-writer section was not found; migration stopped without changing the function';
   END IF;
-  v_definition := pg_catalog.replace(v_definition, v_old, v_new);
-  EXECUTE v_definition;
 END;
 $migration$;
 
@@ -138,10 +139,11 @@ BEGIN
   SELECT pg_catalog.pg_get_functiondef(
     'public.etihad_create_sale(uuid,text,jsonb,numeric,numeric,numeric,numeric,text)'::regprocedure
   ) INTO v_definition;
-  IF pg_catalog.strpos(v_definition, v_old) = 0 THEN
+  IF pg_catalog.strpos(v_definition, v_old) > 0 THEN
+    v_definition := pg_catalog.replace(v_definition, v_old, v_new);
+    EXECUTE v_definition;
+  ELSIF pg_catalog.strpos(v_definition, v_new) = 0 THEN
     RAISE EXCEPTION 'Expected sale idempotency check was not found; migration stopped without changing the function';
   END IF;
-  v_definition := pg_catalog.replace(v_definition, v_old, v_new);
-  EXECUTE v_definition;
 END;
 $migration$;
