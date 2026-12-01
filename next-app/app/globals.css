@@ -2695,3 +2695,36 @@ html, body {
 .page-content .pos-workspace .customer-results button small {
   color: #58677c !important;
 }
+
+/* POS profit integrity: compact, high-contrast audit labels in expanded invoice details. */
+.page-content .sale-history-details .sale-cost-verification {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: .1px;
+  white-space: normal;
+}
+.page-content .sale-history-details .sale-cost-verification.verified {
+  color: #185b40 !important;
+  background: #eaf6ef !important;
+  border-color: #b9dfc8 !important;
+}
+.page-content .sale-history-details .sale-cost-verification.pending {
+  color: #79520d !important;
+  background: #fff5df !important;
+  border-color: #e9d19a !important;
+}
+@media (max-width: 600px) {
+  .page-content .sale-history-details .sale-cost-verification {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+}
