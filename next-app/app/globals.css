@@ -2477,3 +2477,11 @@ html, body {
     overflow-x: hidden!important;
   }
 }
+
+
+/* Clear, always-editable bill amount field: distinct from the unit-price control. */
+.pos-workspace .bill-item .bill-amount-field{grid-area:total!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;width:100%!important;min-width:0!important;margin:0!important;color:#58677b!important;font:700 10px/1.2 Manrope,Arial,sans-serif!important}
+.pos-workspace .bill-item .bill-amount-field>span{display:block!important;font-size:10px!important;font-weight:700!important;color:#58677b!important}
+.pos-workspace .bill-item .bill-amount-field .line-total-edit{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:38px!important;min-height:38px!important;padding:8px 10px!important;border:1px solid #b9c7d8!important;border-radius:8px!important;background:#fff!important;color:#172942!important;font:800 14px/1.2 Manrope,Arial,sans-serif!important;text-align:left!important;font-variant-numeric:tabular-nums!important;box-sizing:border-box!important;outline:none!important;box-shadow:0 1px 2px rgba(23,41,67,.05)!important}
+.pos-workspace .bill-item .bill-amount-field .line-total-edit:focus{border-color:#b89558!important;box-shadow:0 0 0 3px rgba(184,149,88,.16)!important}
+@media(max-width:760px){.pos-workspace .bill-item .bill-amount-field{grid-area:total!important}.pos-workspace .bill-item .bill-amount-field .line-total-edit{height:44px!important;min-height:44px!important;font-size:16px!important}}
