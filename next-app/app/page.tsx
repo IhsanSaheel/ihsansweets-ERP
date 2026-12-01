@@ -28,7 +28,6 @@ const invoiceBalance = (sale:any, returnApplied=0) => {
   const stored=amount(sale?.balance), total=amount(sale?.total), paid=amount(sale?.paid), applied=amount(returnApplied);
   return Math.abs(total-paid-applied-stored)>0.01 ? Math.max(0,total-paid-applied) : Math.max(0,stored);
 };
-const OFFLINE_POS_COLLECTIONS = new Set(["mberp_sales","mberp_products","mberp_branches","mberp_customers","mberp_customer_account_credits","mberp_loyalty_settings","mberp_product_taxes","mberp_sales_returns","mberp_expenses","mberp_stock_batches","mberp_payments","mberp_brand_settings"]);
 const OFFLINE_LAST_USER_KEY = "etihad-prime-offline-user";
 const OFFLINE_LAST_EMAIL_KEY = "etihad-prime-offline-email";
 const isNetworkFailure = (error:any) => !navigator.onLine || /fetch|network|timeout|offline|load failed|connection|request failed|temporarily unavailable/i.test(String(error?.message||error||""));
