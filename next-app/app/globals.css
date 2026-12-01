@@ -2790,3 +2790,15 @@ html, body {
   .page-content .pos-workspace .sync-status-banner .offline-queue-actions button { width:100%; min-height:40px; }
 }
 
+
+
+/* Make the POS sync state unmistakable on desktop and mobile. */
+.pos-workspace .sync-status-banner{display:flex!important;position:relative!important;z-index:2!important;min-height:76px!important;align-items:center!important;gap:14px!important;margin:0 0 18px!important;padding:16px 18px!important;border:2px solid #b58b3e!important;border-left-width:7px!important;border-radius:12px!important;background:#fffaf0!important;color:#29271f!important;box-shadow:0 3px 12px rgba(35,29,18,.08)!important}
+.pos-workspace .sync-status-banner .sync-status-copy{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+.pos-workspace .sync-status-banner .sync-status-copy b{display:flex!important;align-items:center!important;gap:9px!important;color:#29271f!important;font-size:14px!important;font-weight:800!important}
+.pos-workspace .sync-status-banner .sync-status-copy p{margin:2px 0 0!important;color:#514a3d!important;font-size:12px!important;line-height:1.45!important}
+.pos-workspace .sync-status-banner .sync-status-dot{display:inline-block!important;flex:0 0 11px!important;width:11px!important;height:11px!important;border-radius:50%!important;background:#23845c!important;box-shadow:0 0 0 4px rgba(35,132,92,.13)!important}
+.pos-workspace .sync-status-offline .sync-status-dot,.pos-workspace .sync-status-waiting .sync-status-dot{background:#b7791f!important;box-shadow:0 0 0 4px rgba(183,121,31,.14)!important}
+.pos-workspace .sync-status-failed .sync-status-dot{background:#b83232!important;box-shadow:0 0 0 4px rgba(184,50,50,.14)!important}
+.pos-workspace .sync-status-banner .secondary-btn{white-space:nowrap!important}
+@media(max-width:640px){.pos-workspace .sync-status-banner{display:flex!important;align-items:stretch!important;flex-direction:column!important;gap:10px!important;padding:14px!important}.pos-workspace .sync-status-banner .sync-status-copy b{font-size:13px!important}.pos-workspace .sync-status-banner .sync-status-copy p{font-size:11px!important}.pos-workspace .sync-status-banner .offline-queue-actions,.pos-workspace .sync-status-banner .offline-queue-actions button{width:100%!important}}
