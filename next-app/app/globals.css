@@ -2728,3 +2728,65 @@ html, body {
     padding: 6px 8px;
   }
 }
+
+/* POS sync state: always visible, readable, and distinct for offline / pending / failed. */
+.page-content .pos-workspace .sync-status-banner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  width:100%;
+  margin:0 0 14px;
+  padding:12px 15px;
+  border:1px solid #cbd5e1;
+  border-radius:12px;
+  background:#f8fafc;
+  color:#24364d;
+}
+.page-content .pos-workspace .sync-status-copy { min-width:0; }
+.page-content .pos-workspace .sync-status-copy>b {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#20334d;
+  font-size:13px;
+  font-weight:800;
+}
+.page-content .pos-workspace .sync-status-copy>p {
+  margin:4px 0 0;
+  color:#53647a;
+  font-size:11px;
+  line-height:1.45;
+}
+.page-content .pos-workspace .sync-status-copy>small {
+  display:block;
+  margin-top:5px;
+  color:#9b2c2c;
+  font-size:10px;
+  overflow-wrap:anywhere;
+}
+.page-content .pos-workspace .sync-status-dot {
+  display:inline-block;
+  flex:0 0 9px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#64748b;
+}
+.page-content .pos-workspace .sync-status-synced { background:#f0f8f3; border-color:#b9dfc8; }
+.page-content .pos-workspace .sync-status-synced .sync-status-dot { background:#238653; }
+.page-content .pos-workspace .sync-status-syncing { background:#eff6ff; border-color:#bfdbfe; }
+.page-content .pos-workspace .sync-status-syncing .sync-status-dot { background:#2563eb; animation:pos-sync-pulse 1.2s ease-in-out infinite; }
+.page-content .pos-workspace .sync-status-offline { background:#fff8e9; border-color:#ead39c; }
+.page-content .pos-workspace .sync-status-offline .sync-status-dot { background:#b7791f; }
+.page-content .pos-workspace .sync-status-waiting { background:#fff8e9; border-color:#ead39c; }
+.page-content .pos-workspace .sync-status-waiting .sync-status-dot { background:#b7791f; }
+.page-content .pos-workspace .sync-status-failed { background:#fff1f0; border-color:#f1c4c0; }
+.page-content .pos-workspace .sync-status-failed .sync-status-dot { background:#c43228; }
+@keyframes pos-sync-pulse { 50% { opacity:.35; transform:scale(.8); } }
+@media(max-width:600px) {
+  .page-content .pos-workspace .sync-status-banner { align-items:flex-start; flex-direction:column; gap:10px; padding:11px 12px; }
+  .page-content .pos-workspace .sync-status-banner .offline-queue-actions { width:100%; }
+  .page-content .pos-workspace .sync-status-banner .offline-queue-actions button { width:100%; min-height:40px; }
+}
+
