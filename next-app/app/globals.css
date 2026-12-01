@@ -2940,3 +2940,207 @@ html, body {
  .page-content .pos-products{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .page-content .settlement-preview{grid-template-columns:1fr!important}
 }
+
+
+/* Sale History refinement — clearer invoice scanning, profit emphasis and touch-friendly actions. */
+.page-content .pos-workspace .data-panel:has(#product-history-section){
+  overflow:hidden!important;
+  border:1px solid #e7e1d5!important;
+  border-radius:15px!important;
+  box-shadow:0 6px 22px rgba(41,35,25,.045)!important;
+}
+.page-content .pos-workspace #product-history-section{
+  align-items:center!important;
+  padding:18px 20px!important;
+  border-bottom:1px solid #eee9df!important;
+  background:linear-gradient(110deg,#fff 0%,#fdfbf6 100%)!important;
+}
+.page-content .pos-workspace #product-history-section h3{
+  margin:0!important;
+  color:#29261f!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  letter-spacing:-.025em!important;
+}
+.page-content .pos-workspace #product-history-section p{
+  margin:5px 0 0!important;
+  color:#817a6d!important;
+  font-size:11px!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .table-wrap{
+  overflow-x:auto!important;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#d7c9a8 #f6f3ed;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) table{
+  width:100%!important;
+  min-width:1120px!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  font-variant-numeric:tabular-nums;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) thead th{
+  position:sticky!important;
+  top:0!important;
+  z-index:1!important;
+  padding:12px 11px!important;
+  background:#f7f5ef!important;
+  color:#716a5d!important;
+  border-bottom:1px solid #e8e1d4!important;
+  font-size:9px!important;
+  font-weight:850!important;
+  letter-spacing:.075em!important;
+  white-space:nowrap!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody td{
+  padding:13px 11px!important;
+  border-bottom:1px solid #f0ede6!important;
+  color:#373329!important;
+  background:#fff!important;
+  font-size:10px!important;
+  vertical-align:middle!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody tr:hover>td{
+  background:#fdfbf6!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody tr:last-child>td{
+  border-bottom:0!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody td:first-child>b{
+  display:inline-block;
+  color:#29251d!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  letter-spacing:.01em;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody td:nth-child(4){
+  color:#28251f!important;
+  font-weight:750!important;
+  white-space:nowrap;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody td:nth-child(5){
+  font-weight:850!important;
+  white-space:nowrap;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody td:nth-child(5).profit-positive{
+  color:#19734f!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody td:nth-child(5).profit-negative{
+  color:#bd4540!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) tbody td:nth-child(5).muted-cell{
+  color:#898477!important;
+  font-weight:600!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .status{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:23px!important;
+  margin:0 0 6px!important;
+  padding:4px 8px!important;
+  border:1px solid transparent!important;
+  border-radius:99px!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .status.paid,
+.page-content .pos-workspace .data-panel:has(#product-history-section) .status.returned{
+  color:#176345!important;
+  background:#eaf5ee!important;
+  border-color:#c9e4d2!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .status.pending{
+  color:#8a5b12!important;
+  background:#fff5df!important;
+  border-color:#edd9aa!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .status.cancelled{
+  color:#a83232!important;
+  background:#fff0f0!important;
+  border-color:#efcaca!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .status.partially-returned{
+  color:#9a651e!important;
+  background:#fff5e8!important;
+  border-color:#eed9b8!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .text-action{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:32px!important;
+  margin:3px 4px 3px 0!important;
+  padding:7px 9px!important;
+  border:1px solid #e8e2d6!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  color:#66552f!important;
+  font-size:9px!important;
+  font-weight:750!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .text-action:hover{
+  border-color:#d7c18f!important;
+  background:#fbf7ed!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .text-action.danger-action{
+  color:#a83f38!important;
+  border-color:#efd7d3!important;
+  background:#fffafa!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-details{
+  gap:10px!important;
+  padding:13px!important;
+  border:1px solid #eee8dc!important;
+  border-radius:10px!important;
+  background:#fbfaf7!important;
+  color:#4d483e!important;
+  font-size:10px!important;
+  line-height:1.6!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-item{
+  padding:8px 10px!important;
+  border:1px solid #eee9df!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  color:#4a453b!important;
+  font-size:10px!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-item b{
+  color:#29251f!important;
+  white-space:nowrap;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .history-subline{
+  color:#898274!important;
+  font-size:9px!important;
+}
+@media(max-width:760px){
+  .page-content .pos-workspace #product-history-section{
+    align-items:flex-start!important;
+    padding:15px!important;
+  }
+  .page-content .pos-workspace #product-history-section h3{font-size:15px!important}
+  .page-content .pos-workspace .data-panel:has(#product-history-section) table{
+    min-width:1080px!important;
+  }
+  .page-content .pos-workspace .data-panel:has(#product-history-section) thead th{
+    padding:11px 9px!important;
+    font-size:8px!important;
+  }
+  .page-content .pos-workspace .data-panel:has(#product-history-section) tbody td{
+    padding:11px 9px!important;
+    font-size:9px!important;
+  }
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .text-action{
+    min-height:36px!important;
+    padding:8px 10px!important;
+    font-size:9px!important;
+  }
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-details{
+    padding:10px!important;
+    font-size:9px!important;
+  }
+}
