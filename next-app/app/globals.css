@@ -2485,3 +2485,78 @@ html, body {
 .pos-workspace .bill-item .bill-amount-field .line-total-edit{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:38px!important;min-height:38px!important;padding:8px 10px!important;border:1px solid #b9c7d8!important;border-radius:8px!important;background:#fff!important;color:#172942!important;font:800 14px/1.2 Manrope,Arial,sans-serif!important;text-align:left!important;font-variant-numeric:tabular-nums!important;box-sizing:border-box!important;outline:none!important;box-shadow:0 1px 2px rgba(23,41,67,.05)!important}
 .pos-workspace .bill-item .bill-amount-field .line-total-edit:focus{border-color:#b89558!important;box-shadow:0 0 0 3px rgba(184,149,88,.16)!important}
 @media(max-width:760px){.pos-workspace .bill-item .bill-amount-field{grid-area:total!important}.pos-workspace .bill-item .bill-amount-field .line-total-edit{height:44px!important;min-height:44px!important;font-size:16px!important}}
+
+
+/* Scoped exception: the Add Product / Product Profile overlay must remain its own
+   touch-friendly scroll container. The global page-flow rules above must not
+   disable scrolling inside this form. */
+.page-content .product-profile-page {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  scrollbar-gutter: stable;
+}
+.page-content .product-profile-page > div {
+  width: min(100%, 1100px);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.page-content .product-profile-page .product-form-grid {
+  min-width: 0;
+}
+.page-content .product-profile-page :where(input, select, textarea, button) {
+  touch-action: manipulation;
+}
+
+/* Keep catalogue row actions readable and reachable on desktop and touch screens. */
+.page-content .responsive-product-table tbody td:nth-child(11),
+.page-content .responsive-purchase-table tbody td:nth-child(11) {
+  min-width: 180px;
+  vertical-align: middle;
+}
+.page-content .responsive-product-table tbody td:nth-child(11) > button,
+.page-content .responsive-purchase-table tbody td:nth-child(11) > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  margin: 3px 5px 3px 0;
+  padding: 7px 11px;
+  border: 1px solid #dfe5ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #26384f;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: normal;
+  cursor: pointer;
+}
+.page-content .responsive-product-table tbody td:nth-child(11) > button.danger-action {
+  color: #b42318;
+  border-color: #f0d2d2;
+  background: #fff8f7;
+}
+@media (max-width: 760px) {
+  .page-content .product-profile-page {
+    padding: max(12px, env(safe-area-inset-top)) 10px max(18px, env(safe-area-inset-bottom)) !important;
+  }
+  .page-content .product-profile-page > div {
+    padding: 14px !important;
+    border-radius: 13px !important;
+  }
+  .page-content .responsive-product-table tbody td:nth-child(11),
+  .page-content .responsive-purchase-table tbody td:nth-child(11) {
+    min-width: 0;
+  }
+}
