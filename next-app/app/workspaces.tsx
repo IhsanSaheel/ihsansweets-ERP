@@ -277,11 +277,11 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     })();
   },[quickProductIds,quickProductStorageKey,quickProductsReadyKey,userId,orgId,supabase]);
   const editAllowance = (productId:string) => editingSale ? (editingSale.items||[]).filter((it:any)=>String(it.productId)===productId).reduce((sum:number,it:any)=>sum+n(it.qty),0) : 0;
-  const pendingStockQty = (productId:string, productBranch:string) => pendingSales.filter(p=>p.status!=="synced"&&String(p.sale?.branchId||"")===productBranch).reduce((sum,p)=>sum+(p.sale?.items||[]).filter((item:any)=>String(item.productId)===productId).reduce((qty:number,item:any)=>qty+n(item.qty),0),0);
+  const pendingStockQty = (productId:string, productBranch:string) => pendingSales.filter(p=>String(p.sale?.branchId||"")===productBranch).reduce((sum,p)=>sum+(p.sale?.items||[]).filter((item:any)=>String(item.productId)===productId).reduce((qty:number,item:any)=>qty+n(item.qty),0),0);
   const effectiveStock = (product:Product) => n(product.qty)+editAllowance(String(product.id))-pendingStockQty(String(product.id),String(product.branchId||""));
   const matches = branchProducts
     .filter(p => categoryFilter === "All" || String(p.category || "Uncategorised").trim() === categoryFilter)
-    // Keep zero and negative-stock products visible for permitted POS sales.
+    // Keep zero-stock products visible for search, but prevent adding them to a bill.
     .filter(p => !searchText(search) || [p.name, p.sku, p.category, p.barcode].some(value => searchText(value).includes(searchText(search))))
     .sort((a,b) => String(a.name).localeCompare(String(b.name)));
   const quickProducts = quickProductIds.map(id=>branchProducts.find(p=>String(p.id)===id)).filter(Boolean) as Product[];
