@@ -2802,3 +2802,70 @@ html, body {
 .pos-workspace .sync-status-failed .sync-status-dot{background:#b83232!important;box-shadow:0 0 0 4px rgba(184,50,50,.14)!important}
 .pos-workspace .sync-status-banner .secondary-btn{white-space:nowrap!important}
 @media(max-width:640px){.pos-workspace .sync-status-banner{display:flex!important;align-items:stretch!important;flex-direction:column!important;gap:10px!important;padding:14px!important}.pos-workspace .sync-status-banner .sync-status-copy b{font-size:13px!important}.pos-workspace .sync-status-banner .sync-status-copy p{font-size:11px!important}.pos-workspace .sync-status-banner .offline-queue-actions,.pos-workspace .sync-status-banner .offline-queue-actions button{width:100%!important}}
+
+
+/* Ihsan Sweets & Supplies — dashboard refresh */
+.page-content > .dashboard-welcome-row{
+  position:relative;align-items:center;gap:20px;padding:25px 28px;margin:0 0 19px;
+  border:1px solid #e9dfca;border-radius:18px;
+  background:radial-gradient(circle at 88% 18%,rgba(226,198,137,.22),transparent 30%),linear-gradient(115deg,#fff 0%,#fffdf8 58%,#f8f2e6 100%);
+  box-shadow:0 8px 26px rgba(45,35,18,.045);
+}
+.dashboard-welcome-row .section-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #eadcbb;border-radius:99px;background:#fbf6eb;color:#80602a!important;font-size:9px;letter-spacing:1.4px}
+.dashboard-welcome-row h1{margin:12px 0 6px;font-size:30px;line-height:1.2;letter-spacing:-1.1px;color:#211b11!important}
+.dashboard-welcome-row p{max-width:520px;font-size:12px;color:#777267!important;line-height:1.6}
+.dashboard-hero-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px;color:#817b6e;font-size:10px;font-weight:650}
+.dashboard-hero-meta>span:first-child{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:99px;background:#f2eee5;color:#6e572b}
+.dashboard-hero-meta>span:first-child:before{content:"";width:6px;height:6px;border-radius:50%;background:#b58b3b}
+.dashboard-hero-meta>span:first-child.offline{background:#fff3df;color:#95631c}
+.dashboard-hero-meta>span:first-child.offline:before{background:#d28b26}
+.dashboard-refresh-btn{min-height:42px;padding:0 15px;border-radius:10px;background:#fffdf8;border-color:#dfcfaa;color:#6e5424;font-weight:750}
+.dashboard-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 2px 11px}
+.dashboard-section-heading>div>span{font-size:10px;font-weight:850;letter-spacing:1.35px;color:#735722}
+.dashboard-section-heading p{margin:4px 0 0;font-size:11px;color:#858071}
+.dashboard-section-heading>small{font-size:10px;color:#969082}
+.page-content .dashboard-range-toolbar{border:1px solid #e9e1d1;border-radius:14px;background:linear-gradient(110deg,#fff 0%,#fffdf8 100%);box-shadow:0 4px 15px rgba(45,35,18,.035);padding:15px 18px}
+.page-content .dashboard-range-heading>b{color:#927643}
+.page-content .dashboard-range-heading>span{font-size:13px;color:#2b261d}
+.page-content .dashboard-range-controls button{min-height:34px;border-radius:8px;background:#faf9f6;border-color:#e9e4d9;color:#655f53}
+.page-content .dashboard-range-controls button.active{background:#f5ecd9;border-color:#d9c28e;color:#74551f}
+.page-content .metrics-grid{gap:12px;margin-bottom:19px}
+.page-content .metric-card{position:relative;min-height:142px;padding:17px 18px 18px;border:1px solid #eae5da!important;border-radius:14px!important;background:#fff!important;box-shadow:0 4px 15px rgba(43,35,20,.035)!important}
+.page-content .metric-card:hover{transform:translateY(-2px);border-color:#d8c28f!important;box-shadow:0 9px 23px rgba(43,35,20,.075)!important}
+.page-content .metric-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#6f6a5e!important;font-size:11px;font-weight:750}
+.page-content .metric-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#f8f1e4;color:#88672d;font-size:14px;font-weight:850}
+.page-content .metric-icon.green{background:#eaf5ef;color:#287c5d}
+.page-content .metric-icon.blue{background:#edf2f9;color:#466b9a}
+.page-content .metric-icon.violet{background:#f1eef8;color:#75609a}
+.page-content .metric-card>strong{margin:13px 0 5px;color:#211d16!important;font-size:23px;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.page-content .metric-card>small{max-width:100%;color:#827d72!important;font-size:9px;line-height:1.5}
+.page-content .metric-open-hint{margin-top:8px;color:#98753b!important;font-size:9px;font-weight:800}
+.page-content .dashboard-grid{gap:16px;margin-bottom:18px}
+.page-content .panel{border:1px solid #eae5da!important;border-radius:15px!important;background:#fff!important;box-shadow:0 4px 16px rgba(43,35,20,.035)!important}
+.page-content .panel-head h3{color:#282319!important;font-size:14px}
+.page-content .panel-head p{color:#817b70!important}
+.page-content .chart-total{color:#282319}
+.page-content .bar-track{background:#f1eee7}
+.page-content .bar-fill{background:linear-gradient(180deg,#d9bd7c,#98702d)}
+.page-content .stock-summary{background:#fbf8f1;border-color:#eee4d0}
+.page-content .branch-performance-panel{padding:20px 22px}
+.page-content .recent-panel .table-wrap{border-radius:10px}
+@media(max-width:760px){
+  .page-content > .dashboard-welcome-row{align-items:flex-start;padding:19px 17px;margin-bottom:15px;border-radius:15px}
+  .dashboard-welcome-row h1{font-size:24px;letter-spacing:-.7px}
+  .dashboard-welcome-row p{font-size:11px}
+  .dashboard-refresh-btn{min-height:38px;padding:0 11px;font-size:10px}
+  .dashboard-section-heading{align-items:flex-start;flex-direction:column;gap:4px}
+  .page-content .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .page-content .metric-card{min-height:128px;padding:13px 12px}
+  .page-content .metric-card>strong{font-size:18px}
+  .page-content .metric-card>small{font-size:8px}
+  .page-content .metric-top{font-size:9px}
+  .page-content .metric-icon{width:28px;height:28px}
+  .page-content .dashboard-grid{grid-template-columns:1fr;gap:11px}
+  .page-content .branch-performance-panel{padding:15px}
+}
+@media(max-width:360px){
+  .page-content .metric-card>strong{font-size:16px}
+  .page-content .metric-open-hint{font-size:8px}
+}
