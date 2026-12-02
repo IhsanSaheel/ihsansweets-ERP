@@ -4,11 +4,11 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Ihsan Sweets & Supplies App | Install the POS on Any Device",
   description: "Open Ihsan Sweets & Supplies, install the business POS on Android, iPhone, Windows, Mac and Chromebook, and use the prepared POS offline.",
-  alternates: { canonical: "https://etihad-traders-saheel5.vercel.app/download" },
+  alternates: { canonical: "https://ihsan-sweets-supplies.vercel.app/download" },
   openGraph: {
     title: "Ihsan Sweets & Supplies — Retail & Wholesale POS",
     description: "Install Ihsan Sweets & Supplies on your phone, laptop or Chromebook.",
-    url: "https://etihad-traders-saheel5.vercel.app/download",
+    url: "https://ihsan-sweets-supplies.vercel.app/download",
     siteName: "Ihsan Sweets & Supplies",
     type: "website"
   }
@@ -22,7 +22,7 @@ export default function DownloadPage() {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Android, iOS, Windows, macOS, ChromeOS",
     description: "Retail and wholesale business management with point of sale and offline sales queue.",
-    url: "https://etihad-traders-saheel5.vercel.app/"
+    url: "https://ihsan-sweets-supplies.vercel.app/"
   };
   return <main style={{minHeight:"100vh",background:"#101d35",color:"#fff",fontFamily:"Arial,sans-serif",padding:"clamp(24px,6vw,72px)",display:"grid",alignItems:"center"}}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData)}} />
