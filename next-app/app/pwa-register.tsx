@@ -12,11 +12,17 @@ export function PWARegister() {
 
   useEffect(() => {
     const hostname = window.location.hostname.toLowerCase();
-    // Support the stable production alias and Vercel's unique deployment aliases.
-    // Each alias has its own origin and must register its own offline worker.
-    const isOfficialHost = hostname === "ihsan-sweets-supplies.vercel.app"
-      || hostname === "etihadsweets.app"
-      || hostname === "www.etihadsweets.app";
+    // All known production aliases for this app must open the app directly.
+    const officialHosts = new Set([
+      "ihsan-sweets-supplies.vercel.app",
+      "ihsan-sweets-supplies-saheel5.vercel.app",
+      "ihsan-sweets-supplies-l39nv2zxq-saheel5.vercel.app",
+      "etihad-traders-saheel5.vercel.app",
+      "etihad-traders-rho.vercel.app",
+      "etihadsweets.app",
+      "www.etihadsweets.app",
+    ]);
+    const isOfficialHost = officialHosts.has(hostname);
     setOfficialHost(isOfficialHost);
     if (!isOfficialHost) return;
     const ua = window.navigator.userAgent;
@@ -29,10 +35,7 @@ export function PWARegister() {
       reloadingForUpdate = true;
       window.location.reload();
     };
-    const onControllerChange = () => {
-      // A new worker now controls this installed app. Reload once to fetch its new UI.
-      refreshToUpdatedApp();
-    };
+    const onControllerChange = () => refreshToUpdatedApp();
     const onAppVisible = () => {
       if (document.visibilityState === "visible") {
         void navigator.serviceWorker?.getRegistration().then(registration => registration?.update());
@@ -43,11 +46,9 @@ export function PWARegister() {
     window.addEventListener("appinstalled",onInstalled);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.addEventListener("controllerchange",onControllerChange);
-      navigator.serviceWorker.register("/sw.js?release=20261203-1",{updateViaCache:"none"}).then(registration => {
+      navigator.serviceWorker.register("/sw.js?release=20261203-2",{updateViaCache:"none"}).then(registration => {
         const activateWaitingWorker = () => {
-          if (registration.waiting && navigator.serviceWorker.controller) {
-            registration.waiting.postMessage({type:"SKIP_WAITING"});
-          }
+          if (registration.waiting && navigator.serviceWorker.controller) registration.waiting.postMessage({type:"SKIP_WAITING"});
         };
         activateWaitingWorker();
         void registration.update();
@@ -55,9 +56,7 @@ export function PWARegister() {
         registration.addEventListener("updatefound",() => {
           const worker = registration.installing;
           if(worker) worker.addEventListener("statechange",() => {
-            if(worker.state === "installed" && navigator.serviceWorker.controller) {
-              worker.postMessage({type:"SKIP_WAITING"});
-            }
+            if(worker.state === "installed" && navigator.serviceWorker.controller) worker.postMessage({type:"SKIP_WAITING"});
           });
         });
         window.addEventListener("focus",onAppVisible);
@@ -83,9 +82,7 @@ export function PWARegister() {
     } else if(ios) setShowIosHelp(value=>!value);
   }
 
-  if(officialHost === null) return null;
-  if(!officialHost) return <div className="pwa-install-wrap"><a className="pwa-install-button" href="https://etihad-traders-saheel5.vercel.app/">Open official Ihsan Sweets & Supplies app</a></div>;
-  if(installed) return null;
+  if(officialHost === null || !officialHost || installed) return null;
   if(!installEvent && !ios) return null;
   return <div className="pwa-install-wrap">
     <button className="pwa-install-button" onClick={install} aria-label="Install Ihsan Sweets & Supplies app">
