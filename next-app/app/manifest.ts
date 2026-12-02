@@ -15,7 +15,12 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#080807",
     categories: ["business", "productivity"],
     icons: [
-      { src: "/ihsan-sweets-logo.webp?v=ihsan-raster-icon-20261203", sizes: "any", type: "image/webp", purpose: "any" }
+      {
+        src: "/ihsan-sweets-logo.webp?v=ihsan-raster-icon-20261203-2",
+        sizes: "any",
+        type: "image/webp",
+        purpose: "any"
+      }
     ]
   };
 }
