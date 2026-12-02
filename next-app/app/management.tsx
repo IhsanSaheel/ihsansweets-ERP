@@ -352,7 +352,7 @@ export function ReportsWorkspace({rows}:{rows:Row[]}){
   const totalAmount=reportRows.reduce((sum,x)=>sum+Number(x.total||0),0);
   const totalProfit=reportRows.reduce((sum,x)=>sum+Number(x.profit||0),0);
   const rowsOut:any[][]=[
-   ["ETIHAD PRIME SUPPLIES · BUSINESS REPORT"],
+   ["IHSAN SWEETS & SUPPLIES · BUSINESS REPORT"],
    ["Report",reportNames[report]||report],
    ["From",dateFrom],["To",dateTo],["Branch",branchLabel],["Currency","PKR"],["Exported at (Pakistan time)",exportedAt],
    [],
@@ -364,7 +364,7 @@ export function ReportsWorkspace({rows}:{rows:Row[]}){
   const csv=rowsOut.map(r=>r.map(csvCell).join(",")).join("\r\n");
   const blob=new Blob(["\\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
   const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;
-  a.download="etihad-prime-supplies-"+report+"-"+dateFrom+"-to-"+dateTo+".csv";
+  a.download="ihsan-sweets-supplies-"+report+"-"+dateFrom+"-to-"+dateTo+".csv";
   document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  return <div className="reports-workspace"><div className="welcome-row"><div><div className="section-kicker">BUSINESS INTELLIGENCE</div><h1>Reports & analytics</h1><p>Detailed business reports with date, branch, hour, weekday, product, brand, category, salesperson, cashier, tax and customer analysis.</p></div><div className="editor-actions"><button className="outline-btn" onClick={exportCsv}>Export CSV</button><button className="outline-btn" onClick={print}>Print report</button></div></div>
