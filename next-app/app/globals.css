@@ -3450,3 +3450,167 @@ html, body {
     grid-template-columns:1fr!important;
   }
 }
+
+
+/* POS usability pass — visual-only, scoped to the New Sale workspace. */
+.page-content .pos-workspace .pos-catalog,
+.page-content .pos-workspace .pos-bill{
+  background:#fff!important;
+  border:1px solid #e8e2d6!important;
+  border-radius:16px!important;
+  box-shadow:0 5px 20px rgba(37,31,20,.045)!important;
+}
+.page-content .pos-workspace .pos-panel-kicker{
+  color:#9a7942!important;
+  font-size:9px!important;
+  font-weight:850!important;
+  letter-spacing:.13em!important;
+}
+.page-content .pos-workspace .pos-catalog-head p,
+.page-content .pos-workspace .bill-title p{
+  color:#777164!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+}
+.page-content .pos-workspace .pos-search:focus,
+.page-content .pos-workspace .pos-quick-filter:focus,
+.page-content .pos-workspace .customer-box input:focus,
+.page-content .pos-workspace .payment-box input:focus,
+.page-content .pos-workspace .payment-box select:focus{
+  outline:3px solid rgba(190,151,83,.2)!important;
+  border-color:#b9975d!important;
+}
+.page-content .pos-workspace .pos-category-bar{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  gap:7px!important;
+  max-width:100%!important;
+  padding:3px 1px 9px!important;
+  overflow-x:auto!important;
+  overscroll-behavior-x:contain!important;
+  scrollbar-width:thin!important;
+}
+.page-content .pos-workspace .pos-category-bar button{
+  flex:0 0 auto!important;
+  min-height:38px!important;
+  padding:8px 13px!important;
+  border:1px solid #e8e1d4!important;
+  border-radius:999px!important;
+  background:#faf9f6!important;
+  color:#625b4e!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+}
+.page-content .pos-workspace .pos-category-bar button.active{
+  border-color:#b99558!important;
+  background:#29271f!important;
+  color:#fff!important;
+}
+.page-content .pos-workspace .pos-product{
+  text-align:left!important;
+  border:1px solid #e9e4da!important;
+  background:linear-gradient(155deg,#fff 0%,#fcfbf8 100%)!important;
+  color:#29271f!important;
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease!important;
+}
+.page-content .pos-workspace .pos-product:focus-visible,
+.page-content .pos-workspace .pos-category-bar button:focus-visible,
+.page-content .pos-workspace .pos-tabs button:focus-visible{
+  outline:3px solid rgba(185,149,88,.35)!important;
+  outline-offset:2px!important;
+}
+.page-content .pos-workspace .pos-product:active{
+  transform:scale(.985)!important;
+}
+.page-content .pos-workspace .pos-product .product-initial{
+  display:grid!important;
+  place-items:center!important;
+  width:32px!important;
+  height:32px!important;
+  border-radius:9px!important;
+  background:#f3eee3!important;
+  color:#8b6b35!important;
+  font-size:13px!important;
+  font-weight:850!important;
+}
+.page-content .pos-workspace .pos-product em{
+  color:#806638!important;
+  font-size:10px!important;
+  font-style:normal!important;
+  font-weight:800!important;
+}
+.page-content .pos-workspace .bill-item{
+  border:1px solid #eee8dc!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  padding:11px!important;
+  box-shadow:0 2px 8px rgba(38,32,21,.025)!important;
+}
+.page-content .pos-workspace .bill-product b{
+  color:#29271f!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+  overflow-wrap:anywhere!important;
+}
+.page-content .pos-workspace .bill-item input,
+.page-content .pos-workspace .bill-item select{
+  border:1px solid #e5dfd3!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#29271f!important;
+  min-height:40px!important;
+}
+.page-content .pos-workspace .bill-item input:focus,
+.page-content .pos-workspace .bill-item select:focus{
+  outline:3px solid rgba(190,151,83,.18)!important;
+  border-color:#b9975d!important;
+}
+.page-content .pos-workspace .bill-item .qty-control button,
+.page-content .pos-workspace .bill-item .remove-item{
+  min-width:40px!important;
+  min-height:40px!important;
+  border-radius:8px!important;
+}
+.page-content .pos-workspace .customer-box,
+.page-content .pos-workspace .payment-box{
+  border-radius:12px!important;
+}
+.page-content .pos-workspace .checkout-btn{
+  box-shadow:0 5px 13px rgba(35,31,22,.12)!important;
+}
+@media(max-width:760px){
+  .page-content .pos-workspace .pos-catalog-head{
+    align-items:flex-start!important;
+  }
+  .page-content .pos-workspace .pos-quick-manage{
+    min-height:42px!important;
+    white-space:nowrap!important;
+  }
+  .page-content .pos-workspace .pos-category-bar{
+    margin:0 -2px 8px!important;
+  }
+  .page-content .pos-workspace .pos-products{
+    gap:9px!important;
+  }
+  .page-content .pos-workspace .pos-product{
+    min-height:138px!important;
+  }
+  .page-content .pos-workspace .bill-item{
+    gap:8px!important;
+    margin-bottom:9px!important;
+  }
+}
+@media(max-width:390px){
+  .page-content .pos-workspace .pos-product{
+    min-height:145px!important;
+    padding:9px!important;
+  }
+  .page-content .pos-workspace .pos-product b{
+    font-size:11px!important;
+  }
+  .page-content .pos-workspace .bill-item input,
+  .page-content .pos-workspace .bill-item select{
+    min-height:42px!important;
+  }
+}
