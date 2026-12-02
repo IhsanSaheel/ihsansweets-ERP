@@ -228,7 +228,7 @@ export default function Home() {
     const timer=window.setInterval(()=>void refreshSyncCounts(),15000);
     return ()=>window.clearInterval(timer);
   },[refreshSyncCounts,rows.length,offlineMode]);
-  const runSafeSync = useCallback(async () => {
+  const runSafeSync = useCallback(async (automatic=false) => {
     const userId=session?.user.id || offlineUserId;
     if(!userId || !orgId) return;
     if(!navigator.onLine){setSyncOnline(false);setSyncMessage("Your records remain saved on this device. Connect to the internet to synchronise.");return;}
@@ -236,7 +236,9 @@ export default function Home() {
     setSyncBusy(true);setSyncMessage("Checking pending records…");
     let salesDone=0,changesDone=0,issues=0;
     try {
-      const sales=await listPendingSales(orgId,userId);
+      const queuedSales=await listPendingSales(orgId,userId);
+      // Automatic reconnect sync retries only pending items. Failed items stay visible for manual review.
+      const sales=automatic?queuedSales.filter(item=>item.status==="pending"):queuedSales;
       for(const item of sales){
         try {
           if(item.status==="failed") await updatePendingSale({...item,status:"pending",lastError:undefined});
@@ -262,6 +264,14 @@ export default function Home() {
       setSyncMessage("Sync could not finish. Your unsynced records remain on this device. "+String(error?.message||"Please try again when connected."));
     } finally {setSyncBusy(false);await refreshSyncCounts();}
   },[session?.user.id,offlineUserId,orgId,supabase,syncBusy,refreshSyncCounts,loadBusiness]);
+
+  useEffect(()=>{
+    if(!syncOnline || !session?.user.id || !orgId || offlineMode || syncBusy) return;
+    // Never auto-retry failed sales; only retry pending items after connectivity returns.
+    if(pendingSalesCount<=pendingSalesFailed && pendingChangesCount===0) return;
+    const timer=window.setTimeout(()=>void runSafeSync(true),1200);
+    return ()=>window.clearTimeout(timer);
+  },[syncOnline,session?.user.id,orgId,offlineMode,syncBusy,pendingSalesCount,pendingSalesFailed,pendingChangesCount,runSafeSync]);
 
   useEffect(() => {
     // Supabase emits INITIAL_SESSION after it has restored the persisted login.
