@@ -8,13 +8,14 @@ import type { Session } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase";
 import { getOfflineBusinessSnapshot, saveOfflineBusinessSnapshot, OFFLINE_SNAPSHOT_MAX_AGE_MS, type OfflineBusinessRow } from "@/lib/offline-business";
 import { listPendingRecordMutations, removePendingRecordMutation } from "@/lib/offline-records";
+import { listPendingSales, updatePendingSale, removePendingSale } from "@/lib/offline-sales";
 type RecordRow = { collection: string; record_id: string; branch_ids: string[]; data: Record<string, any>; updated_at: string; updated_by?: string };
-type ModuleKey = "overview" | "cashregister" | "sales" | "returns" | "products" | "customers" | "purchases" | "suppliers" | "expenses" | "branches" | "payments" | "transfers" | "reports" | "employees" | "settings" | "recyclebin";
+type ModuleKey = "sync" | "overview" | "cashregister" | "sales" | "returns" | "products" | "customers" | "purchases" | "suppliers" | "expenses" | "branches" | "payments" | "transfers" | "reports" | "employees" | "settings" | "recyclebin";
 const NAV: { group: string; items: { id: ModuleKey; label: string; icon: string }[] }[] = [
   { group: "WORKSPACE", items: [{id:"overview",label:"Overview",icon:"⌂"},{id:"cashregister",label:"Cash register",icon:"＄"},{id:"sales",label:"Sales & POS",icon:"▣"},{id:"returns",label:"Sales returns",icon:"↩"},{id:"customers",label:"Customer & Ledger",icon:"♙"},{id:"purchases",label:"Purchases",icon:"⇩"},{id:"suppliers",label:"Suppliers",icon:"♧"},{id:"expenses",label:"Expenses",icon:"−"}] },
   { group: "PRODUCT & RESTOCK", items: [{id:"products",label:"Product & Restock",icon:"▤"}] },
   { group: "MANAGEMENT", items: [{id:"branches",label:"Branches",icon:"⌖"},{id:"payments",label:"Payments",icon:"＄"},{id:"reports",label:"Reports & analytics",icon:"▥"},{id:"employees",label:"Employees & payroll",icon:"♧"}] },
-  { group: "SYSTEM", items: [{id:"recyclebin",label:"Recycle Bin",icon:"▣"},{id:"settings",label:"Settings",icon:"⚙"}] },
+  { group: "SYSTEM", items: [{id:"sync",label:"Sync & backups",icon:"⇅"},{id:"recyclebin",label:"Recycle Bin",icon:"▣"},{id:"settings",label:"Settings",icon:"⚙"}] },
 ];
 const COLLECTION: Partial<Record<ModuleKey,string>> = {sales:"mberp_sales",returns:"mberp_sales_returns",products:"mberp_products",branches:"mberp_branches",payments:"mberp_payments",transfers:"mberp_transfers",purchases:"mberp_purchases",suppliers:"mberp_suppliers"};
 const BRAND_LOGO_URL = "/brand-logo.svg?v=ihsan-20261130";
@@ -71,6 +72,13 @@ export default function Home() {
   const [customEnd,setCustomEnd] = useState("");
   const [salesStartTab,setSalesStartTab] = useState<"new"|"history">("new");
   const [productSection,setProductSection] = useState("products");
+  const [syncOnline,setSyncOnline] = useState(true);
+  const [syncBusy,setSyncBusy] = useState(false);
+  const [syncMessage,setSyncMessage] = useState("");
+  const [pendingSalesCount,setPendingSalesCount] = useState(0);
+  const [pendingSalesFailed,setPendingSalesFailed] = useState(0);
+  const [pendingChangesCount,setPendingChangesCount] = useState(0);
+  const [lastSyncAt,setLastSyncAt] = useState<number|null>(null);
 
   useEffect(()=>{const timer=window.setInterval(()=>setClockTime(new Date()),1000);return ()=>window.clearInterval(timer);},[]);
 
@@ -198,6 +206,63 @@ export default function Home() {
     if(recordsError) setLoading(false);
   },[supabase]);
 
+  const refreshSyncCounts = useCallback(async () => {
+    const userId=session?.user.id || offlineUserId;
+    if(!userId || !orgId) return;
+    try {
+      const [sales,changes]=await Promise.all([listPendingSales(orgId,userId),listPendingRecordMutations(orgId,userId)]);
+      setPendingSalesCount(sales.length);
+      setPendingSalesFailed(sales.filter(item=>item.status==="failed").length);
+      setPendingChangesCount(changes.length);
+    } catch(error) { console.warn("Could not read pending sync counts.",error); }
+  },[session?.user.id,offlineUserId,orgId]);
+  useEffect(()=>{
+    const updateNetwork=()=>setSyncOnline(navigator.onLine);
+    updateNetwork();
+    window.addEventListener("online",updateNetwork);
+    window.addEventListener("offline",updateNetwork);
+    return ()=>{window.removeEventListener("online",updateNetwork);window.removeEventListener("offline",updateNetwork);};
+  },[]);
+  useEffect(()=>{
+    void refreshSyncCounts();
+    const timer=window.setInterval(()=>void refreshSyncCounts(),15000);
+    return ()=>window.clearInterval(timer);
+  },[refreshSyncCounts,rows.length,offlineMode]);
+  const runSafeSync = useCallback(async () => {
+    const userId=session?.user.id || offlineUserId;
+    if(!userId || !orgId) return;
+    if(!navigator.onLine){setSyncOnline(false);setSyncMessage("Your records remain saved on this device. Connect to the internet to synchronise.");return;}
+    if(syncBusy)return;
+    setSyncBusy(true);setSyncMessage("Checking pending records…");
+    let salesDone=0,changesDone=0,issues=0;
+    try {
+      const sales=await listPendingSales(orgId,userId);
+      for(const item of sales){
+        try {
+          if(item.status==="failed") await updatePendingSale({...item,status:"pending",lastError:undefined});
+          const {data,error}=await supabase.rpc("etihad_create_sale",item.rpcArgs);
+          if(error || !data?.success){
+            const detail=error?.message||"The server could not confirm this sale.";
+            const transient=!error?.code && /fetch|network|timeout|offline|load failed|connection|request failed|temporarily unavailable/i.test(detail);
+            await updatePendingSale({...item,status:transient?"pending":"failed",lastError:detail});
+            issues++; if(transient) break;
+          } else { await removePendingSale(item.id); salesDone++; }
+        } catch { issues++; break; }
+      }
+      const changes=await listPendingRecordMutations(orgId,userId);
+      for(const mutation of changes){
+        const {error}=await supabase.from("etihad_records").upsert({org_id:orgId,collection:mutation.collection,record_id:mutation.recordId,branch_ids:mutation.branchIds,data:mutation.data,updated_by:userId},{onConflict:"org_id,collection,record_id"});
+        if(error){issues++;break;}
+        await removePendingRecordMutation(mutation.id);changesDone++;
+      }
+      if(salesDone||changesDone){await loadBusiness(userId);setLastSyncAt(Date.now());}
+      await refreshSyncCounts();
+      setSyncMessage(issues?salesDone+" sales and "+changesDone+" changes synchronised. "+issues+" item(s) remain queued for attention.":"Sync check complete: "+salesDone+" sales and "+changesDone+" changes synchronised.");
+    } catch(error:any) {
+      setSyncMessage("Sync could not finish. Your unsynced records remain on this device. "+String(error?.message||"Please try again when connected."));
+    } finally {setSyncBusy(false);await refreshSyncCounts();}
+  },[session?.user.id,offlineUserId,orgId,supabase,syncBusy,refreshSyncCounts,loadBusiness]);
+
   useEffect(() => {
     // Supabase emits INITIAL_SESSION after it has restored the persisted login.
     // Use this single auth event as the source of truth. Calling getSession()
@@ -277,7 +342,7 @@ export default function Home() {
   const records = (name:string) => scopedRows.filter(r=>r.collection===name).map(r=>r.data || {});
   const roleDefaults:Record<string,string[]>={owner:["cashregister","sales","returns","products","customers","purchases","suppliers","expenses","branches","payments","transfers","reports","employees","settings"],manager:["cashregister","sales","returns","products","customers","purchases","suppliers","expenses","branches","payments","transfers","reports","employees"],cashier:["cashregister","sales","returns","customers","payments"],stockkeeper:["products","transfers","purchases"],accountant:["cashregister","sales","returns","customers","suppliers","payments","expenses","reports"]};
   const permissionAliases:Record<string,string[]>={cashregister:["cashregister","payments","reports"],customers:["customers","customer_balances","sales"],returns:["returns","sales_returns"],transfers:["transfers","stock"],products:["products"],sales:["sales"],purchases:["purchases"],suppliers:["suppliers"],payments:["payments"],expenses:["expenses"],reports:["reports"],employees:["employees"]};
-  const permitted=(id:ModuleKey)=>{if(String(role).trim().toLowerCase()==="owner")return true;if(offlineMode)return id==="sales"||id==="overview";if(id==="overview")return true;if(id==="branches")return false;if(id==="settings")return true;const hasExplicit=Object.keys(permissions).length>0;return hasExplicit?(permissionAliases[id]||[id]).some(key=>permissions[key]===true):(roleDefaults[role]||[]).includes(id);};
+  const permitted=(id:ModuleKey)=>{if(String(role).trim().toLowerCase()==="owner")return true;if(offlineMode)return id==="sales"||id==="overview"||id==="sync";if(id==="overview")return true;if(id==="branches")return false;if(id==="settings"||id==="sync")return true;const hasExplicit=Object.keys(permissions).length>0;return hasExplicit?(permissionAliases[id]||[id]).some(key=>permissions[key]===true):(roleDefaults[role]||[]).includes(id);};
   const visibleNav=NAV.map(group=>({...group,items:group.items.filter(item=>permitted(item.id))})).filter(group=>group.items.length>0);
   useEffect(()=>{if(session&&!permitted(module))setModule("overview");},[role,permissions,module,session]);
 
@@ -440,7 +505,7 @@ export default function Home() {
       <div className="page-content">
         {offlineMode&&<div className="offline-mode-banner" role="status">OFFLINE MODE · All sections are available using this device’s last saved business records. Some changes still need an internet connection and will not be posted until synced.</div>}
         {error&&<div className={offlineMode?"offline-mode-notice":"notice-error"}>{error}</div>}
-        {module==="overview"?<><div className="welcome-row dashboard-welcome-row"><div><div className="section-kicker">BUSINESS OVERVIEW</div><h1>Good {Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(now))<12?"morning":Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(now))<18?"afternoon":"evening"} <span>👋</span></h1><p>Here’s what’s happening across {orgName} today.</p><div className="dashboard-hero-meta"><span className={offlineMode?"offline":"online"}>{offlineMode?"OFFLINE SNAPSHOT":"BUSINESS WORKSPACE"}</span><span>{pakistanDateLabel(todayKey,{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</span></div></div><button className="outline-btn dashboard-refresh-btn" onClick={()=>activeUserId&&loadBusiness(activeUserId)}>↻ <span>Refresh data</span></button></div>
+        {module==="sync"?<section style={{display:"grid",gap:18}}><div className="welcome-row"><div><div className="section-kicker">DATA PROTECTION</div><h1>Sync & backups</h1><p>Monitor pending sales and offline changes. Your existing device records are preserved.</p></div><button className="primary-btn" onClick={runSafeSync} disabled={syncBusy||!syncOnline}>{syncBusy?"Synchronising…":"↻ Sync now"}</button></div><section className="panel" style={{padding:22,display:"grid",gap:16}}><div style={{display:"flex",alignItems:"center",gap:10}}><span style={{width:11,height:11,borderRadius:20,background:syncOnline?"#168653":"#c47b27"}}/><div><b>{syncOnline?"Internet connection available":"Offline — records saved on this device"}</b><div style={{color:"#667085",fontSize:13,marginTop:4}}>{offlineMode?"Using your encrypted offline workspace":"Cloud sync can run when a connection is available"}</div></div></div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:12}}><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Pending sales</small><h2 style={{fontSize:30,margin:"6px 0"}}>{pendingSalesCount}</h2><small style={{color:pendingSalesFailed?"#b45309":"#687386"}}>{pendingSalesFailed} need attention</small></div><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Pending offline changes</small><h2 style={{fontSize:30,margin:"6px 0"}}>{pendingChangesCount}</h2><small style={{color:"#687386"}}>Product and business record updates</small></div><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Last successful sync</small><h2 style={{fontSize:17,margin:"12px 0"}}>{lastSyncAt?new Date(lastSyncAt).toLocaleString("en-PK"):"Not recorded in this session"}</h2><small style={{color:"#687386"}}>No local records are deleted by this screen</small></div></div>{syncMessage&&<div role="status" style={{padding:13,borderRadius:10,background:"#f4f7fb",color:"#26364d"}}>{syncMessage}</div>}<div style={{fontSize:13,color:"#667085",lineHeight:1.7}}>Automatic retry runs when you open the POS, reconnect, or return to the app. Use <b>Sync now</b> to process queued records from this screen. Failed records stay on this device for review; they are not silently discarded.</div></section></section>:module==="overview"?<><div className="welcome-row dashboard-welcome-row"><div><div className="section-kicker">BUSINESS OVERVIEW</div><h1>Good {Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(now))<12?"morning":Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(now))<18?"afternoon":"evening"} <span>👋</span></h1><p>Here’s what’s happening across {orgName} today.</p><div className="dashboard-hero-meta"><span className={offlineMode?"offline":"online"}>{offlineMode?"OFFLINE SNAPSHOT":"BUSINESS WORKSPACE"}</span><span>{pakistanDateLabel(todayKey,{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</span></div></div><button className="outline-btn dashboard-refresh-btn" onClick={()=>activeUserId&&loadBusiness(activeUserId)}>↻ <span>Refresh data</span></button></div>
           {loading?<div className="loading-panel">Loading your live business data…</div>:<><section className="dashboard-range-toolbar"><div className="dashboard-range-heading"><b>REPORT PERIOD</b><span>{periodLabel}</span></div><div className="dashboard-range-controls"><button type="button" className={dashboardRange==="week"?"active":""} onClick={()=>setDashboardRange("week")}>7 days</button><button type="button" className={dashboardRange==="month"?"active":""} onClick={()=>setDashboardRange("month")}>This month</button><button type="button" className={dashboardRange==="lastMonth"?"active":""} onClick={()=>setDashboardRange("lastMonth")}>Last month</button><button type="button" className={dashboardRange==="custom"?"active":""} onClick={()=>setDashboardRange("custom")}>Custom</button></div>{dashboardRange==="custom"&&<div className="dashboard-custom-dates"><label>From <input type="date" value={customStart||currentMonthStart} onChange={e=>setCustomStart(e.target.value)}/></label><label>To <input type="date" value={customEnd||todayKey} onChange={e=>setCustomEnd(e.target.value)}/></label></div>}{!rangeIsValid&&<p className="dashboard-range-error">Start date must be on or before end date.</p>}</section><div className="dashboard-section-heading"><div><span>PERFORMANCE SNAPSHOT</span><p>Key business figures for the selected period</p></div><small>Tap any card to open details</small></div><div className="metrics-grid"><Metric label="Sales in period" value={money(monthTotal)} icon="↗" tone="gold" note={monthSales.length+" recorded invoices · including tax"} onClick={()=>{setSalesStartTab("history");setModule("sales");setQuery("");}}/><Metric label="Payments received in period" value={money(monthCashReceived)} icon="＄" tone="green" note="Recorded customer payments collected during this period" onClick={()=>{setModule("payments");setQuery("");}}/><Metric label="Customer advances applied" value={money(monthAdvanceApplied)} icon="↗" tone="blue" note="Existing customer credit used to settle invoices; not new cash" onClick={()=>{setModule("payments");setQuery("");}}/><Metric label="Legacy / unallocated paid" value={money(monthUnallocatedPaid)} icon="!" tone={monthUnallocatedPaid>0?"blue":"green"} note="Invoice amounts marked paid without a matching payment or advance record" onClick={()=>{setModule("reports");setQuery("");}}/><Metric label="Gross profit in period" value={monthGrossProfit===null?"Incomplete":money(monthGrossProfit)} icon="◈" tone={monthGrossProfit===null?"blue":"green"} note={monthGrossProfit===null?missingCostSales.length+" invoices need saved item cost":"Invoice profit after recorded returns · saved item costs only"} onClick={()=>{setSalesStartTab("history");setModule("sales");setQuery("");}}/><Metric label="Net profit in period" value={monthNetProfit===null?"Incomplete":money(monthNetProfit)} icon="↗" tone={monthNetProfit===null?"blue":monthNetProfit>=0?"green":"blue"} note={monthNetProfit===null?"Cannot verify until item costs are available":"Gross profit less recorded operating expenses"} onClick={()=>{setModule("expenses");setQuery("");}}/><Metric label="Outstanding balance" value={money(outstanding)} icon="◷" tone="blue" note="Across active recorded invoices" onClick={()=>{setSalesStartTab("history");setModule("sales");setQuery("");}}/><Metric label="Dues on period invoices" value={money(monthOutstanding)} icon="◷" tone="blue" note="Unpaid balance on invoices in this period" onClick={()=>{setSalesStartTab("history");setModule("sales");setQuery("");}}/><Metric label="Stock cost value" value={money(stockCostValue)} icon="▤" tone="violet" note="Current on-hand qty × current product cost" onClick={()=>{setModule("products");setQuery("");}}/><Metric label="Active branches" value={String(branches.filter(b=>b.active!==false).length)} icon="⌖" tone="green" note={branches.length+" total branches"} onClick={()=>{setModule("branches");setQuery("");}}/></div>
           <div className="dashboard-grid"><section className="panel chart-panel"><div className="panel-head"><div><h3>Sales activity</h3><p>Daily invoice totals · last 7 days</p></div><span className="panel-badge">THIS WEEK</span></div><div className="chart-total">{money(daily.reduce((n,d)=>n+d.total,0))}<small>Recorded sales</small></div><div className="bar-chart">{daily.map(d=>{const key=d.key;return <button type="button" className={"bar-col bar-select "+(selectedActivityDate===key?"active":"")} key={key} onClick={()=>setSelectedActivityDate(selectedActivityDate===key?"":key)} title={"View sales for "+pakistanDateLabel(key,{day:"2-digit",month:"short",year:"numeric"})+" · "+money(d.total)}><div className="bar-track"><div className="bar-fill" style={{height:Math.max(4,d.total/maxDaily*100)+"%"}}></div></div><small>{d.label}</small></button>;})}</div>{selectedActivityDate&&<div className="activity-drilldown"><div className="panel-head"><div><h4>Sales on {pakistanDateLabel(selectedActivityDate,{day:"2-digit",month:"short",year:"numeric"})}</h4><p>{selectedDaySales.length} invoices · {money(selectedDaySales.reduce((sum,s)=>sum+amount(s.total),0))}</p></div><button className="text-action" onClick={()=>setSelectedActivityDate("")}>Close</button></div>{selectedDaySales.map((s,i)=><div className="activity-sale-row" key={s.id||i}><span><b>{s.invoiceNo||"Invoice"}</b><small>{s.customerName||"Walk-in"} · {s.branchName||"—"} · {s.date?new Date(s.date).toLocaleTimeString("en-PK",{timeZone:"Asia/Karachi"}):"—"}</small></span><strong>{money(amount(s.total))}</strong></div>)}{!selectedDaySales.length&&<div className="empty-inline">No sales were recorded on this date.</div>}</div>}</section>
           <section className="panel stock-panel"><div className="panel-head"><div><h3>Stock attention</h3><p>Low stock and batches expiring within 30 days</p></div><button className="text-action" onClick={()=>setModule("products")}>View stock →</button></div><div className="stock-summary"><div className="stock-number">{(lowStock.length+expiryAlerts.length).toString().padStart(2,"0")}</div><div><b>{lowStock.length||expiryAlerts.length?"Needs a look":"All clear"}</b><small>{lowStock.length||expiryAlerts.length?`${lowStock.length} low-stock items · ${expiredBatchCount} expired · ${expiringWithin7DaysCount} due within 7 days · ${expiring8To30DaysCount} due in 8–30 days`:"No low-stock or near-expiry batches currently need attention"}</small></div></div><div className="stock-list">{lowStock.slice(0,3).map((p,i)=><div className="stock-row" key={p.id||i}><span className="stock-avatar">{String(p.name||"P").slice(0,1).toUpperCase()}</span><div className="stock-name"><b>{p.name||"Unnamed product"}</b><small>Low stock · {p.sku||"No SKU"}</small></div><span className="stock-qty">{amount(p.qty)} <small>{p.unit||"units"}</small></span></div>)}{expiryAlerts.slice(0,4).map((b,i)=><div className="stock-row expiry-attention" key={String((b as any).id||(b as any).batchNo||i)}><span className="stock-avatar">!</span><div className="stock-name"><b>{b.productName||b.name||"Product batch"}</b><small>{(b as any).batchNo||"Batch"} · {b.daysToExpiry<0?"Expired":b.daysToExpiry===0?"Expires today":"Expires in "+b.daysToExpiry+" days"}</small></div><span className="stock-qty">{amount(b.remainingQty??b.qty)} <small>{b.unit||"units"}</small></span></div>)}{!lowStock.length&&!expiryAlerts.length&&<div className="empty-inline">No low-stock or near-expiry batches currently need attention.</div>}</div></section></div>
