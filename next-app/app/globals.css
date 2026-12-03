@@ -5381,8 +5381,8 @@ body:has(.page-content .hr-form) {
     display:grid!important;
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
     grid-template-areas:
-      "product product total remove"
-      "unit tier quantity unitprice"!important;
+      "product product quantity remove"
+      "unit tier unitprice total"!important;
     align-items:center!important;
     gap:7px 8px!important;
     width:100%!important;min-width:0!important;max-width:100%!important;
