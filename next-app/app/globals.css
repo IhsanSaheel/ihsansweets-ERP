@@ -6577,3 +6577,59 @@ body:has(.page-content .hr-form) {
   .mp-qty-stepper input{text-align:center;padding:0 3px}
   .mp-line-amount-field input{font-weight:850!important;color:#173c70!important;background:#f3f7ff!important}
 }
+
+/* Mobile ERP: white surfaces, high-clarity inventory, customer, receipt and account screens. */
+@media(max-width:760px){
+  .mobile-pos-flow{background:#fff!important;color:#1c2b42!important}
+  .mp-screen{background:#fff!important;color:#1c2b42!important}
+  .mp-bottom-nav{height:calc(72px + env(safe-area-inset-bottom));padding:5px 7px env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e8edf4;box-shadow:0 -5px 18px #1c31500b}
+  .mp-bottom-nav button{font-size:9px;color:#7d899a}
+  .mp-bottom-nav button.active{color:#2475ee}
+  .mp-bottom-nav .mp-nav-sell{flex:0 0 58px;width:58px;height:58px;border-radius:50%;margin-top:-24px;background:#2475ee;color:#fff;box-shadow:0 6px 16px #2475ee45}
+  .mp-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 11px;color:#26364c;font-size:12px;font-weight:800}
+  .mp-list-toolbar select{min-height:36px;padding:7px 10px;border:1px solid #e1e7ef;border-radius:9px;background:#fff;color:#52627a;font-size:11px}
+  .mp-inventory-list{background:#fff;border-top:1px solid #edf0f4}
+  .mp-inventory-row{display:flex;align-items:center;gap:12px;min-height:78px;padding:10px 2px;border-bottom:1px solid #edf0f4}
+  .mp-inventory-thumb{width:48px;height:48px;flex:none;border-radius:10px;background:#f0f4fa;color:#5076a7;display:grid;place-items:center;font-size:18px;font-weight:800;overflow:hidden}
+  .mp-inventory-thumb img{width:100%;height:100%;object-fit:cover}
+  .mp-inventory-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+  .mp-inventory-copy b{font-size:12px;color:#26364c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mp-inventory-copy strong{font-size:11px;color:#2470df;font-variant-numeric:tabular-nums}
+  .mp-inventory-copy small{font-size:9px;color:#8c98a8}
+  .mp-inventory-stock{min-width:48px;text-align:right;font-size:13px;font-weight:800;color:#26364c;font-variant-numeric:tabular-nums}
+  .mp-inventory-stock small{display:block;font-size:9px;font-weight:500;color:#8c98a8;margin-top:3px}
+  .mp-inventory-stock.negative{color:#d4474f}
+  .mp-detail-screen,.mp-receipt-detail,.mp-more-screen{padding-bottom:calc(102px + env(safe-area-inset-bottom))}
+  .mp-detail-avatar{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eaf2ff;color:#2671df;font-size:12px;font-weight:850}
+  .mp-customer-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 15px}
+  .mp-customer-stats>div{padding:13px;border:1px solid #e8edf4;border-radius:12px;background:#f9fbfe;display:flex;flex-direction:column;gap:5px}
+  .mp-customer-stats small{font-size:10px;color:#7d899b}.mp-customer-stats b{font-size:15px;color:#25364d}
+  .mp-detail-form{display:flex;flex-direction:column;gap:12px;padding-bottom:16px}
+  .mp-detail-form>label,.mp-form-modal>label{display:flex;flex-direction:column;gap:6px;color:#43536b;font-size:11px;font-weight:750}
+  .mp-detail-form input,.mp-detail-form textarea,.mp-phone-field input,.mp-phone-field select,.mp-form-modal input{width:100%;min-width:0;min-height:43px;border:1px solid #dfe6ef;border-radius:9px;background:#fff;color:#1e2e45;padding:10px 11px;font-size:13px}
+  .mp-detail-form textarea{resize:vertical}
+  .mp-phone-field{display:grid;grid-template-columns:105px minmax(0,1fr);gap:7px}
+  .mp-phone-field select{padding:8px 5px;font-size:11px}
+  .mp-debt-lock{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e8edf4;border-radius:10px;background:#f8fafc}
+  .mp-debt-lock>span:first-child{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+  .mp-debt-lock b{font-size:11px;color:#3b4b62}.mp-debt-lock small{font-size:9px;color:#8793a4}.mp-debt-lock strong{font-size:13px;color:#c43d47}
+  .mp-detail-form>.mp-primary{width:100%;margin-top:4px}
+  .mp-secondary-action{min-height:43px;border:1px solid #cfe0fa;border-radius:10px;background:#f3f7ff;color:#246bd0;font-size:12px;font-weight:800}
+  .mp-day-group{margin-top:13px}.mp-day-heading{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;border-bottom:1px solid #e8edf4;color:#6e7b8e;font-size:10px;letter-spacing:.6px}.mp-day-heading strong{color:#26364c;font-size:11px;letter-spacing:0}
+  .mp-receipt-total{display:flex;flex-direction:column;align-items:center;gap:7px;padding:22px 15px;margin-bottom:12px;border:1px solid #e7edf5;border-radius:15px;background:#f8fbff}
+  .mp-receipt-total small{font-size:9px;font-weight:850;letter-spacing:1.2px;color:#8290a4}.mp-receipt-total strong{font-size:29px;letter-spacing:-.8px;color:#1f66d2}.mp-receipt-total span{font-size:11px;color:#64748b}
+  .mp-receipt-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border:1px solid #e8edf4;border-radius:12px;background:#fff}
+  .mp-receipt-meta div{display:flex;flex-direction:column;gap:4px;min-width:0}.mp-receipt-meta small{font-size:9px;color:#8490a1}.mp-receipt-meta b{font-size:11px;color:#34445b;overflow-wrap:anywhere}
+  .mp-receipt-items{margin-top:16px;padding:14px;border:1px solid #e8edf4;border-radius:12px;background:#fff}.mp-receipt-items h2{margin:0 0 8px;font-size:14px;color:#27374d}
+  .mp-receipt-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #edf0f4}.mp-receipt-item:last-child{border-bottom:0}
+  .mp-receipt-item>span{min-width:0;display:flex;flex-direction:column;gap:4px}.mp-receipt-item b{font-size:11px;color:#2c3d54}.mp-receipt-item small{font-size:9px;color:#8290a2}.mp-receipt-item strong{font-size:11px;color:#26364c;white-space:nowrap}
+  .mp-receipt-totals{margin:12px 0;padding:12px 14px;border:1px solid #e8edf4;border-radius:12px;background:#fff}.mp-receipt-totals>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:11px;color:#65738a}.mp-receipt-totals b{color:#26364c}.mp-receipt-totals .grand{border-top:1px solid #edf0f4;margin-top:5px;padding-top:12px;font-weight:850;color:#1f66d2}.mp-receipt-totals .grand b{color:#1f66d2;font-size:15px}
+  .mp-receipt-actions{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 0;background:#fff}
+  .mp-receipt-actions button{min-height:46px;border:1px solid #dbe5f2;border-radius:10px;background:#fff;color:#236bd2;font-size:12px;font-weight:850}.mp-receipt-actions button:last-child{background:#2475ee;color:#fff;border-color:#2475ee}
+  .mp-account-card{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid #e8edf4;border-radius:14px;background:#fff;margin-bottom:15px}
+  .mp-account-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#eaf2ff;color:#286fce;font-weight:850}
+  .mp-account-card>div{min-width:0;display:flex;flex-direction:column;gap:4px}.mp-account-card b{font-size:12px;color:#26364c;overflow-wrap:anywhere}.mp-account-card small{font-size:10px;color:#8591a1;overflow-wrap:anywhere}.mp-account-card em{align-self:flex-start;padding:4px 8px;border-radius:20px;background:#eaf5ef;color:#287b55;font-style:normal;font-size:9px;font-weight:800}
+  .mp-more-list{overflow:hidden;border:1px solid #e8edf4;border-radius:13px;background:#fff}.mp-more-list button{width:100%;min-height:50px;padding:0 13px;display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid #edf0f4;background:#fff;text-align:left;color:#34445b}.mp-more-list button:last-child{border-bottom:0}.mp-more-list button>span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#f0f5fc;color:#3475c9;font-size:14px}.mp-more-list button>b{flex:1;font-size:11px}.mp-more-list button>i{font-size:19px;color:#a2adba;font-style:normal}
+  .mp-version-footer{text-align:center;padding:17px 0 0;color:#8b96a5;font-size:9px}
+  .mp-form-modal{max-height:85dvh;overflow:auto}.mp-form-modal>.mp-primary{width:100%;margin-top:14px}.mp-form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.mp-form-two label{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:750;color:#43536b}
+}
