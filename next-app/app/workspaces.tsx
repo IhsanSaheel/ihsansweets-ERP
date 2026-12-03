@@ -101,7 +101,7 @@ function buildReceiptDocument(data: Record<string, any>) {
 }
 
 
-export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, onSaved, initialTab = "new" }: POSProps) {
+export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, onSaved, initialTab = "new", onModuleChange }: POSProps & { onModuleChange?: (module:string)=>void }) {
   const [invoiceLanguage,setInvoiceLanguage]=useState<"en"|"ur">("en");
   const supabase = useMemo(() => getSupabase(), []);
   const products = rows.filter(r => r.collection === "mberp_products").map(r => r.data).filter(p => p.active !== false);
