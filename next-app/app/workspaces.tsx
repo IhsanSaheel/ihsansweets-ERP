@@ -188,7 +188,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
   useEffect(()=>{
     if(!mobileSelectedCustomerPhone||!navigator.onLine){setMobileCustomerLedger(null);return;}
     let active=true;
-    void supabase.rpc("etihad_customer_lookup",{p_org_id:orgId,p_customer_phone:mobileSelectedCustomerPhone}).then(({data,error}:any)=>{if(active)setMobileCustomerLedger(!error&&data?.found?data:null);}).catch(()=>{if(active)setMobileCustomerLedger(null);});
+    void (async()=>{try{const {data,error}=await supabase.rpc("etihad_customer_lookup",{p_org_id:orgId,p_customer_phone:mobileSelectedCustomerPhone});if(active)setMobileCustomerLedger(!error&&data?.found?data:null);}catch{if(active)setMobileCustomerLedger(null);}})();
     return ()=>{active=false;};
   },[mobileSelectedCustomerPhone,orgId,supabase]);
   const mobileCustomerLedgerMatches=!!mobileCustomerLedger&&normalizeCustomerPhone(mobileCustomerLedger.phoneNormalized||mobileCustomerLedger.profile?.phone)===normalizeCustomerPhone(mobileSelectedCustomerPhone);
