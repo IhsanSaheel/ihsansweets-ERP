@@ -4844,3 +4844,61 @@ body:has(.page-content .hr-form) {
   overflow-y: visible !important;
   -webkit-overflow-scrolling: touch;
 }
+
+
+/* POS quantity visibility: prevent the +/- controls from squeezing the editable quantity off-screen on mobile. */
+.page-content .pos-workspace .bill-item .qty-control {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  grid-area: quantity !important;
+}
+.page-content .pos-workspace .bill-item .qty-control > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.page-content .pos-workspace .bill-item .qty-control > input.qty-entry {
+  display: block !important;
+  position: relative !important;
+  flex: 1 1 42px !important;
+  width: 42px !important;
+  min-width: 34px !important;
+  max-width: 54px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  margin: 0 !important;
+  padding: 2px 1px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #b9c7d8 !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: #172942 !important;
+  -webkit-text-fill-color: #172942 !important;
+  font: 700 14px/1.2 Arial, sans-serif !important;
+  text-align: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  appearance: textfield !important;
+  -webkit-appearance: textfield !important;
+}
+.page-content .pos-workspace .bill-item .qty-control > input.qty-entry::-webkit-inner-spin-button,
+.page-content .pos-workspace .bill-item .qty-control > input.qty-entry::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
