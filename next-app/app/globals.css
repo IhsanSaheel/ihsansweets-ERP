@@ -6873,3 +6873,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .metric-card>strong{font-size:15px!important}
   .dashboard-range-controls button{font-size:8px!important}
 }
+
+
+/* Keep the Recent Sales cancellation control immediately visible on phones.
+   The wide desktop table previously pushed Actions beyond the first screen. */
+@media(max-width:760px){
+  .page-content .recent-panel .table-wrap{overflow:visible!important}
+  .page-content .recent-panel .table-wrap table{min-width:0!important;width:100%!important}
+  .page-content .recent-panel .table-wrap tbody tr:not(:has(td[colspan])){grid-template-columns:minmax(0,1fr)!important}
+  .page-content .recent-panel .table-wrap tbody td:nth-child(2),
+  .page-content .recent-panel .table-wrap tbody td:nth-child(3),
+  .page-content .recent-panel .table-wrap tbody td:nth-child(4),
+  .page-content .recent-panel .table-wrap tbody td:nth-child(5){display:none!important}
+  .page-content .recent-panel .table-wrap tbody td:first-child{border-bottom:1px solid #edf0f4!important}
+  .page-content .recent-panel .table-wrap tbody td:last-child{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    flex-direction:row!important;gap:12px!important;padding:12px 0 2px!important;
+  }
+  .page-content .recent-panel .table-wrap tbody td:last-child::before{content:"INVOICE ACTION"!important;margin:0!important}
+  .page-content .recent-panel .table-wrap tbody td:last-child button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:42px!important;padding:10px 16px!important;border-radius:9px!important;
+    background:#fff1ef!important;border:1px solid #efc4bf!important;color:#a52b22!important;
+    font-size:12px!important;font-weight:800!important;white-space:nowrap!important;
+  }
+}
