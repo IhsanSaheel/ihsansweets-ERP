@@ -6633,3 +6633,36 @@ body:has(.page-content .hr-form) {
   .mp-version-footer{text-align:center;padding:17px 0 0;color:#8b96a5;font-size:9px}
   .mp-form-modal{max-height:85dvh;overflow:auto}.mp-form-modal>.mp-primary{width:100%;margin-top:14px}.mp-form-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.mp-form-two label{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:750;color:#43536b}
 }
+
+
+/* Connected mobile ERP navigation: consistent access to the main workflows on every non-POS page. */
+@media(max-width:760px){
+  .erp-mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:32;height:calc(69px + env(safe-area-inset-bottom));padding:5px 8px calc(5px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:rgba(255,255,255,.97);border-top:1px solid #e5eaf1;box-shadow:0 -6px 22px rgba(25,43,67,.08);backdrop-filter:blur(14px)}
+  .erp-mobile-bottom-nav>button{height:54px;min-width:0;border:0;background:transparent;color:#778397;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px;border-radius:10px}
+  .erp-mobile-bottom-nav>button.active{color:#2475ee}
+  .erp-mobile-bottom-nav>button small{font-size:9px;font-weight:700;line-height:1.1}
+  .erp-mobile-nav-icon{font-size:20px;line-height:1;font-weight:800}
+  .erp-mobile-bottom-nav>button.erp-mobile-sell{width:57px;height:57px;justify-self:center;margin-top:-22px;border-radius:50%;background:#2475ee;color:#fff;box-shadow:0 7px 18px rgba(36,117,238,.32);gap:0}
+  .erp-mobile-sell span{font-size:29px;line-height:30px;font-weight:500}
+  .erp-mobile-sell small{font-size:9px;color:#fff}
+  .page-content{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .app-footer{display:none}
+  .erp-mobile-more-layer{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end}
+  .erp-mobile-more-scrim{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(15,27,44,.42)}
+  .erp-mobile-more-sheet{position:relative;width:100%;max-height:min(82dvh,760px);overflow:auto;padding:17px 15px calc(20px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#f7f9fc;box-shadow:0 -12px 40px rgba(20,35,55,.18);overscroll-behavior:contain}
+  .erp-mobile-more-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 14px}
+  .erp-mobile-more-heading>div{display:flex;flex-direction:column;gap:4px}
+  .erp-mobile-more-heading small{font-size:9px;letter-spacing:1.4px;color:#9a7a43;font-weight:800}
+  .erp-mobile-more-heading b{font:800 20px Manrope,sans-serif;color:#1e2e45}
+  .erp-mobile-more-heading>button{width:34px;height:34px;border:1px solid #e2e8f0;border-radius:50%;background:#fff;color:#526176;font-size:23px}
+  .erp-mobile-more-group{margin-top:12px}
+  .erp-mobile-more-group>small{display:block;margin:0 0 7px 3px;font-size:9px;letter-spacing:1.2px;color:#8a96a7;font-weight:800}
+  .erp-mobile-more-group>div{overflow:hidden;border:1px solid #e7ecf3;border-radius:13px;background:#fff}
+  .erp-mobile-more-group button{width:100%;min-height:49px;padding:0 13px;display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid #edf1f5;background:#fff;color:#33445d;text-align:left}
+  .erp-mobile-more-group button:last-child{border-bottom:0}
+  .erp-mobile-more-group button>span{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#f1f5fa;color:#4774aa;font-size:16px}
+  .erp-mobile-more-group button>b{flex:1;font-size:12px}
+  .erp-mobile-more-group button>i{font-size:20px;color:#a4afbd;font-style:normal}
+  .erp-mobile-more-group button.selected{background:#f3f7ff;color:#236bd2}
+  body:has(.erp-mobile-bottom-nav){padding-bottom:env(safe-area-inset-bottom)}
+}
