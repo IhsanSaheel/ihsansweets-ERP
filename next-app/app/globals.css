@@ -5458,3 +5458,153 @@ body:has(.page-content .hr-form) {
     background:#fffafa!important;color:#b45b5b!important;font-size:18px!important;
   }
 }
+
+
+/* POS compact catalogue and aligned bill controls — visual-only overrides. */
+.page-content .pos-workspace .pos-catalog{
+  padding:13px!important;
+}
+.page-content .pos-workspace .pos-catalog-head h3{
+  font-size:12px!important;
+}
+.page-content .pos-workspace .pos-catalog-head p{
+  margin-top:3px!important;
+  font-size:9px!important;
+}
+.page-content .pos-workspace .pos-search{
+  height:39px!important;
+  min-height:39px!important;
+  margin:9px 0 8px!important;
+  padding:8px 10px!important;
+  font-size:10px!important;
+}
+.page-content .pos-workspace .pos-products{
+  gap:6px!important;
+  max-height:500px!important;
+}
+.page-content .pos-workspace .pos-product{
+  min-height:92px!important;
+  padding:8px!important;
+  gap:3px!important;
+  border-radius:8px!important;
+}
+.page-content .pos-workspace .pos-product .product-initial{
+  width:21px!important;
+  height:21px!important;
+  margin:0 0 1px!important;
+  border-radius:6px!important;
+  font-size:9px!important;
+}
+.page-content .pos-workspace .pos-product b{
+  font-size:9px!important;
+  line-height:1.2!important;
+}
+.page-content .pos-workspace .pos-product small{
+  font-size:7px!important;
+  line-height:1.2!important;
+}
+.page-content .pos-workspace .pos-product strong{
+  margin-top:1px!important;
+  font-size:9px!important;
+  line-height:1.2!important;
+}
+.page-content .pos-workspace .pos-product em{
+  font-size:7px!important;
+  line-height:1.2!important;
+}
+@media(max-width:760px){
+  .page-content .pos-workspace .pos-catalog{
+    padding:11px!important;
+  }
+  .page-content .pos-workspace .pos-products{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:6px!important;
+    max-height:340px!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+  }
+  .page-content .pos-workspace .pos-product{
+    min-height:82px!important;
+    height:auto!important;
+    padding:7px!important;
+    gap:3px!important;
+  }
+  .page-content .pos-workspace .pos-product .product-initial{
+    display:none!important;
+  }
+  .page-content .pos-workspace .pos-product b{
+    display:-webkit-box!important;
+    -webkit-box-orient:vertical!important;
+    -webkit-line-clamp:2!important;
+    white-space:normal!important;
+    overflow:hidden!important;
+    overflow-wrap:anywhere!important;
+    font-size:10px!important;
+    line-height:1.2!important;
+  }
+  .page-content .pos-workspace .pos-product small{
+    font-size:8px!important;
+  }
+  .page-content .pos-workspace .pos-product strong{
+    font-size:10px!important;
+  }
+  .page-content .pos-workspace .pos-product em{
+    font-size:8px!important;
+  }
+  /* Keep all four second-row fields aligned to the same control baseline. */
+  .page-content .pos-workspace .pos-bill .bill-item{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-areas:
+      "product product quantity remove"
+      "unit tier unitprice total"!important;
+    align-items:center!important;
+    column-gap:6px!important;
+    row-gap:7px!important;
+    padding:8px 0!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-product b{
+    font-size:11px!important;
+    line-height:1.25!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-product select,
+  .page-content .pos-workspace .pos-bill .bill-price-type,
+  .page-content .pos-workspace .pos-bill .bill-unit-price{
+    height:36px!important;
+    min-height:36px!important;
+    padding:3px 4px!important;
+    font-size:9px!important;
+    box-sizing:border-box!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-amount-field{
+    align-self:end!important;
+    gap:2px!important;
+    font-size:8px!important;
+    line-height:1.1!important;
+    white-space:nowrap!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-amount-field input{
+    height:36px!important;
+    min-height:36px!important;
+    padding:3px 4px!important;
+    font-size:10px!important;
+    box-sizing:border-box!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-item .qty-control{
+    grid-template-columns:22px minmax(0,1fr) 22px!important;
+    gap:2px!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-item .qty-control>button,
+  .page-content .pos-workspace .pos-bill .bill-item .qty-control>input.qty-entry{
+    height:36px!important;
+    min-height:36px!important;
+  }
+}
+@media(max-width:390px){
+  .page-content .pos-workspace .pos-product{
+    min-height:78px!important;
+    padding:6px!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-item{
+    column-gap:4px!important;
+  }
+}
