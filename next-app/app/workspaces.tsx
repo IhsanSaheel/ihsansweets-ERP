@@ -471,7 +471,8 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const receiptItems=(s.items||[]).map((it:any)=>({...it,urduName:it.urduName||it.nameUrdu||products.find(p=>String(p.id)===String(it.productId))?.urduName||products.find(p=>String(p.id)===String(it.productId))?.nameUrdu||""}));
     const translatedItems=invoiceLanguage==="ur"?await translateInvoiceItemsToUrdu(receiptItems):receiptItems;
     const savedLogo=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||"").trim();
-    const receiptLogoUrl=savedLogo||window.location.origin+"/brand-logo.svg?v=ihsan-20261130";
+    const fallbackLogo=window.location.origin+"/brand-logo.svg?v=ihsan-20261130";
+    const receiptLogoUrl=!savedLogo?fallbackLogo:/^(https?:|data:|blob:)/i.test(savedLogo)?savedLogo:(()=>{try{return new URL(savedLogo,window.location.origin).href;}catch{return fallbackLogo;}})();
     popup.document.open();
     popup.document.write(buildReceiptDocument({
       origin: window.location.origin, language: invoiceLanguage, logoUrl: receiptLogoUrl, title: s.isOfflinePending?"OFFLINE SALES SLIP · REPRINT":"SALES RECEIPT · REPRINT", status:s.isOfflinePending?(s.offlineQueueStatus==="failed"?"SYNC NEEDS ATTENTION — SAVED ON THIS DEVICE":"PENDING CLOUD SYNC — NOT YET POSTED TO SHARED RECORDS"):undefined,
