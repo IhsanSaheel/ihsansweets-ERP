@@ -555,7 +555,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const xref=byteOffset;appendText("xref\n0 "+(objectBodies.length+1)+"\n0000000000 65535 f \n");
     for(let k=1;k<offsets.length;k++)appendText(String(offsets[k]).padStart(10,"0")+" 00000 n \n");
     appendText("trailer\n<< /Size "+(objectBodies.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
-    const pdfBlob=new Blob(chunks,{type:"application/pdf"});
+    const pdfBlob=new Blob(chunks.map(part=>new Uint8Array(part).buffer as ArrayBuffer),{type:"application/pdf"});
     const fileName="Ihsan-Sweets-Invoice-"+clean(sale.invoiceNo||"receipt").replace(/\s+/g,"-")+".pdf";
     const file=new File([pdfBlob],fileName,{type:"application/pdf"});
     const shareText="Ihsan Sweets & Supplies invoice "+String(sale.invoiceNo||"");
