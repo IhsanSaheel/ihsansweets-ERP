@@ -4902,3 +4902,186 @@ body:has(.page-content .hr-form) {
   -webkit-appearance: none !important;
   margin: 0 !important;
 }
+
+
+/* Final mobile POS controls: reserve a full-width row for the quantity editor.
+   The earlier four-column bill layout compressed the +/- controls over the input. */
+@media(max-width:760px){
+  .page-content .pos-workspace .bill-item{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-areas:
+      "product product"
+      "unit tier"
+      "quantity unitprice"
+      "total remove"!important;
+    align-items:center!important;
+    gap:9px 10px!important;
+    width:100%!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  .page-content .pos-workspace .bill-product{display:contents!important}
+  .page-content .pos-workspace .bill-product b{grid-area:product!important;min-width:0!important}
+  .page-content .pos-workspace .bill-product select{grid-area:unit!important;width:100%!important;min-width:0!important}
+  .page-content .pos-workspace .bill-price-type{grid-area:tier!important;width:100%!important;min-width:0!important}
+  .page-content .pos-workspace .bill-item .qty-control{
+    grid-area:quantity!important;
+    display:grid!important;
+    grid-template-columns:40px minmax(0,1fr) 40px!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    gap:5px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  .page-content .pos-workspace .bill-item .qty-control>button{
+    display:flex!important;
+    width:40px!important;
+    min-width:40px!important;
+    max-width:40px!important;
+    height:42px!important;
+    min-height:42px!important;
+    padding:0!important;
+    flex:none!important;
+    align-items:center!important;
+    justify-content:center!important;
+    border:1px solid #d5dce6!important;
+    border-radius:8px!important;
+    background:#f7f9fc!important;
+    color:#172942!important;
+    font-size:19px!important;
+    font-weight:800!important;
+  }
+  .page-content .pos-workspace .bill-item .qty-control>input.qty-entry{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:42px!important;
+    min-height:42px!important;
+    margin:0!important;
+    padding:4px 2px!important;
+    box-sizing:border-box!important;
+    border:1.5px solid #9eacc0!important;
+    border-radius:8px!important;
+    background:#fff!important;
+    color:#14243b!important;
+    -webkit-text-fill-color:#14243b!important;
+    font:800 16px/1.2 Arial,sans-serif!important;
+    text-align:center!important;
+    opacity:1!important;
+    visibility:visible!important;
+    appearance:textfield!important;
+    -webkit-appearance:textfield!important;
+  }
+  .page-content .pos-workspace .bill-item .qty-control>input.qty-entry::-webkit-inner-spin-button,
+  .page-content .pos-workspace .bill-item .qty-control>input.qty-entry::-webkit-outer-spin-button{
+    -webkit-appearance:none!important;
+    margin:0!important;
+  }
+  .page-content .pos-workspace .bill-unit-price{grid-area:unitprice!important;width:100%!important;min-width:0!important}
+  .page-content .pos-workspace .bill-amount-field{grid-area:total!important;width:100%!important;min-width:0!important}
+  .page-content .pos-workspace .bill-item>.remove-item{grid-area:remove!important;justify-self:end!important;min-width:42px!important;min-height:42px!important}
+}
+
+/* Customer overlay pages must own a real touch scrollport. A previous global
+   overflow-y:visible!important rule was overriding their inline overflow:auto. */
+.page-content .customer-ledger-workspace.customer-overlay-scroll{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10000!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100vh!important;
+  max-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  scrollbar-gutter:stable;
+}
+.page-content .customer-ledger-workspace.customer-overlay-scroll>div{
+  width:min(100%,1100px)!important;
+  min-height:min-content!important;
+  margin:0 auto!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  .page-content .customer-ledger-workspace.customer-overlay-scroll{
+    padding:8px!important;
+  }
+  .page-content .customer-ledger-workspace.customer-overlay-scroll>div{
+    padding:13px!important;
+    border-radius:12px!important;
+  }
+}
+
+/* Customer directory actions: consistent, wrapped touch targets instead of
+   crowded inline text links in the customer catalogue. */
+.page-content .customer-ledger-workspace .customer-row-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:7px!important;
+  min-width:0!important;
+}
+.page-content .customer-ledger-workspace .customer-row-actions .customer-action{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px!important;
+  padding:8px 11px!important;
+  margin:0!important;
+  border:1px solid #e2dacb!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#574a35!important;
+  font:750 11px/1.2 Arial,sans-serif!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+  box-shadow:0 1px 2px rgba(23,41,67,.04)!important;
+}
+.page-content .customer-ledger-workspace .customer-row-actions .customer-action-primary{
+  border-color:#b99558!important;
+  background:#172942!important;
+  color:#fff!important;
+}
+.page-content .customer-ledger-workspace .customer-row-actions .customer-action-limit{
+  background:#f8f5ee!important;
+}
+.page-content .customer-ledger-workspace .customer-row-actions .customer-action:focus-visible{
+  outline:3px solid rgba(185,149,88,.28)!important;
+  outline-offset:2px!important;
+}
+@media(max-width:760px){
+  .page-content .customer-ledger-workspace .customer-directory-table tbody tr:not(:has(td[colspan]))>td:nth-child(9){
+    display:block!important;
+    min-width:0!important;
+  }
+  .page-content .customer-ledger-workspace .customer-row-actions{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+    gap:8px!important;
+  }
+  .page-content .customer-ledger-workspace .customer-row-actions .customer-action{
+    width:100%!important;
+    min-width:0!important;
+    min-height:44px!important;
+    padding:9px 6px!important;
+    white-space:normal!important;
+    text-align:center!important;
+    font-size:10px!important;
+  }
+}
+@media(max-width:390px){
+  .page-content .customer-ledger-workspace .customer-row-actions{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
