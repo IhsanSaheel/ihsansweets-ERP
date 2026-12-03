@@ -6482,6 +6482,17 @@ body:has(.page-content .hr-form) {
 .mp-receipt-icon{width:36px;height:36px;border-radius:10px;background:#edf4ff;color:#3278e7;display:grid;place-items:center;font-size:17px}
 .mp-receipt-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
 .mp-receipt-copy b{font-size:12px}.mp-receipt-copy small{font-size:10px;color:#8a95a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Refined mobile sales history transaction hierarchy */
+.mp-receipt{gap:12px;padding:14px 0;min-height:78px}
+.mp-receipt-icon{flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:#f5f0e5;color:#9a742e;border:1px solid #eadfc7}
+.mp-receipt-amount{margin-left:auto;min-width:112px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px}
+.mp-receipt-amount>strong{font-size:13px;font-weight:800;letter-spacing:-.25px;color:#17140e;white-space:nowrap}
+.mp-receipt-amount>small{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:800;line-height:1.2;white-space:nowrap}
+.mp-receipt-amount>small.profit-positive{color:#176b4c!important;background:#eaf6ef;border:1px solid #cfe8d8}
+.mp-receipt-amount>small.profit-negative{color:#a93636!important;background:#fff0ef;border:1px solid #f0d5d3}
+.mp-receipt-amount>small.muted-cell{color:#667085!important;background:#f3f5f7;border:1px solid #e5e8ed}
+.mp-receipt:active{background:#faf8f3}
+@media(max-width:380px){.mp-receipt{gap:8px}.mp-receipt-amount{min-width:96px}.mp-receipt-amount>strong{font-size:12px}.mp-receipt-amount>small{font-size:8px;padding:4px 6px}}
 .mp-receipt>strong{font-size:11px;white-space:nowrap}
 .mp-empty{text-align:center;padding:28px 12px;color:#69778b}
 .mp-empty-art{margin:0 auto 13px;width:76px;height:76px;border-radius:24px;background:#edf3fb;display:grid;place-items:center;font-size:34px;color:#4d81c8}
