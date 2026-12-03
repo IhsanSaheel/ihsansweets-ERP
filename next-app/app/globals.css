@@ -6956,3 +6956,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     display:block!important;width:100%!important;padding:8px!important;background:transparent!important;color:#f5f0e4!important
   }
 }
+
+
+/* Mobile POS review fixes: keep the next-step action clear above bottom navigation. */
+@media(max-width:760px){
+  .mp-cart-bar{bottom:calc(86px + env(safe-area-inset-bottom))!important;min-height:58px!important}
+  .mp-cart-bar>span small{font-size:10px!important;font-weight:750!important;opacity:1!important}
+  .mp-customer-pill{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:2px!important;max-width:46%!important;white-space:normal!important}
+  .mp-customer-due{font-size:9px!important;font-weight:850!important;color:#c13f49!important;line-height:1.2}
+  .mp-receipt-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  .mp-receipt-actions button{padding:0 5px!important;font-size:10px!important}
+  .mp-receipt-actions button.mp-cancel-sale-action{background:#fff4f3!important;border-color:#efc5c1!important;color:#b33d39!important}
+  .mp-receipt-actions button.mp-cancel-sale-action:disabled{opacity:.55}
+  .mp-customer-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:640px){
+  .page-content>.dashboard-welcome-row{flex-direction:row!important;align-items:flex-start!important;gap:9px!important;padding:15px 13px!important;margin-bottom:12px!important}
+  .dashboard-welcome-row>div{min-width:0;flex:1}
+  .dashboard-welcome-row h1{font-size:21px!important;line-height:1.22!important;margin:8px 0 4px!important}
+  .dashboard-welcome-row p{font-size:10px!important;line-height:1.45!important;margin:0!important}
+  .dashboard-refresh-btn{flex:none!important;min-height:36px!important;padding:0 9px!important;font-size:9px!important;white-space:nowrap}
+  .dashboard-section-heading{align-items:flex-start!important;margin:0 1px 9px!important}
+  .dashboard-section-heading>div>span{font-size:9px!important;letter-spacing:1px!important}
+  .dashboard-section-heading p{font-size:10px!important}
+}
