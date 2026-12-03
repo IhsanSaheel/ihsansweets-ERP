@@ -4806,3 +4806,41 @@ html, body {
   -webkit-appearance: textfield !important;
   appearance: textfield !important;
 }
+
+
+/* Customer ledger and profile forms: restore natural vertical scrolling on touch screens. */
+html:has(.page-content .customer-statement),
+body:has(.page-content .customer-statement),
+html:has(.page-content .hr-form),
+body:has(.page-content .hr-form) {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.app-shell:has(.page-content .customer-statement),
+.app-shell:has(.page-content .hr-form),
+.main-area:has(.page-content .customer-statement),
+.main-area:has(.page-content .hr-form),
+.page-content:has(.customer-statement),
+.page-content:has(.hr-form) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  touch-action: pan-y;
+}
+.page-content .customer-statement,
+.page-content .hr-form {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  touch-action: pan-y;
+}
+.page-content .customer-statement .table-wrap {
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  -webkit-overflow-scrolling: touch;
+}
