@@ -171,7 +171,10 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
   const syncLock = useRef(false);
   const onSavedRef = useRef(onSaved);
   const [tab, setTab] = useState<"new" | "history" | "orders" | "quotes">(initialTab);
-  const [mobileScreen,setMobileScreen]=useState<"overview"|"sell"|"customers"|"bill"|"payment">("overview");
+  const [mobileScreen,setMobileScreen]=useState<"overview"|"items"|"sell"|"customers"|"customerDetail"|"bill"|"payment"|"receiptDetail"|"more">("overview");
+  const [mobileItemQuery,setMobileItemQuery]=useState(""); const [mobileItemSort,setMobileItemSort]=useState("name");
+  const [mobileNewItemOpen,setMobileNewItemOpen]=useState(false); const [mobileNewItem,setMobileNewItem]=useState<any>({name:"",sku:"",category:"",unit:"piece",cost:"0",price:"0",salesmanPrice:"0",qty:"0",alert:"5"}); const [mobileItemBusy,setMobileItemBusy]=useState(false);
+  const [mobileCustomerSort,setMobileCustomerSort]=useState("name"); const [mobileSelectedCustomer,setMobileSelectedCustomer]=useState<any>(null); const [mobileCustomerDraft,setMobileCustomerDraft]=useState<any>({}); const [mobileCustomerPrefix,setMobileCustomerPrefix]=useState("+92"); const [mobileCustomerSaveBusy,setMobileCustomerSaveBusy]=useState(false); const [mobileSelectedReceipt,setMobileSelectedReceipt]=useState<any>(null);
   const [mobileSalesSearch,setMobileSalesSearch]=useState("");
   const [mobileShowAllReceipts,setMobileShowAllReceipts]=useState(false);
   const [mobileSalesRange,setMobileSalesRange]=useState("7");
@@ -460,7 +463,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     popup.document.close();
   }
 
-  function shareSaleInvoice(sale:Product,channel:"whatsapp"|"email") {
+  function shareSaleInvoice(sale:Product,channel:"whatsapp"|"email"|"share") {
     const normalizeDigits=(value:any)=>String(value??"").replace(/\D/g,"");
     const salePhone=normalizeDigits(sale.customerPhone);
     const saleName=searchText(sale.customerName);
@@ -511,6 +514,10 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const fileName="Ihsan-Sweets-Invoice-"+clean(sale.invoiceNo||"receipt").replace(/\s+/g,"-")+".pdf";
     const file=new File([pdfBytes],fileName,{type:"application/pdf"});
     const shareText="Ihsan Sweets & Supplies invoice "+String(sale.invoiceNo||"");
+    if(channel==="share"){
+      if(typeof navigator!=="undefined"&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:shareText,text:shareText}).then(()=>setMessage("Receipt PDF shared.")).catch((err:any)=>{if(err?.name!=="AbortError")setMessage("Could not open the share sheet. Please try again.");});return;}
+      const downloadUrl=URL.createObjectURL(file),anchor=document.createElement("a");anchor.href=downloadUrl;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),120000);setMessage("Receipt PDF downloaded. Native file sharing is not supported by this browser.");return;
+    }
     if(channel==="whatsapp"){
       const createInvoiceImage=async():Promise<File>=>{
         // Render the WhatsApp JPG as a high-resolution 80 mm thermal receipt.
@@ -624,6 +631,32 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     if(error||!data?.success) { setMessage("Invoice was not changed: "+(error?.message||"The server did not confirm the edit.")); return; }
     setMessage("Invoice "+(data.invoiceNo||editingSale.invoiceNo)+" updated. Stock, batch movements, balance and edit audit were saved."+(n(data.advanceRestored)>0?" Customer advance restored: "+cash(n(data.advanceRestored))+".":"")+(n(data.refundAmount)>0?" Cash refund recorded: "+cash(n(data.refundAmount))+".":""));
     setEditingSale(null);setCart([]);setReceived("");setUseAdvance(false);setTab("history");onSaved();
+  }
+
+  async function saveMobileCustomer() {
+    const draft=mobileCustomerDraft||{},name=String(draft.name||"").trim(),localPhone=String(draft.phone||"").trim();
+    if(name.length<2){setMessage("Enter a customer name with at least 2 characters.");return;}
+    if(localPhone.replace(/\D/g,"").length<7){setMessage("Enter a valid customer telephone number.");return;}
+    const prefixDigits=String(mobileCustomerPrefix||"+92").replace(/\D/g,"");let phoneDigits=localPhone.replace(/\D/g,"");
+    if(prefixDigits==="92"&&phoneDigits.startsWith("0"))phoneDigits=phoneDigits.slice(1);
+    const phone="+"+prefixDigits+phoneDigits,id=String(mobileSelectedCustomer?.id||makeId()),now=new Date().toISOString();
+    const data={...(mobileSelectedCustomer||{}),...draft,id,name,phone,email:String(draft.email||"").trim(),idNumber:String(draft.idNumber||"").trim(),taxId:String(draft.taxId||"").trim(),observation:String(draft.observation||"").trim(),address:String(draft.address||"").trim(),active:mobileSelectedCustomer?.active!==false,createdAt:mobileSelectedCustomer?.createdAt||now,updatedAt:now};
+    setMobileCustomerSaveBusy(true);
+    const {error}=await supabase.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customers",record_id:id,branch_ids:[],data,updated_by:userId},{onConflict:"org_id,collection,record_id"});
+    setMobileCustomerSaveBusy(false);if(error){setMessage("Customer was not saved: "+error.message);return;}
+    setCustomerName(data.name);setCustomerPhone(data.phone);setMobileSelectedCustomer(data);setMobileCustomerDraft({...data,phone:phoneDigits});setMessage("Customer profile saved.");onSaved();
+  }
+  async function saveMobileItem() {
+    const draft=mobileNewItem||{};if(String(draft.name||"").trim().length<2){setMessage("Enter a product name.");return;}
+    if(!branchId){setMessage("Select a branch before adding an item.");return;}
+    if(!navigator.onLine){setMessage("Connect to the internet to add a new catalogue item. Your existing offline POS remains available.");return;}
+    const numeric=(value:any)=>Number(value);
+    if([draft.cost,draft.price,draft.salesmanPrice,draft.qty,draft.alert].some((v:any)=>v===""||!Number.isFinite(numeric(v))||numeric(v)<0)){setMessage("Enter valid non-negative cost, prices, stock and alert quantities.");return;}
+    const id=makeId(),now=new Date().toISOString();
+    const data={id,name:String(draft.name).trim(),sku:String(draft.sku||"").trim(),category:String(draft.category||"").trim(),unit:String(draft.unit||"piece").trim()||"piece",branchId:String(branchId),cost:numeric(draft.cost),price:numeric(draft.price),retailerPrice:numeric(draft.price),salesmanPrice:numeric(draft.salesmanPrice),qty:numeric(draft.qty),alert:numeric(draft.alert),lowAt:numeric(draft.alert),active:true,createdAt:now,updatedAt:now};
+    setMobileItemBusy(true);const {error}=await supabase.from("etihad_records").insert({org_id:orgId,collection:"mberp_products",record_id:String(id),branch_ids:[String(branchId)],data,updated_by:userId});setMobileItemBusy(false);
+    if(error){setMessage("Item was not saved: "+error.message);return;}
+    setMobileNewItemOpen(false);setMobileNewItem({name:"",sku:"",category:"",unit:"piece",cost:"0",price:"0",salesmanPrice:"0",qty:"0",alert:"5"});setMessage("Item added to the inventory.");onSaved();
   }
 
   function discardSaleEdit() {
