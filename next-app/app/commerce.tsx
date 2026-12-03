@@ -357,6 +357,7 @@ export function PaymentWorkspace({orgId,userId,role,branchIds,rows,onSaved,initi
  const [amount,setAmount]=useState("");const [method,setMethod]=useState("Cash");const [note,setNote]=useState("");
  const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const pendingPayment=useRef<{id:string;key:string}|null>(null);
  const sale=customerSales.find((s:any)=>String(s.id)===String(saleId));
+ useEffect(()=>{if(sale?.branchId&&collectionBranches.some((item:any)=>String(item.id)===String(sale.branchId)))setCollectingBranchId(String(sale.branchId));},[sale?.branchId]);
  useEffect(()=>{
   if(!selectedCustomer||!selectedCustomerPhone){setRemoteLedger(null);return;}
   let active=true;
