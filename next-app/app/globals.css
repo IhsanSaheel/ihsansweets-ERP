@@ -4779,3 +4779,30 @@ html, body {
   .reports-workspace .outline-btn{display:none!important}
   @page{size:A4 portrait;margin:12mm}
 }
+
+
+/* POS current bill: keep the quantity value visible between the minus and plus controls */
+.page-content .pos-workspace .bill-item .qty-control {
+  display: flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  gap: 4px !important;
+}
+.page-content .pos-workspace .bill-item .qty-control .qty-entry {
+  display: block !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 2px !important;
+  color: #29271f !important;
+  background: #fff !important;
+  opacity: 1 !important;
+  text-align: center !important;
+  -webkit-appearance: textfield !important;
+  appearance: textfield !important;
+}
