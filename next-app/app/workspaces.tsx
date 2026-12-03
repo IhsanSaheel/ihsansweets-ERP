@@ -173,6 +173,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
   const [tab, setTab] = useState<"new" | "history" | "orders" | "quotes">(initialTab);
   const [mobileScreen,setMobileScreen]=useState<"overview"|"sell"|"customers"|"bill"|"payment">("overview");
   const [mobileSalesSearch,setMobileSalesSearch]=useState("");
+  const [mobileShowAllReceipts,setMobileShowAllReceipts]=useState(false);
   const [mobileSalesRange,setMobileSalesRange]=useState("7");
   const [mobileCustomerQuery,setMobileCustomerQuery]=useState("");
   const [mobileNewCustomerOpen,setMobileNewCustomerOpen]=useState(false);
@@ -811,12 +812,13 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
   }
 
   return <><div className="mobile-pos-flow">
+    {message&&<div className="mp-message">{message}</div>}
     {mobileScreen==="overview"&&<div className="mp-screen mp-overview">
       <header className="mp-top"><div><span className="mp-eyebrow">IHSAN SWEETS & SUPPLIES</span><h1>Sales</h1></div><button className="mp-avatar" type="button" onClick={()=>setMobileScreen("sell")}>IS</button></header>
       <label className="mp-search"><span>⌕</span><input aria-label="Search sales by code" value={mobileSalesSearch} onChange={e=>setMobileSalesSearch(e.target.value)} placeholder="Code · Search sales / receipts"/></label>
       <section className="mp-sales-summary"><div className="mp-filter-row"><span>Sales summary</span><select aria-label="Sales time filter" value={mobileSalesRange} onChange={e=>setMobileSalesRange(e.target.value)}><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">All time</option></select></div><small>Total sales</small><strong>{cash(sales.filter(s=>String(s.status||"").toLowerCase()!=="cancelled"&&(mobileSalesRange==="all"||new Date(s.date||0).getTime()>=Date.now()-Number(mobileSalesRange)*86400000)).reduce((sum,s)=>sum+n(s.total),0))}</strong></section>
-      <section className="mp-recent"><div className="mp-section-head"><h2>Recent receipts</h2><button type="button" onClick={()=>setTab("history")}>See all</button></div>
-        {recent.filter(s=>!mobileSalesSearch||String(s.invoiceNo||"").toLowerCase().includes(mobileSalesSearch.toLowerCase())||String(s.customerName||"").toLowerCase().includes(mobileSalesSearch.toLowerCase())).slice(0,5).map((s:any)=><button className="mp-receipt" key={s.id||s.invoiceNo} type="button" onClick={()=>setTab("history")}><span className="mp-receipt-icon">▤</span><span className="mp-receipt-copy"><b>{s.invoiceNo||"Receipt"}</b><small>{s.customerName||"Walk-in Customer"} · {s.date?new Date(s.date).toLocaleDateString("en-PK",{timeZone:"Asia/Karachi"}):"—"}</small></span><strong>{cash(n(s.total))}</strong></button>)}
+      <section className="mp-recent"><div className="mp-section-head"><h2>Recent receipts</h2><button type="button" onClick={()=>setMobileShowAllReceipts(v=>!v)}>{mobileShowAllReceipts?"Show less":"See all"}</button></div>
+        {recent.filter(s=>!mobileSalesSearch||String(s.invoiceNo||"").toLowerCase().includes(mobileSalesSearch.toLowerCase())||String(s.customerName||"").toLowerCase().includes(mobileSalesSearch.toLowerCase())).slice(0,mobileShowAllReceipts?30:5).map((s:any)=><button className="mp-receipt" key={s.id||s.invoiceNo} type="button" onClick={()=>setMobileSalesSearch(String(s.invoiceNo||""))}><span className="mp-receipt-icon">▤</span><span className="mp-receipt-copy"><b>{s.invoiceNo||"Receipt"}</b><small>{s.customerName||"Walk-in Customer"} · {s.date?new Date(s.date).toLocaleDateString("en-PK",{timeZone:"Asia/Karachi"}):"—"}</small></span><strong>{cash(n(s.total))}</strong></button>)}
         {!recent.length&&<div className="mp-empty"><div className="mp-empty-art">▤</div><b>No sales yet</b><p>Your completed sales and receipts will appear here.</p><button type="button" className="mp-primary" onClick={()=>setMobileScreen("sell")}>＋ New Sale</button></div>}
       </section><button className="mp-primary mp-new-sale" type="button" onClick={()=>setMobileScreen("sell")}>＋ New Sale</button>
       <nav className="mp-bottom-nav"><button type="button" onClick={()=>setMobileScreen("sell")}><span>▦</span>Products</button><button type="button" onClick={()=>setMobileScreen("customers")}><span>♙</span>Customers</button><button className="mp-nav-sell" type="button" onClick={()=>setMobileScreen("sell")}><span>＋</span>Sell</button><button className="active" type="button" onClick={()=>setMobileScreen("overview")}><span>▤</span>Sales</button><button type="button" onClick={()=>setMobileScreen("overview")}><span>•••</span>More</button></nav>
