@@ -101,7 +101,7 @@ function buildReceiptDocument(data: Record<string, any>) {
 }
 
 
-export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, onSaved, initialTab = "new", onModuleChange, onExit }: POSProps & { onModuleChange?: (module:any)=>void; onExit?: ()=>void }) {
+export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, onSaved, initialTab = "new", onModuleChange, onExit, accountName }: POSProps & { onModuleChange?: (module:any)=>void; onExit?: ()=>void; accountName?: string }) {
   const [invoiceLanguage,setInvoiceLanguage]=useState<"en"|"ur">("en");
   const supabase = useMemo(() => getSupabase(), []);
   const products = rows.filter(r => r.collection === "mberp_products").map(r => r.data).filter(p => p.active !== false);
@@ -905,8 +905,8 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
       <div className="mp-receipt-actions"><button type="button" onClick={()=>shareSaleInvoice(mobileSelectedReceipt,"share")}>SHARE</button><button type="button" onClick={()=>void reprintSale(mobileSelectedReceipt)}>PDF</button></div>
     </div>}
     {mobileScreen==="more"&&<div className="mp-screen mp-more-screen">
-      <header className="mp-top"><div><span className="mp-eyebrow">ACCOUNT</span><h1>More</h1></div><span className="mp-detail-avatar">{String(cashier||"IS").slice(0,1).toUpperCase()}</span></header>
-      <section className="mp-account-card"><span className="mp-account-avatar">{String(cashier||"IS").slice(0,2).toUpperCase()}</span><div><b>{cashier||"Etihad Prime Supplies user"}</b><small>{cashier||userId}</small><em>Workspace active</em></div></section>
+      <header className="mp-top"><div><span className="mp-eyebrow">ACCOUNT</span><h1>More</h1></div><span className="mp-detail-avatar">{String(accountName||cashier||"IS").slice(0,1).toUpperCase()}</span></header>
+      <section className="mp-account-card"><span className="mp-account-avatar">{String(accountName||cashier||"IS").slice(0,2).toUpperCase()}</span><div><b>{accountName||cashier||"Etihad Prime Supplies user"}</b><small>{cashier||userId}</small><em>Workspace active</em></div></section>
       <div className="mp-more-list">
         {[{label:"Reports",icon:"▥",action:()=>onModuleChange?.("reports")},{label:"Category",icon:"▦",action:()=>onModuleChange?.("products")},{label:"Notifications",icon:"♢",action:()=>setMessage("You are up to date. No new notifications.")},{label:"Users",icon:"♙",action:()=>onModuleChange?.("employees")},{label:"Help Center",icon:"?",action:()=>setMessage("For assistance, contact your workspace administrator.")},{label:"Contact support",icon:"✉",action:()=>setMessage("Support contact details can be configured in Settings.")},{label:"My account",icon:"⚙",action:()=>onModuleChange?.("settings")},{label:"Send Feedback",icon:"↗",action:()=>setMessage("Feedback can be sent through your workspace administrator.")},{label:"Exit",icon:"↪",action:()=>onExit?onExit():setMessage("Sign out is not available in this session.")}].map(item=><button type="button" key={item.label} onClick={item.action}><span>{item.icon}</span><b>{item.label}</b><i>›</i></button>)}
       </div><footer className="mp-version-footer">Ihsan Sweets & Supplies · Version 1.0.0</footer>
