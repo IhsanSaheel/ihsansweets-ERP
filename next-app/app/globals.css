@@ -6555,3 +6555,5 @@ body:has(.page-content .hr-form) {
 .mp-payment-bottom button{width:100%}.mp-payment-bottom small{display:block;text-align:center;margin-top:9px;color:#8a95a5;font-size:9px}
 }
 @media(max-width:370px){.mp-screen{padding-left:11px;padding-right:11px}.mp-product-grid{gap:6px}.mp-product-card{padding:8px 6px;min-height:145px}.mp-product-card>b{font-size:9px}.mp-product-card>strong{font-size:9px}}
+
+@media(max-width:760px){.mp-message{position:sticky;top:0;z-index:70;margin:0;padding:10px 14px;background:#fff8e7;border-bottom:1px solid #f1dfb6;color:#765b24;font-size:11px;line-height:1.4;box-shadow:0 3px 10px #17243a0b}}
