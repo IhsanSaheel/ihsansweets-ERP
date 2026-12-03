@@ -483,7 +483,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     popup.document.close();
   }
 
-  function shareSaleInvoice(sale:Product,channel:"whatsapp"|"email"|"share") {
+  async function shareSaleInvoice(sale:Product,channel:"whatsapp"|"email"|"share") {
     const normalizeDigits=(value:any)=>String(value??"").replace(/\D/g,"");
     const salePhone=normalizeDigits(sale.customerPhone);
     const saleName=searchText(sale.customerName);
@@ -512,27 +512,52 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const escapePdf=(value:string)=>value.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
     const wrapped:string[]=[];
     for(const line of lines){if(!line){wrapped.push("");continue;}let rest=line;while(rest.length>42){let cut=rest.lastIndexOf(" ",42);if(cut<1)cut=42;wrapped.push(rest.slice(0,cut));rest=rest.slice(cut).trim();}wrapped.push(rest);}
-    const pageW=226.77,pageH=Math.max(360,wrapped.length*12+48);
-    let stream="BT /F1 8 Tf 10 "+(pageH-24)+" Td 12 TL ";
+    const logoBytes=channel==="share"?await (async():Promise<Uint8Array|null>=>{
+      try{
+        const logoUrl=/^(https?:|data:|blob:)/i.test(rowsBrandLogo)?rowsBrandLogo:new URL(rowsBrandLogo,window.location.origin).href;
+        const logo=new Image();if(!logoUrl.startsWith("data:"))logo.crossOrigin="anonymous";logo.src=logoUrl;
+        await new Promise<void>((resolve,reject)=>{logo.onload=()=>resolve();logo.onerror=()=>reject(new Error("Logo unavailable"));});
+        const canvas=document.createElement("canvas");canvas.width=600;canvas.height=180;
+        const ctx=canvas.getContext("2d");if(!ctx)return null;ctx.fillStyle="#fff";ctx.fillRect(0,0,600,180);
+        const scale=Math.min(560/logo.naturalWidth,150/logo.naturalHeight);const w=logo.naturalWidth*scale,h=logo.naturalHeight*scale;
+        ctx.drawImage(logo,(600-w)/2,(180-h)/2,w,h);
+        const encoded=canvas.toDataURL("image/jpeg",0.92).split(",")[1];const binary=atob(encoded);const bytes=new Uint8Array(binary.length);
+        for(let k=0;k<binary.length;k++)bytes[k]=binary.charCodeAt(k);
+        return bytes;
+      }catch{return null;}
+    })():null;
+    const pageW=226.77,pageH=Math.max(390,wrapped.length*12+(logoBytes?112:48));
+    let stream=logoBytes?"q 150 0 0 45 20 "+(pageH-62)+" cm /Im1 Do Q\\n":"";
+    stream+="BT /F1 8 Tf 10 "+(pageH-(logoBytes?86:24))+" Td 12 TL ";
     wrapped.forEach((line,i)=>{if(i)stream+="T* ";stream+="("+escapePdf(line)+") Tj ";});
     stream+="ET";
     const streamBytes=new TextEncoder().encode(stream);
-    const objects:string[]=[
+    const contentObject=logoBytes?6:5;
+    const objectBodies=[
       "<< /Type /Catalog /Pages 2 0 R >>",
       "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageW+" "+pageH+"] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageW+" "+pageH+"] /Resources << /Font << /F1 4 0 R >> "+(logoBytes?"/XObject << /Im1 5 0 R >> ":"")+">> /Contents "+contentObject+" 0 R >>",
       "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-      "<< /Length "+streamBytes.length+" >>\nstream\n"+stream+"\nendstream"
+      ...(logoBytes?["IMAGE_XOBJECT"]:[]),
+      "<< /Length "+streamBytes.length+" >>\\nstream\\n"+stream+"\\nendstream"
     ];
-    let pdf="%PDF-1.4\n",offsets:number[]=[0];
-    objects.forEach((obj,i)=>{offsets.push(new TextEncoder().encode(pdf).length);pdf+=(i+1)+" 0 obj\n"+obj+"\nendobj\n";});
-    const xref=new TextEncoder().encode(pdf).length;
-    pdf+="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";
-    for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
-    pdf+="trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
-    const pdfBytes=new TextEncoder().encode(pdf);
-    const fileName="Ihsan-Sweets-Invoice-"+clean(sale.invoiceNo||"receipt").replace(/\s+/g,"-")+".pdf";
-    const file=new File([pdfBytes],fileName,{type:"application/pdf"});
+    const chunks:Uint8Array[]=[];let byteOffset=0;const encoder=new TextEncoder();
+    const appendText=(value:string)=>{const bytes=encoder.encode(value);chunks.push(bytes);byteOffset+=bytes.length;};
+    const appendBytes=(value:Uint8Array)=>{chunks.push(value);byteOffset+=value.length;};
+    appendText("%PDF-1.4\\n");const offsets:number[]=[0];
+    objectBodies.forEach((body,index)=>{
+      offsets.push(byteOffset);appendText((index+1)+" 0 obj\\n");
+      if(body==="IMAGE_XOBJECT"&&logoBytes){
+        appendText("<< /Type /XObject /Subtype /Image /Width 600 /Height 180 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+logoBytes.length+" >>\\nstream\\n");
+        appendBytes(logoBytes);appendText("\\nendstream\\nendobj\\n");
+      }else appendText(body+"\\nendobj\\n");
+    });
+    const xref=byteOffset;appendText("xref\\n0 "+(objectBodies.length+1)+"\\n0000000000 65535 f \\n");
+    for(let k=1;k<offsets.length;k++)appendText(String(offsets[k]).padStart(10,"0")+" 00000 n \\n");
+    appendText("trailer\\n<< /Size "+(objectBodies.length+1)+" /Root 1 0 R >>\\nstartxref\\n"+xref+"\\n%%EOF");
+    const pdfBlob=new Blob(chunks,{type:"application/pdf"});
+    const fileName="Ihsan-Sweets-Invoice-"+clean(sale.invoiceNo||"receipt").replace(/\\s+/g,"-")+".pdf";
+    const file=new File([pdfBlob],fileName,{type:"application/pdf"});
     const shareText="Ihsan Sweets & Supplies invoice "+String(sale.invoiceNo||"");
     if(channel==="share"){
       if(typeof navigator!=="undefined"&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:shareText,text:shareText}).then(()=>setMessage("Receipt PDF shared.")).catch((err:any)=>{if(err?.name!=="AbortError")setMessage("Could not open the share sheet. Please try again.");});return;}
