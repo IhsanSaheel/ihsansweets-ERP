@@ -6288,3 +6288,167 @@ body:has(.page-content .hr-form) {
   .page-content .pos-workspace .pos-bill .bill-product{grid-template-columns:minmax(0,1fr) 39px!important}
   .page-content .pos-workspace .pos-bill .bill-product select{width:39px!important;font-size:7px!important}
 }
+
+
+/* Mobile-first current bill screen: clear hierarchy, compact rows and fixed action dock. */
+.mobile-bill-dock,.mobile-customer-action,.mobile-delivery-fields{display:none}
+@media(max-width:760px){
+  .page-content .pos-workspace .pos-bill{
+    padding:12px 12px 190px!important;
+    gap:12px!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:#f7f9fc!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-title{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:10px!important;padding:4px 0 12px!important;border-bottom:1px solid #e5eaf1!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-heading-copy{min-width:0!important}
+  .page-content .pos-workspace .pos-bill .bill-title h3{
+    font-size:20px!important;font-weight:800!important;letter-spacing:-.45px!important;color:#172b4d!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-title p{
+    display:flex!important;gap:12px!important;align-items:center!important;flex-wrap:wrap!important;
+    margin:5px 0 0!important;font-size:11px!important;color:#66758b!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-title p strong{font-size:12px!important;color:#1e3a5f!important}
+  .page-content .pos-workspace .pos-bill .bill-title p span{font-size:11px!important}
+  .page-content .pos-workspace .pos-bill .mobile-customer-action{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:40px!important;padding:0 15px!important;border:0!important;border-radius:10px!important;
+    background:#1769e8!important;color:#fff!important;font-size:12px!important;font-weight:750!important;
+    box-shadow:0 3px 9px #1769e82b!important;
+  }
+  .page-content .pos-workspace .pos-bill .desktop-clear-bill{display:none!important}
+  .page-content .pos-workspace .pos-bill .bill-items{
+    display:flex!important;flex-direction:column!important;gap:0!important;
+    max-height:min(48vh,430px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+    padding:0 10px!important;border:1px solid #e7ebf1!important;border-radius:13px!important;
+    background:#fff!important;box-shadow:0 2px 9px #172b4d08!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-item{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 60px 58px 68px 22px!important;
+    grid-template-areas:"product quantity unitprice total remove" "tier tier tier tier tier"!important;
+    align-items:center!important;gap:4px 6px!important;min-width:0!important;
+    padding:10px 0!important;border-bottom:1px solid #edf0f4!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-product{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    gap:3px!important;min-width:0!important;grid-area:product!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-product b{
+    display:block!important;width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;font-size:11px!important;line-height:1.25!important;color:#26364b!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-product small{display:none!important}
+  .page-content .pos-workspace .pos-bill .bill-product select{
+    width:100%!important;max-width:78px!important;height:23px!important;min-height:23px!important;
+    padding:1px 4px!important;font-size:9px!important;border:0!important;background:#f1f5f9!important;
+    color:#526176!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-price-type{
+    grid-area:tier!important;justify-self:start!important;width:95px!important;max-width:95px!important;
+    height:23px!important;min-height:23px!important;padding:1px 4px!important;font-size:9px!important;
+    border:0!important;background:#f6f8fb!important;color:#53657b!important;
+  }
+  .page-content .pos-workspace .pos-bill .qty-control{
+    grid-area:quantity!important;display:grid!important;grid-template-columns:17px minmax(22px,1fr) 17px!important;
+    gap:1px!important;width:60px!important;max-width:60px!important;
+  }
+  .page-content .pos-workspace .pos-bill .qty-control>button,
+  .page-content .pos-workspace .pos-bill .qty-control>input.qty-entry{
+    width:17px!important;min-width:0!important;height:28px!important;min-height:28px!important;
+    padding:0!important;border-radius:6px!important;font-size:10px!important;
+  }
+  .page-content .pos-workspace .pos-bill .qty-control>input.qty-entry{
+    width:100%!important;background:#f3f6fa!important;font-size:10px!important;font-weight:700!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-unit-price,
+  .page-content .pos-workspace .pos-bill .bill-amount-field input{
+    width:100%!important;min-width:0!important;height:28px!important;min-height:28px!important;
+    padding:2px 3px!important;font-size:9px!important;text-align:right!important;border-radius:6px!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-unit-price{grid-area:unitprice!important}
+  .page-content .pos-workspace .pos-bill .bill-amount-field{
+    grid-area:total!important;display:block!important;min-width:0!important;margin:0!important;font-size:0!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-amount-field span{display:none!important}
+  .page-content .pos-workspace .pos-bill .bill-amount-field input{
+    font-weight:800!important;color:#1d3557!important;background:#f4f7fb!important;
+  }
+  .page-content .pos-workspace .pos-bill .remove-item{
+    grid-area:remove!important;width:22px!important;min-width:22px!important;height:26px!important;
+    min-height:26px!important;padding:0!important;border:0!important;background:#fff1f2!important;
+    color:#d13d4b!important;border-radius:7px!important;font-size:15px!important;
+  }
+  .page-content .pos-workspace .pos-bill .customer-box{
+    padding:12px!important;gap:8px!important;border:1px solid #e5eaf1!important;
+    border-radius:12px!important;background:#fff!important;
+  }
+  .page-content .pos-workspace .pos-bill .customer-box>label{font-size:11px!important;font-weight:750!important;color:#33445c!important}
+  .page-content .pos-workspace .pos-bill .customer-box input{
+    width:100%!important;min-width:0!important;height:40px!important;min-height:40px!important;
+    font-size:12px!important;border-radius:8px!important;
+  }
+  .page-content .pos-workspace .pos-bill .bill-summary,
+  .page-content .pos-workspace .pos-bill .payment-box{padding:12px!important;border:1px solid #e5eaf1!important;border-radius:12px!important;background:#fff!important}
+  .page-content .pos-workspace .pos-bill .mobile-bill-dock{
+    position:fixed!important;z-index:80!important;left:0!important;right:0!important;bottom:0!important;
+    display:grid!important;grid-template-columns:1fr auto!important;gap:8px 12px!important;
+    padding:11px 14px calc(12px + env(safe-area-inset-bottom))!important;
+    background:rgba(255,255,255,.98)!important;border-top:1px solid #e3e8ef!important;
+    box-shadow:0 -7px 24px #1c2b4218!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-discount-action{
+    justify-self:start!important;min-height:30px!important;padding:0!important;border:0!important;
+    background:transparent!important;color:#d34b62!important;font-size:12px!important;font-weight:750!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-bill-total{
+    display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;
+    color:#1c2e49!important;font-size:13px!important;font-weight:750!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-bill-total strong{font-size:19px!important;font-weight:850!important;letter-spacing:-.4px!important}
+  .page-content .pos-workspace .pos-bill .mobile-dock-actions{display:flex!important;align-items:center!important;gap:9px!important}
+  .page-content .pos-workspace .pos-bill .mobile-icon-action{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:42px!important;height:42px!important;min-height:42px!important;border:1px solid #e2e8f0!important;
+    border-radius:50%!important;background:#f7f9fc!important;color:#33465f!important;font-size:16px!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-icon-action.is-active{background:#eaf2ff!important;border-color:#8db6f8!important}
+  .page-content .pos-workspace .pos-bill .mobile-menu-wrap{position:relative!important}
+  .page-content .pos-workspace .pos-bill .mobile-bill-menu{
+    position:absolute!important;left:0!important;bottom:50px!important;z-index:90!important;
+    display:flex!important;flex-direction:column!important;min-width:190px!important;padding:6px!important;
+    border:1px solid #e3e8ef!important;border-radius:12px!important;background:#fff!important;
+    box-shadow:0 8px 28px #182b451f!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-bill-menu button{
+    min-height:40px!important;padding:8px 10px!important;text-align:left!important;border:0!important;
+    border-radius:7px!important;background:#fff!important;color:#283a53!important;font-size:11px!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-next-action{
+    flex:1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+    min-height:44px!important;padding:0 18px!important;border:0!important;border-radius:10px!important;
+    background:#1769e8!important;color:#fff!important;font-size:13px!important;font-weight:800!important;
+    box-shadow:0 4px 12px #1769e83a!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-delivery-fields{
+    display:grid!important;gap:6px!important;padding:10px 12px!important;border:1px solid #cfe0f7!important;
+    border-radius:10px!important;background:#f2f7ff!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-delivery-fields label{font-size:11px!important;font-weight:750!important;color:#28466e!important}
+  .page-content .pos-workspace .pos-bill .mobile-delivery-fields input{
+    height:40px!important;min-height:40px!important;padding:8px 10px!important;font-size:12px!important;
+    border:1px solid #d5e1f0!important;border-radius:8px!important;background:#fff!important;
+  }
+}
+@media(max-width:390px){
+  .page-content .pos-workspace .pos-bill .bill-item{
+    grid-template-columns:minmax(0,1fr) 56px 52px 61px 20px!important;gap:3px 4px!important;
+  }
+  .page-content .pos-workspace .pos-bill .mobile-bill-dock{padding-left:10px!important;padding-right:10px!important}
+  .page-content .pos-workspace .pos-bill .mobile-bill-total strong{font-size:17px!important}
+}
