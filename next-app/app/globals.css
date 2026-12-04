@@ -7415,3 +7415,10 @@ html,body,.app-shell,.main-area,.page-content{background:#f4f3ef!important;color
  .page-content .data-panel .table-wrap{max-height:calc(100vh - 245px)!important}
  .page-content .data-panel table th,.page-content .data-panel table td{padding:7px 8px!important;font-size:9px!important}
 }
+
+
+/* Dashboard toolbar polish */
+.dashboard-title{font-size:clamp(25px,3vw,34px);line-height:1.12;letter-spacing:-.045em;font-weight:820;color:#172238;margin:0}
+.dashboard-refresh-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:142px;white-space:nowrap}
+.dashboard-refresh-btn:disabled{opacity:.68;cursor:wait;transform:none}
+.dashboard-refresh-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#f4ead5;color:#785a28;font-size:17px;line-height:1}
