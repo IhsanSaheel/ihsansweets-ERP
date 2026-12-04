@@ -7936,3 +7936,7 @@ tbody tr:hover td{background:#fcfbf8!important}
  .dashboard-primary-metrics .metric-card,.dashboard-secondary-metrics .metric-card{min-width:0!important}
  .dashboard-refresh-btn{min-width:42px!important}
 }
+
+
+/* Login logo failure state: preserve the brand lockup without a broken-image glyph. */
+.brand-mark-fallback{box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#c7a15d 0%,#f1dfb6 100%);color:#202820;border:1px solid rgba(32,40,32,.14);border-radius:16px;font-family:Manrope,Arial,sans-serif;font-size:25px;font-weight:900;letter-spacing:2px;line-height:1;flex-shrink:0;}
