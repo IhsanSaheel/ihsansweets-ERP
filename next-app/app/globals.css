@@ -7742,3 +7742,80 @@ tbody tr:hover td{background:#fcfbf8!important}
  .app-footer{padding:12px 14px!important;gap:8px!important;flex-wrap:wrap!important}
  .sidebar{box-shadow:12px 0 35px rgba(0,0,0,.16)!important}
 }
+
+
+/* IHSAN POS — premium enterprise checkout finish */
+.pos-workspace{color:#263247!important;gap:18px!important}
+.pos-workspace .pos-heading{align-items:center!important;gap:16px!important;margin-bottom:4px!important}
+.pos-workspace .pos-heading h2{color:#17263b!important;letter-spacing:-.035em!important;font-weight:800!important}
+.pos-workspace .pos-heading p,.pos-workspace .muted{color:#788294!important}
+.pos-workspace .pos-tabs{display:flex!important;gap:5px!important;padding:5px!important;border:1px solid #e9e4da!important;border-radius:13px!important;background:#f6f4ef!important}
+.pos-workspace .pos-tabs button{border:0!important;border-radius:9px!important;padding:10px 16px!important;color:#647084!important;font-weight:750!important;transition:all .18s ease!important}
+.pos-workspace .pos-tabs button[aria-selected="true"],.pos-workspace .pos-tabs button.active{background:#fff!important;color:#17263b!important;box-shadow:0 2px 8px #18283d12!important}
+.pos-workspace .pos-layout{gap:18px!important;align-items:start!important}
+.pos-workspace .pos-catalog,.pos-workspace .pos-bill{border:1px solid #e9e4da!important;border-radius:18px!important;background:#fff!important;box-shadow:0 5px 22px #1d2b3b08!important;padding:19px!important}
+.pos-workspace .pos-catalog-head,.pos-workspace .bill-heading-copy{color:#1d2b40!important}
+.pos-workspace .pos-panel-kicker{color:#a18047!important;letter-spacing:.13em!important;font-size:10px!important;font-weight:850!important}
+.pos-workspace .pos-search{min-height:47px!important;border:1px solid #dfe4e9!important;border-radius:11px!important;background:#fbfcfd!important;box-shadow:none!important;color:#253348!important}
+.pos-workspace .pos-search:focus-within{border-color:#b99a63!important;box-shadow:0 0 0 3px #c8ad761c!important}
+.pos-workspace .pos-category-bar{gap:7px!important;padding:3px 0 12px!important}
+.pos-workspace .pos-category-bar>button{border:1px solid #e8e5df!important;border-radius:999px!important;background:#faf9f6!important;color:#586477!important;font-weight:700!important;padding:8px 13px!important;transition:all .16s ease!important}
+.pos-workspace .pos-category-bar>button.active,.pos-workspace .pos-category-bar>button[aria-pressed="true"]{background:#202d3e!important;border-color:#202d3e!important;color:#fff!important;box-shadow:0 3px 9px #17263b20!important}
+.pos-workspace .pos-product{border:1px solid #ece8e0!important;border-radius:13px!important;background:linear-gradient(180deg,#fff 0%,#fcfbf8 100%)!important;box-shadow:0 2px 8px #17263b06!important;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important}
+.pos-workspace .pos-product:hover{transform:translateY(-2px)!important;border-color:#c9b17f!important;box-shadow:0 7px 18px #17263b12!important}
+.pos-workspace .pos-product b{color:#263449!important;font-weight:750!important}
+.pos-workspace .pos-product strong{color:#987542!important;font-variant-numeric:tabular-nums!important;font-weight:850!important}
+.pos-workspace .product-initial{background:#f3efe6!important;color:#927345!important;border-radius:10px!important}
+.pos-workspace .pos-bill{position:sticky!important;top:16px!important}
+.pos-workspace .bill-title{color:#17263b!important;font-weight:850!important;letter-spacing:-.02em!important}
+.pos-workspace .bill-items{border-top:1px solid #eeeae2!important;border-bottom:1px solid #eeeae2!important}
+.pos-workspace .bill-item{padding:12px 0!important;border-bottom:1px solid #f0eee9!important}
+.pos-workspace .bill-product b{color:#263449!important}
+.pos-workspace .bill-price-type{color:#987542!important;font-weight:750!important}
+.pos-workspace .qty-control{border:1px solid #e8e4dc!important;border-radius:9px!important;background:#faf9f6!important}
+.pos-workspace .qty-control button{color:#34445a!important}
+.pos-workspace .qty-entry,.pos-workspace .bill-unit-price,.pos-workspace .bill-amount-field{border:1px solid #e5e1d9!important;border-radius:8px!important;background:#fff!important;color:#263449!important;min-height:38px!important}
+.pos-workspace .customer-box{border:1px solid #ebe6dc!important;border-radius:12px!important;background:#faf9f5!important}
+.pos-workspace .customer-box input,.pos-workspace .customer-box select{border:1px solid #e2ded5!important;border-radius:9px!important;background:#fff!important;color:#263449!important;min-height:42px!important}
+.pos-workspace .bill-empty{border:1px dashed #d9d4c9!important;border-radius:12px!important;background:#fbfaf7!important;color:#8a929e!important;padding:28px!important}
+.pos-workspace .checkout-btn,.pos-workspace .pos-primary,.pos-workspace .primary-btn{border-radius:11px!important;font-weight:800!important;letter-spacing:.01em!important;box-shadow:0 5px 13px #18283d18!important}
+.pos-workspace .checkout-btn{background:#202d3e!important;color:#fff!important;min-height:50px!important}
+.pos-workspace .checkout-btn:hover{background:#31445c!important}
+.pos-workspace .mobile-bill-dock{border:1px solid #e7e1d6!important;border-radius:15px!important;background:#fff!important;box-shadow:0 8px 28px #17263b16!important}
+.pos-workspace .mobile-bill-total{color:#17263b!important;font-weight:850!important}
+.pos-workspace .panel.data-panel,.pos-workspace .panel{border:1px solid #e9e4da!important;border-radius:16px!important;box-shadow:0 4px 18px #17263b08!important}
+.pos-workspace .panel-head{color:#1d2b40!important}
+.pos-workspace .table-wrap th{background:#f5f2eb!important;color:#667184!important;border-bottom:1px solid #e7e1d6!important}
+.pos-workspace .table-wrap td{color:#344156!important;border-bottom:1px solid #f0eee9!important}
+.pos-workspace .text-action{color:#927345!important;font-weight:750!important}
+.pos-workspace .secondary-btn,.pos-workspace .outline-btn{border:1px solid #ded8cc!important;border-radius:9px!important;background:#fff!important;color:#344156!important;font-weight:700!important}
+.pos-workspace .offline-queue-banner{border-radius:12px!important;border-color:#e8d7b3!important;background:#fbf6e9!important}
+@media(max-width:760px){
+ .pos-workspace{gap:13px!important}
+ .pos-workspace .pos-heading h2{font-size:22px!important}
+ .pos-workspace .pos-tabs{border-radius:11px!important}
+ .pos-workspace .pos-tabs button{min-height:42px!important;padding:9px 8px!important;font-size:12px!important}
+ .pos-workspace .pos-layout{gap:12px!important}
+ .pos-workspace .pos-catalog,.pos-workspace .pos-bill{border-radius:15px!important;padding:13px!important;box-shadow:0 3px 14px #17263b09!important}
+ .pos-workspace .pos-products{gap:9px!important}
+ .pos-workspace .pos-product{min-height:112px!important;border-radius:12px!important;padding:11px!important}
+ .pos-workspace .pos-product b{font-size:11px!important;line-height:1.35!important}
+ .pos-workspace .pos-product strong{font-size:12px!important}
+ .pos-workspace .pos-category-bar{overflow-x:auto!important;flex-wrap:nowrap!important;padding-bottom:10px!important;scrollbar-width:none!important}
+ .pos-workspace .pos-category-bar>button{flex:0 0 auto!important;white-space:nowrap!important;font-size:10px!important;padding:8px 12px!important}
+ .pos-workspace .pos-bill{position:static!important}
+ .pos-workspace .bill-items{max-height:360px!important}
+ .pos-workspace .checkout-btn{min-height:52px!important}
+ .mp-screen{background:#fbfaf7!important;color:#243247!important}
+ .mp-top{border-bottom:1px solid #e9e3d8!important}
+ .mp-eyebrow{color:#a1814d!important;letter-spacing:.13em!important;font-weight:850!important}
+ .mp-search{border:1px solid #e3ded4!important;border-radius:12px!important;background:#fff!important;box-shadow:0 2px 8px #17263b07!important}
+ .mp-primary{border-radius:12px!important;background:#202d3e!important;color:#fff!important;box-shadow:0 5px 13px #17263b18!important}
+ .mp-primary.mp-new-sale{background:#202d3e!important}
+ .mp-receipt,.mp-customer-row,.mp-account-card,.mp-inventory-row{border-color:#eae5dc!important}
+ .mp-sales-summary,.mp-customer-stats{border:1px solid #e9e3d8!important;border-radius:14px!important;background:#fff!important}
+ .mp-product-card,.mp-modal,.mp-form-modal{border:1px solid #e9e3d8!important;border-radius:14px!important;box-shadow:0 8px 26px #17263b12!important}
+ .mp-bottom-nav{background:#fff!important;border-top:1px solid #e8e2d7!important}
+ .mp-bottom-nav button.active{color:#9a7844!important}
+ .mp-bottom-nav .mp-nav-sell{background:#202d3e!important;box-shadow:0 6px 16px #17263b30!important}
+}
