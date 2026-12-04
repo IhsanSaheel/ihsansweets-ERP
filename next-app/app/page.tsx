@@ -18,7 +18,7 @@ const NAV: { group: string; items: { id: ModuleKey; label: string; icon: string 
   { group: "SYSTEM", items: [{id:"sync",label:"Sync monitor",icon:"⇅"},{id:"recyclebin",label:"Recycle Bin",icon:"▣"},{id:"settings",label:"Settings",icon:"⚙"}] },
 ];
 const COLLECTION: Partial<Record<ModuleKey,string>> = {sales:"mberp_sales",returns:"mberp_sales_returns",products:"mberp_products",branches:"mberp_branches",payments:"mberp_payments",transfers:"mberp_transfers",purchases:"mberp_purchases",suppliers:"mberp_suppliers"};
-const BRAND_LOGO_URL = "/ihsan-sweets-logo.webp?v=20261204-logo-guard-2";
+const BRAND_LOGO_URL = "/ihsan-sweets-logo.webp?v=20261204-logo-real-1";
 
 function LoginBrandMark({className}:{className:string}) {
   const [imageFailed,setImageFailed] = useState(false);
