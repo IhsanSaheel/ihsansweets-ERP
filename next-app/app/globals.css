@@ -7882,3 +7882,57 @@ tbody tr:hover td{background:#fcfbf8!important}
  .dashboard-welcome-row .dashboard-refresh-btn{flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:42px!important}
  .dashboard-section-heading{margin-top:16px!important}
 }
+
+
+/* Phase 1 accessibility and responsive alignment pass */
+.dashboard-range-toolbar,.dashboard-range-heading,.dashboard-range-controls,
+.dashboard-custom-dates,.dashboard-custom-dates label,
+.dashboard-section-heading,.dashboard-primary-metrics,.dashboard-secondary-metrics,
+.dashboard-grid,.dashboard-history-more,.branch-performance-panel,.recent-panel{
+  text-align:left!important;
+}
+.dashboard-section-heading,.dashboard-section-heading>div,
+.dashboard-primary-metrics .metric-card,.dashboard-secondary-metrics .metric-card{
+  justify-content:flex-start!important;
+  align-items:flex-start!important;
+  text-align:left!important;
+}
+.dashboard-primary-metrics .metric-top,.dashboard-secondary-metrics .metric-top{
+  width:100%;text-align:left!important;justify-content:space-between!important;color:#50594f!important;
+}
+.dashboard-primary-metrics .metric-card>strong,.dashboard-secondary-metrics .metric-card>strong,
+.dashboard-grid .chart-total,.dashboard-grid .stock-number{color:#202820!important}
+.dashboard-primary-metrics .metric-card>small,.dashboard-secondary-metrics .metric-card>small,
+.dashboard-grid .panel-head p,.dashboard-grid .chart-total small,
+.dashboard-grid .bar-col small,.dashboard-grid .stock-summary small,
+.dashboard-grid .stock-name small,.dashboard-grid .stock-qty small,
+.dashboard-grid .empty-inline,.dashboard-grid .activity-sale-row small,
+.dashboard-history-more .panel-head p,.dashboard-history-more .branch-performance-meta,
+.dashboard-history-more .table-wrap th,.dashboard-history-more .table-wrap td,
+.dashboard-range-heading span,.dashboard-custom-dates label,
+.dashboard-range-error,.dashboard-hero-meta{
+  color:#596257!important;
+}
+.dashboard-grid .panel-head h3,.dashboard-history-more .panel-head h3,
+.dashboard-history-more .branch-performance-name b,
+.dashboard-grid .stock-name b,.dashboard-grid .stock-summary b{
+  color:#263126!important;
+}
+.dashboard-grid .panel-badge,.dashboard-history-more .panel-badge{
+  color:#71572e!important;background:#f7f0e2!important;
+}
+.dashboard-range-controls button{color:#4f594f!important}
+.dashboard-range-controls button.active{color:#352817!important}
+.dashboard-refresh-btn{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease!important}
+.dashboard-refresh-btn:active:not(:disabled){transform:translateY(1px)!important;box-shadow:0 1px 3px rgba(55,40,15,.10)!important}
+.dashboard-refresh-btn:disabled{opacity:.72!important;cursor:wait!important}
+.dashboard-refresh-spinner{display:block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:dashboard-refresh-rotate .7s linear infinite}
+@keyframes dashboard-refresh-rotate{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .dashboard-welcome-row{align-items:flex-start!important}
+ .dashboard-welcome-row .dashboard-title{max-width:calc(100vw - 95px)!important}
+ .dashboard-section-heading{width:100%!important}
+ .dashboard-primary-metrics,.dashboard-secondary-metrics{align-items:stretch!important}
+ .dashboard-primary-metrics .metric-card,.dashboard-secondary-metrics .metric-card{min-width:0!important}
+ .dashboard-refresh-btn{min-width:42px!important}
+}
