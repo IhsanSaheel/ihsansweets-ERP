@@ -23,7 +23,7 @@ function buildReceiptDocument(data: Record<string, any>) {
   const totalRows = (Array.isArray(data.rows) ? data.rows : []).map(([label, amount]: [string, any]) =>
     `<tr><td>${esc(label)}</td><td class="r">${cash(n(amount))}</td></tr>`
   ).join("");
-  const logoUrl = `${data.origin || ""}/receipt-logo.svg`;
+  const logoUrl = `${data.origin || ""}/ihsan-sweets-logo.png?v=20261204-png-brand`;
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(data.invoiceNo || "Sales receipt")}</title>
   <style>
     *{box-sizing:border-box}html{background:#fff}body{font:12px/1.45 Arial,Helvetica,sans-serif;color:#17243a;width:100%;max-width:420px;margin:18px auto;padding:14px}
