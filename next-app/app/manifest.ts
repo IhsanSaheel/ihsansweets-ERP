@@ -16,9 +16,9 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "productivity"],
     icons: [
       {
-        src: "/ihsan-sweets-logo.webp?v=ihsan-raster-icon-20261203-2",
+        src: "/ihsan-sweets-logo.png?v=20261204-png-brand",
         sizes: "any",
-        type: "image/webp",
+        type: "image/png",
         purpose: "any"
       }
     ]
