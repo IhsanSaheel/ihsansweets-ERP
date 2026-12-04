@@ -46,7 +46,7 @@ export function PWARegister() {
     window.addEventListener("appinstalled",onInstalled);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.addEventListener("controllerchange",onControllerChange);
-      navigator.serviceWorker.register("/sw.js?release=20261204-1",{updateViaCache:"none"}).then(registration => {
+      navigator.serviceWorker.register("/sw.js?release=20261204-2",{updateViaCache:"none"}).then(registration => {
         const activateWaitingWorker = () => {
           if (registration.waiting && navigator.serviceWorker.controller) registration.waiting.postMessage({type:"SKIP_WAITING"});
         };
