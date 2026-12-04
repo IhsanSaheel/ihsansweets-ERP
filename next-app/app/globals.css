@@ -7431,3 +7431,146 @@ html,body,.app-shell,.main-area,.page-content{background:#f4f3ef!important;color
  .dashboard-welcome-row .dashboard-refresh-btn .dashboard-refresh-icon svg{display:block!important;width:18px!important;height:18px!important}
  .dashboard-welcome-row .dashboard-refresh-btn .dashboard-refresh-label{display:none!important}
 }
+
+
+/* IHSAN DASHBOARD — final mobile and desktop visual system */
+.dashboard-welcome-row{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;min-height:132px!important;padding:23px 26px!important;
+  border:1px solid #4a402c!important;border-radius:16px!important;
+  background:linear-gradient(112deg,#191812 0%,#282319 68%,#39301f 100%)!important;
+  box-shadow:0 10px 26px rgba(30,25,16,.10)!important;
+}
+.dashboard-welcome-row>div:first-child{min-width:0!important;flex:1 1 auto!important}
+.dashboard-welcome-row h1{font-size:clamp(25px,3vw,32px)!important;line-height:1.12!important;letter-spacing:-1px!important}
+.dashboard-welcome-row p{font-size:12px!important;line-height:1.5!important}
+.dashboard-welcome-row .dashboard-refresh-btn{
+  flex:0 0 auto!important;width:112px!important;min-width:112px!important;max-width:112px!important;
+  height:40px!important;min-height:40px!important;padding:0 13px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  border:1px solid #d5bb82!important;border-radius:9px!important;
+  background:#e8d4a9!important;color:#272115!important;
+  box-shadow:0 2px 5px rgba(0,0,0,.13)!important;
+  font-size:12px!important;font-weight:750!important;letter-spacing:0!important;
+  white-space:nowrap!important;opacity:1!important;
+}
+.dashboard-welcome-row .dashboard-refresh-btn:hover{background:#f0dfbb!important;border-color:#ead6a8!important}
+.dashboard-welcome-row .dashboard-refresh-btn:disabled{opacity:.72!important}
+.dashboard-welcome-row .dashboard-refresh-icon{
+  display:inline-grid!important;place-items:center!important;width:17px!important;height:17px!important;
+  flex:0 0 17px!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#5c4824!important;font-size:16px!important;
+}
+.dashboard-welcome-row .dashboard-refresh-icon svg{display:block!important;width:17px!important;height:17px!important}
+.dashboard-welcome-row .dashboard-refresh-label{display:inline!important;white-space:nowrap!important}
+.dashboard-range-toolbar{
+  align-items:center!important;gap:12px!important;padding:12px 14px!important;margin-bottom:17px!important;
+  border-color:#e6e1d7!important;border-radius:12px!important;box-shadow:0 2px 9px rgba(33,29,20,.035)!important
+}
+.dashboard-range-heading b{font-size:9px!important;letter-spacing:1.2px!important}
+.dashboard-range-heading span{font-size:12px!important}
+.dashboard-range-controls{gap:3px!important;padding:4px!important}
+.dashboard-range-controls button{min-height:34px!important;padding:0 12px!important;font-size:10px!important}
+.dashboard-section-heading{margin:0 0 10px!important}
+.dashboard-section-heading span{font-size:10px!important;letter-spacing:1.4px!important}
+.dashboard-section-heading p{font-size:10px!important;line-height:1.45!important}
+.dashboard-primary-metrics{gap:11px!important;margin-bottom:14px!important}
+.dashboard-primary-metrics .metric-card{
+  min-height:116px!important;padding:14px 15px!important;border-radius:12px!important;
+  border-color:#e7e2d8!important;box-shadow:0 2px 9px rgba(37,33,24,.035)!important
+}
+.dashboard-primary-metrics .metric-top{font-size:10px!important}
+.dashboard-primary-metrics .metric-card>strong{font-size:clamp(18px,1.7vw,24px)!important;line-height:1.18!important}
+.dashboard-primary-metrics .metric-card>small{font-size:9px!important;line-height:1.4!important}
+.dashboard-primary-metrics .metric-open-hint{font-size:8px!important}
+.dashboard-grid{gap:13px!important}
+.dashboard-grid>.panel{padding:17px!important;border-radius:13px!important}
+.dashboard-grid .panel-head{gap:10px!important;margin-bottom:11px!important}
+.dashboard-grid .panel-head h3{font-size:13px!important}
+.dashboard-grid .panel-head p{font-size:10px!important;line-height:1.4!important}
+.dashboard-grid .chart-total{font-size:25px!important;line-height:1.15!important}
+.dashboard-grid .chart-total small{font-size:9px!important}
+.dashboard-grid .bar-track{height:78px!important}
+.dashboard-grid .bar-col small{font-size:9px!important}
+.dashboard-grid .stock-summary{gap:12px!important;padding:12px!important}
+.dashboard-grid .stock-number{font-size:27px!important}
+.dashboard-grid .stock-name b{font-size:10px!important}
+.dashboard-grid .stock-name small{font-size:9px!important}
+.dashboard-grid .stock-qty{font-size:10px!important}
+.dashboard-more{border-color:#e4dfd5!important;border-radius:12px!important;box-shadow:0 2px 9px rgba(37,33,24,.025)!important}
+.dashboard-more>summary{min-height:43px!important;padding:12px 15px!important;font-size:11px!important}
+.dashboard-more>summary span{font-size:9px!important}
+.dashboard-secondary-metrics{gap:9px!important;padding:0 13px 13px!important}
+.dashboard-secondary-metrics .metric-card{min-height:103px!important;padding:11px!important}
+.dashboard-secondary-metrics .metric-top{font-size:9px!important}
+.dashboard-secondary-metrics .metric-card>strong{font-size:18px!important}
+.dashboard-secondary-metrics .metric-card>small{font-size:9px!important;line-height:1.35!important}
+.dashboard-history-more>.branch-performance-panel,.dashboard-history-more>.recent-panel{
+  border:0!important;border-radius:0!important;box-shadow:none!important
+}
+.dashboard-history-more .branch-performance-name b{font-size:11px!important}
+.dashboard-history-more .branch-performance-name small,
+.dashboard-history-more .branch-performance-meta{font-size:9px!important}
+.dashboard-history-more .branch-performance-main>strong{font-size:11px!important}
+.dashboard-history-more .recent-panel .panel-head h3{font-size:13px!important}
+.dashboard-history-more .recent-panel .panel-head p{font-size:9px!important}
+.dashboard-history-more .recent-panel .table-wrap th{font-size:8px!important}
+.dashboard-history-more .recent-panel .table-wrap td{font-size:9px!important}
+@media(max-width:760px){
+  .dashboard-welcome-row{
+    min-height:0!important;padding:17px 15px!important;margin-bottom:12px!important;
+    gap:10px!important;border-radius:13px!important;align-items:center!important
+  }
+  .dashboard-welcome-row h1{font-size:21px!important;line-height:1.16!important;letter-spacing:-.55px!important;margin:5px 0!important}
+  .dashboard-welcome-row p{font-size:10px!important;line-height:1.45!important;margin:4px 0 0!important}
+  .dashboard-welcome-row .dashboard-refresh-btn{
+    width:104px!important;min-width:104px!important;max-width:104px!important;
+    height:36px!important;min-height:36px!important;padding:0 10px!important;
+    gap:7px!important;border-radius:8px!important;font-size:11px!important
+  }
+  .dashboard-welcome-row .dashboard-refresh-icon{width:15px!important;height:15px!important;flex:0 0 15px!important}
+  .dashboard-welcome-row .dashboard-refresh-icon svg{width:15px!important;height:15px!important}
+  .dashboard-welcome-row .dashboard-refresh-label{display:inline!important}
+  .dashboard-range-toolbar{padding:10px!important;margin-bottom:12px!important;gap:9px!important}
+  .dashboard-range-heading b{font-size:8px!important}
+  .dashboard-range-heading span{font-size:11px!important}
+  .dashboard-range-controls{width:100%!important;overflow-x:auto!important;flex-wrap:nowrap!important}
+  .dashboard-range-controls button{min-height:32px!important;padding:0 10px!important;font-size:9px!important}
+  .dashboard-section-heading{margin-bottom:9px!important}
+  .dashboard-section-heading span{font-size:9px!important}
+  .dashboard-section-heading p{font-size:9px!important}
+  .dashboard-primary-metrics{gap:8px!important;margin-bottom:11px!important}
+  .dashboard-primary-metrics .metric-card{min-height:105px!important;padding:11px!important;border-radius:10px!important}
+  .dashboard-primary-metrics .metric-top{font-size:9px!important;gap:5px!important}
+  .dashboard-primary-metrics .metric-icon{width:25px!important;height:25px!important;flex-basis:25px!important}
+  .dashboard-primary-metrics .metric-card>strong{font-size:16px!important;margin:8px 0 4px!important;overflow-wrap:anywhere!important}
+  .dashboard-primary-metrics .metric-card>small{font-size:8px!important;line-height:1.35!important}
+  .dashboard-primary-metrics .metric-open-hint{font-size:7px!important;padding-top:4px!important}
+  .dashboard-grid{grid-template-columns:1fr!important;gap:9px!important}
+  .dashboard-grid>.panel{padding:13px!important;border-radius:11px!important}
+  .dashboard-grid .panel-head h3{font-size:12px!important}
+  .dashboard-grid .panel-head p{font-size:9px!important}
+  .dashboard-grid .chart-total{font-size:22px!important}
+  .dashboard-grid .bar-track{height:65px!important}
+  .dashboard-grid .bar-col small{font-size:8px!important}
+  .dashboard-grid .stock-number{font-size:24px!important}
+  .dashboard-more>summary{min-height:40px!important;padding:10px 11px!important;font-size:10px!important}
+  .dashboard-more>summary span{font-size:8px!important}
+  .dashboard-secondary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0 9px 10px!important}
+  .dashboard-secondary-metrics .metric-card{min-height:92px!important;padding:9px!important}
+  .dashboard-secondary-metrics .metric-top{font-size:8px!important}
+  .dashboard-secondary-metrics .metric-card>strong{font-size:16px!important}
+  .dashboard-secondary-metrics .metric-card>small{font-size:8px!important}
+  .dashboard-history-more>.branch-performance-panel,.dashboard-history-more>.recent-panel{margin:0 8px 8px!important;padding:11px!important}
+  .dashboard-history-more .branch-performance-name b{font-size:10px!important}
+  .dashboard-history-more .branch-performance-meta{font-size:8px!important}
+  .dashboard-history-more .recent-panel .table-wrap{overflow-x:auto!important}
+  .dashboard-history-more .recent-panel .table-wrap th,
+  .dashboard-history-more .recent-panel .table-wrap td{font-size:8px!important;padding:7px 6px!important}
+}
+@media(max-width:360px){
+  .dashboard-welcome-row{padding:14px 11px!important;gap:7px!important}
+  .dashboard-welcome-row h1{font-size:19px!important}
+  .dashboard-welcome-row .dashboard-refresh-btn{width:98px!important;min-width:98px!important;max-width:98px!important}
+  .dashboard-primary-metrics .metric-card>strong{font-size:15px!important}
+}
