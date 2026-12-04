@@ -1,4 +1,4 @@
-const CACHE = "ihsan-sweets-shell-v26";
+const CACHE = "ihsan-sweets-shell-v27";
 const OFFLINE = "/offline";
 const SHELL = ["/", OFFLINE, "/icon.svg", "/ihsan-sweets-logo.png", "/ihsan-sweets-app-icon.svg", "/manifest.webmanifest"];
 
@@ -81,7 +81,7 @@ self.addEventListener("fetch", event => {
         }
         const offline = await cache.match(cacheKey(OFFLINE));
         return offline || new Response(
-          "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Ihsan Sweets & Supplies</title></head><body style=\"font-family:Arial;padding:28px;background:#f5f3ee;color:#24221d\"><h2>Ihsan Sweets & Supplies</h2><p>This page is unavailable offline. Reconnect to continue.</p></body></html>",
+          "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Ihsan Sweets & Supplies</title></head><body style=\"font-family:Arial;padding:28px\"><h1>You’re offline</h1><p>Reconnect to continue using Ihsan Sweets & Supplies.</p></body></html>",
           { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
         );
       }
