@@ -6991,3 +6991,40 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .dashboard-section-heading>div>span{font-size:9px!important;letter-spacing:1px!important}
   .dashboard-section-heading p{font-size:10px!important}
 }
+
+
+/* Ihsan Sweets ERP — Step 1: refined application shell and navigation */
+.app-brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.app-brand-lockup .brand-mark{width:184px;height:86px;object-fit:contain}
+.app-brand-name{display:block;padding:0 0 0 8px;color:#e7d2a5;font:800 10px/1.3 Manrope,'DM Sans',sans-serif;letter-spacing:2.1px}
+.sidebar{width:264px!important;padding:22px 15px 16px!important;background:linear-gradient(180deg,#1d1c17 0%,#171711 100%)!important;border-right:1px solid rgba(218,190,132,.15)!important}
+.side-brand{align-items:flex-start!important;justify-content:space-between!important;padding:0 7px 20px!important;min-height:112px}
+.workspace-switch{margin:0 2px 21px!important;padding:12px 13px!important;border:1px solid rgba(222,202,160,.2)!important;background:rgba(255,255,255,.045)!important;border-radius:11px!important}
+.workspace-switch small{color:#b4a98e!important;font-size:8px!important;letter-spacing:1.5px!important}
+.workspace-switch strong{color:#f6f2e8!important;font-size:11px!important}
+.nav-group{margin-bottom:18px!important}
+.nav-caption{padding:0 11px 8px!important;color:#a59a80!important;font-size:8px!important;letter-spacing:1.55px!important}
+.nav-item{min-height:41px!important;padding:9px 11px!important;gap:11px!important;margin:2px 0!important;border:1px solid transparent!important;border-radius:9px!important;color:#c4c1b7!important;font-size:11px!important;font-weight:600!important;transition:background .16s ease,border-color .16s ease,color .16s ease!important}
+.nav-item:hover{background:rgba(255,255,255,.07)!important;color:#fff!important}
+.nav-item.active{background:linear-gradient(100deg,rgba(202,169,102,.2),rgba(202,169,102,.07))!important;border-color:rgba(202,169,102,.23)!important;color:#f4dfb4!important;box-shadow:inset 3px 0 #c8a96a!important}
+.nav-icon{width:18px!important;color:#aaa38f!important;font-size:16px!important}
+.nav-item.active .nav-icon{color:#e4c783!important}
+.nav-tag{background:rgba(202,169,102,.13)!important;border-color:rgba(202,169,102,.45)!important;color:#ead29b!important}
+.sidebar-bottom{border-color:rgba(255,255,255,.12)!important}
+.sync-state{padding:9px 10px 14px!important}
+.sync-state b{color:#f0eee7!important}
+.user-card{border-color:rgba(255,255,255,.12)!important;padding:13px 6px 2px!important}
+.user-meta b{color:#f3f0e8!important}
+.topbar{height:68px!important;padding:0 clamp(18px,3vw,40px)!important;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e9e6dd!important;box-shadow:0 3px 14px rgba(32,35,27,.025)!important}
+.crumb{font-size:11px!important;color:#8b8e83!important}
+.crumb b{color:#30352b!important;font-weight:800!important}
+.page-content{max-width:1580px!important;padding:30px clamp(18px,3vw,42px) 38px!important}
+.app-footer{font-size:9px!important;letter-spacing:.45px!important}
+@media(max-width:760px){
+  .sidebar{width:min(286px,86vw)!important;padding:19px 14px calc(16px + env(safe-area-inset-bottom))!important}
+  .side-brand{min-height:104px!important;padding-bottom:16px!important}
+  .app-brand-lockup .brand-mark{width:170px!important;height:78px!important}
+  .app-brand-name{font-size:9px!important;letter-spacing:1.9px!important}
+  .topbar{height:60px!important;padding:0 14px!important}
+  .page-content{padding:20px 13px calc(100px + env(safe-area-inset-bottom))!important}
+}
