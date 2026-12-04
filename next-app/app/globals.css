@@ -7339,3 +7339,52 @@ html,body,.app-shell,.main-area,.page-content{background:#f4f3ef!important;color
   .metric-card{min-height:125px!important}
   .metric-card>strong{font-size:16px!important}
 }
+
+/* Ihsan ERP — compact executive dashboard */
+.page-content{padding-top:22px!important;padding-bottom:26px!important}
+.page-content>.dashboard-welcome-row{min-height:112px!important;padding:20px 25px!important;margin-bottom:13px!important;border-radius:13px!important}
+.dashboard-welcome-row h1{font-size:27px!important;margin:5px 0!important;letter-spacing:-.8px!important}
+.dashboard-welcome-row p{font-size:11px!important}
+.dashboard-hero-meta{margin-top:8px!important;gap:7px!important}
+.dashboard-hero-meta span{padding:4px 7px!important;font-size:8px!important}
+.dashboard-welcome-row .dashboard-refresh-btn{min-height:35px!important;padding:0 12px!important}
+.dashboard-range-toolbar{margin-bottom:13px!important;padding:9px 12px!important;gap:8px!important}
+.dashboard-range-heading b{font-size:7px!important}.dashboard-range-heading span{font-size:10px!important}
+.dashboard-range-controls button{min-height:28px!important;padding:0 9px!important;font-size:8px!important}
+.dashboard-section-heading{margin:0 0 8px!important}.dashboard-section-heading p{margin-top:2px!important;font-size:9px!important}
+.dashboard-primary-metrics{gap:9px!important;margin-bottom:11px!important}
+.dashboard-primary-metrics .metric-card{min-height:105px!important;padding:12px 14px!important;border-radius:10px!important}
+.dashboard-primary-metrics .metric-top{font-size:9px!important}
+.dashboard-primary-metrics .metric-icon{width:27px!important;height:27px!important;border-radius:8px!important;font-size:12px!important}
+.dashboard-primary-metrics .metric-card>strong{font-size:clamp(17px,1.5vw,22px)!important;margin:8px 0 3px!important}
+.dashboard-primary-metrics .metric-card>small{font-size:8px!important}
+.dashboard-primary-metrics .metric-open-hint{padding-top:4px!important;font-size:7px!important}
+.dashboard-grid{gap:11px!important;margin-top:0!important;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr)!important}
+.dashboard-grid>.panel{padding:14px 16px!important;border-radius:11px!important}
+.dashboard-grid .panel-head{margin-bottom:8px!important}.dashboard-grid .panel-head h3{font-size:12px!important}.dashboard-grid .panel-head p{font-size:9px!important}
+.dashboard-grid .chart-total{font-size:22px!important}.dashboard-grid .bar-chart{padding-top:3px!important}.dashboard-grid .bar-track{height:72px!important}
+.dashboard-grid .stock-summary{padding:10px!important}.dashboard-grid .stock-number{font-size:23px!important}
+.dashboard-grid .stock-list{gap:5px!important}.dashboard-grid .stock-row{padding:5px 0!important}
+.dashboard-more{margin-top:11px!important;border:1px solid #e7e3da!important;border-radius:10px!important;background:#fff!important;overflow:hidden!important}
+.dashboard-more>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;cursor:pointer!important;list-style:none!important;padding:11px 14px!important;color:#514b3f!important;font-size:10px!important;font-weight:800!important}
+.dashboard-more>summary::-webkit-details-marker{display:none!important}.dashboard-more>summary:after{content:"＋"!important;color:#98743c!important;font-size:15px!important}
+.dashboard-more[open]>summary:after{content:"−"!important}
+.dashboard-more>summary span{margin-left:auto!important;color:#928b7e!important;font-size:8px!important;font-weight:500!important;text-align:right!important}
+.dashboard-secondary-metrics{padding:0 12px 12px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.dashboard-secondary-metrics .metric-card{min-height:95px!important;padding:10px!important;border-radius:9px!important}
+.dashboard-secondary-metrics .metric-card>strong{font-size:17px!important;margin:7px 0 3px!important}.dashboard-secondary-metrics .metric-card>small{font-size:8px!important}
+.dashboard-history-more>.branch-performance-panel,.dashboard-history-more>.recent-panel{margin:0 12px 12px!important;padding:14px!important;box-shadow:none!important}
+.dashboard-history-more>.branch-performance-panel{margin-top:0!important}.dashboard-history-more>.recent-panel{overflow:hidden!important}
+.dashboard-history-more .table-wrap{max-height:260px!important;overflow:auto!important}
+@media(max-width:760px){
+ .page-content{padding:13px 11px 82px!important}.page-content>.dashboard-welcome-row{padding:15px!important;margin-bottom:10px!important;min-height:0!important}
+ .dashboard-welcome-row h1{font-size:22px!important}.dashboard-welcome-row p{font-size:9px!important}.dashboard-hero-meta{display:none!important}
+ .dashboard-welcome-row .dashboard-refresh-btn{min-height:32px!important;font-size:8px!important}
+ .dashboard-range-toolbar{padding:8px!important;margin-bottom:10px!important}.dashboard-range-controls{width:100%!important;overflow-x:auto!important;flex-wrap:nowrap!important}
+ .dashboard-range-controls button{flex:0 0 auto!important}.dashboard-primary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .dashboard-primary-metrics .metric-card{min-height:94px!important;padding:10px!important}.dashboard-primary-metrics .metric-card>strong{font-size:16px!important}
+ .dashboard-grid{grid-template-columns:1fr!important;gap:8px!important}.dashboard-grid>.panel{padding:12px!important}.dashboard-grid .bar-track{height:60px!important}
+ .dashboard-more>summary{padding:10px!important;font-size:9px!important}.dashboard-more>summary span{font-size:7px!important}
+ .dashboard-secondary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:0 8px 8px!important}
+ .dashboard-history-more>.branch-performance-panel,.dashboard-history-more>.recent-panel{margin:0 8px 8px!important;padding:10px!important}
+}
