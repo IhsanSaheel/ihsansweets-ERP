@@ -1,4 +1,4 @@
-const CACHE = "ihsan-sweets-shell-v26";
+const CACHE = "ihsan-sweets-shell-v27";
 const OFFLINE = "/offline";
 const SHELL = ["/", OFFLINE, "/icon.svg", "/brand-logo.svg", "/receipt-logo.svg", "/ihsan-sweets-logo.webp", "/manifest.webmanifest"];
 
