@@ -7422,3 +7422,12 @@ html,body,.app-shell,.main-area,.page-content{background:#f4f3ef!important;color
 .dashboard-refresh-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:142px;white-space:nowrap}
 .dashboard-refresh-btn:disabled{opacity:.68;cursor:wait;transform:none}
 .dashboard-refresh-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#f4ead5;color:#785a28;font-size:17px;line-height:1}
+
+
+/* Keep the mobile refresh control visibly populated; hide only its text label */
+@media(max-width:760px){
+ .dashboard-welcome-row .dashboard-refresh-btn{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important}
+ .dashboard-welcome-row .dashboard-refresh-btn .dashboard-refresh-icon{display:inline-grid!important;width:18px!important;height:18px!important;flex:0 0 18px!important}
+ .dashboard-welcome-row .dashboard-refresh-btn .dashboard-refresh-icon svg{display:block!important;width:18px!important;height:18px!important}
+ .dashboard-welcome-row .dashboard-refresh-btn .dashboard-refresh-label{display:none!important}
+}
