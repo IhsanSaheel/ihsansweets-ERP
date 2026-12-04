@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "productivity"],
     icons: [
       {
-        src: "/ihsan-sweets-app-icon.svg?v=20261204-transparent",
+        src: "/icon.svg?v=20261205-clean-logo",
         sizes: "any",
         type: "image/svg+xml",
         purpose: "any"
