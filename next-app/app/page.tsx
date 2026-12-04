@@ -574,7 +574,7 @@ export default function Home() {
 }
 
 function Metric({label,value,icon,tone,note,onClick}:{label:string;value:string;icon:string;tone:string;note:string;onClick:()=>void}) {
-  const paths:Record<string,React.ReactNode>={
+  const paths:Record<string,any>={
     Sales:<><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></>,
     "Gross profit":<><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></>,
     "Cash received":<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M16 14h.01"/></>,
