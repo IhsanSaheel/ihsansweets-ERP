@@ -1,6 +1,6 @@
-const CACHE = "ihsan-sweets-shell-v25";
+const CACHE = "ihsan-sweets-shell-v26";
 const OFFLINE = "/offline";
-const SHELL = ["/", OFFLINE, "/icon.svg", "/ihsan-sweets-logo.png", "/manifest.webmanifest"];
+const SHELL = ["/", OFFLINE, "/icon.svg", "/ihsan-sweets-logo.png", "/ihsan-sweets-app-icon.svg", "/manifest.webmanifest"];
 
 function cacheKey(input) {
   const url = new URL(typeof input === "string" ? input : input.url, self.location.origin);
@@ -90,7 +90,7 @@ self.addEventListener("fetch", event => {
   }
   const isAppAsset = url.pathname.startsWith("/_next/static/") ||
     ["script", "style", "font", "image"].includes(request.destination) ||
-    ["/icon.svg", "/ihsan-sweets-logo.png", "/manifest.webmanifest"].includes(url.pathname);
+    ["/icon.svg", "/ihsan-sweets-logo.png", "/ihsan-sweets-app-icon.svg", "/manifest.webmanifest"].includes(url.pathname);
   if (!isAppAsset || url.pathname.startsWith("/api/")) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
