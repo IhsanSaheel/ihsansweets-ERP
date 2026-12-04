@@ -7388,3 +7388,30 @@ html,body,.app-shell,.main-area,.page-content{background:#f4f3ef!important;color
  .dashboard-secondary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:0 8px 8px!important}
  .dashboard-history-more>.branch-performance-panel,.dashboard-history-more>.recent-panel{margin:0 8px 8px!important;padding:10px!important}
 }
+
+/* IHSAN SWEETS ERP — compact layouts for record and utility screens */
+.page-content>.welcome-row:not(.dashboard-welcome-row){margin:0 0 13px!important;gap:12px!important;align-items:center!important}
+.page-content>.welcome-row:not(.dashboard-welcome-row) h1{font-size:23px!important;line-height:1.2!important;letter-spacing:-.5px!important;margin:3px 0!important}
+.page-content>.welcome-row:not(.dashboard-welcome-row) p{font-size:10px!important;line-height:1.45!important;margin:3px 0 0!important}
+.page-content>.welcome-row:not(.dashboard-welcome-row) .section-kicker{font-size:8px!important;letter-spacing:1.5px!important}
+.page-content .data-panel{padding:14px 16px!important;border-radius:11px!important}
+.page-content .data-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-bottom:10px!important}
+.page-content .data-toolbar h3{font-size:13px!important;margin:0!important}
+.page-content .data-toolbar p{font-size:9px!important;margin:3px 0 0!important}
+.page-content .data-toolbar .search-input{max-width:290px!important;min-height:34px!important;padding:7px 10px!important;font-size:10px!important}
+.page-content .data-panel .table-wrap{max-height:calc(100vh - 260px)!important;overflow:auto!important;border-radius:8px!important}
+.page-content .data-panel table th{padding:8px 10px!important;font-size:8px!important;letter-spacing:.6px!important}
+.page-content .data-panel table td{padding:8px 10px!important;font-size:10px!important;line-height:1.35!important}
+.page-content .data-panel .empty-cell{padding:22px 10px!important;font-size:10px!important}
+.page-content .panel:not(.dashboard-grid .panel):not(.dashboard-history-more .panel){border-radius:11px!important}
+.page-content input:not([type=checkbox]):not([type=radio]):not([type=date]),.page-content select,.page-content textarea{font-size:11px!important}
+.page-content button{transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease!important}
+@media(max-width:760px){
+ .page-content>.welcome-row:not(.dashboard-welcome-row){align-items:flex-start!important;margin-bottom:10px!important}
+ .page-content>.welcome-row:not(.dashboard-welcome-row) h1{font-size:20px!important}
+ .page-content .data-panel{padding:10px!important}
+ .page-content .data-toolbar{align-items:stretch!important;flex-direction:column!important;gap:8px!important}
+ .page-content .data-toolbar .search-input{max-width:none!important;min-height:37px!important}
+ .page-content .data-panel .table-wrap{max-height:calc(100vh - 245px)!important}
+ .page-content .data-panel table th,.page-content .data-panel table td{padding:7px 8px!important;font-size:9px!important}
+}
