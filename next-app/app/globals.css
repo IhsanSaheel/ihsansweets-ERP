@@ -6860,3 +6860,78 @@ body:has(.page-content .hr-form) {
   .login-form-wrap{background:rgba(255,255,255,.96)}
   .orbit-chip{background:rgba(255,255,255,.18)}
 }
+
+
+/* Clearly visible glass login treatment — stronger transparency and contrast */
+.login-page{
+  background:
+    radial-gradient(ellipse at 78% 16%,rgba(218,177,105,.52),transparent 30%),
+    radial-gradient(ellipse at 16% 78%,rgba(87,126,164,.34),transparent 36%),
+    radial-gradient(ellipse at 55% 92%,rgba(190,151,94,.22),transparent 34%),
+    linear-gradient(135deg,#d8dce0 0%,#f3eee3 48%,#d9e0e6 100%) !important;
+}
+.login-art{
+  background:linear-gradient(135deg,rgba(12,25,44,.76),rgba(19,39,62,.58)) !important;
+  border:1px solid rgba(255,255,255,.38) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 70px rgba(15,27,43,.16) !important;
+  backdrop-filter:blur(22px) saturate(135%);
+  -webkit-backdrop-filter:blur(22px) saturate(135%);
+}
+.login-side{
+  background:
+    radial-gradient(ellipse at 85% 18%,rgba(201,158,91,.32),transparent 38%),
+    radial-gradient(ellipse at 12% 78%,rgba(91,126,160,.25),transparent 42%),
+    linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.04)) !important;
+}
+.login-side:before{
+  inset:5% 5% !important;
+  border:1px solid rgba(255,255,255,.58) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.07)) !important;
+  box-shadow:0 24px 80px rgba(30,43,59,.10),inset 0 1px 0 rgba(255,255,255,.55) !important;
+  backdrop-filter:blur(28px) saturate(150%) !important;
+  -webkit-backdrop-filter:blur(28px) saturate(150%) !important;
+}
+.login-form-wrap{
+  background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(255,255,255,.30)) !important;
+  border:1px solid rgba(255,255,255,.78) !important;
+  box-shadow:0 30px 80px rgba(22,35,52,.16),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.24) !important;
+  backdrop-filter:blur(32px) saturate(175%) !important;
+  -webkit-backdrop-filter:blur(32px) saturate(175%) !important;
+}
+.login-form-wrap:after{
+  content:"";position:absolute;pointer-events:none;inset:1px;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.32),transparent 34%,transparent 72%,rgba(255,255,255,.12));
+}
+.login-form-wrap>*{position:relative;z-index:1}
+.login-form input{background:rgba(255,255,255,.48) !important;border-color:rgba(255,255,255,.72) !important}
+.login-security{background:rgba(255,255,255,.30) !important;border-color:rgba(255,255,255,.55) !important}
+@media(max-width:760px){
+  .login-page{
+    background:
+      radial-gradient(ellipse at 90% 28%,rgba(216,174,101,.48),transparent 34%),
+      radial-gradient(ellipse at 8% 70%,rgba(92,131,169,.32),transparent 40%),
+      linear-gradient(145deg,#dce1e5 0%,#f0ece3 55%,#d8e0e7 100%) !important;
+  }
+  .login-art{
+    background:linear-gradient(125deg,rgba(11,24,42,.78),rgba(26,48,72,.62)) !important;
+    backdrop-filter:blur(24px) saturate(140%);
+    -webkit-backdrop-filter:blur(24px) saturate(140%);
+  }
+  .login-side{
+    background:
+      radial-gradient(ellipse at 85% 20%,rgba(207,166,103,.36),transparent 42%),
+      radial-gradient(ellipse at 12% 78%,rgba(93,133,172,.30),transparent 44%),
+      transparent !important;
+  }
+  .login-side:before{
+    inset:5px 5px 12px !important;
+    background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08)) !important;
+  }
+  .login-form-wrap{
+    background:linear-gradient(145deg,rgba(255,255,255,.54),rgba(255,255,255,.32)) !important;
+    backdrop-filter:blur(34px) saturate(180%) !important;
+    -webkit-backdrop-filter:blur(34px) saturate(180%) !important;
+    box-shadow:0 22px 56px rgba(26,38,54,.14),inset 0 1px 0 rgba(255,255,255,.94) !important;
+  }
+  .login-form input{background:rgba(255,255,255,.50) !important}
+}
