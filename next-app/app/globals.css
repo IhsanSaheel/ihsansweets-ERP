@@ -7819,3 +7819,32 @@ tbody tr:hover td{background:#fcfbf8!important}
  .mp-bottom-nav button.active{color:#9a7844!important}
  .mp-bottom-nav .mp-nav-sell{background:#202d3e!important;box-shadow:0 6px 16px #17263b30!important}
 }
+
+
+/* Focused overview and sign-in polish */
+.login-brand .brand-mark{width:220px;height:118px;object-fit:contain;filter:drop-shadow(0 5px 16px rgba(0,0,0,.16))}
+.mobile-brand{display:flex!important;align-items:center;justify-content:flex-start;gap:12px;width:100%;margin:0 0 28px;padding:0 0 18px;border-bottom:1px solid #eee8dc}
+.mobile-brand .brand-mark{width:92px;height:68px;flex:0 0 92px;object-fit:contain}
+.mobile-brand span{font:700 12px/1.45 Manrope,sans-serif;letter-spacing:.06em;color:#211b11}
+.mobile-brand b{display:block;color:#9a7536}
+.dashboard-welcome-row{align-items:flex-start!important;gap:20px}
+.dashboard-welcome-row>div:first-child{min-width:0;flex:1;text-align:left}
+.dashboard-welcome-row .dashboard-title{white-space:normal;overflow-wrap:normal;word-break:normal;max-width:100%;line-height:1.18}
+.dashboard-welcome-row p{color:#5f625f!important}
+.dashboard-hero-meta{justify-content:flex-start!important;text-align:left}
+.dashboard-refresh-btn{flex:0 0 auto;min-width:112px!important;height:40px!important;padding:0 14px!important;border:1px solid #d5c7a8!important;border-radius:9px!important;background:#fffaf0!important;color:#574322!important;font-weight:700!important;box-shadow:0 2px 7px rgba(55,40,15,.06)!important}
+.dashboard-refresh-btn:hover:not(:disabled){background:#f4ead5!important;border-color:#b99a5c!important;color:#392b16!important}
+.dashboard-refresh-icon{width:22px!important;height:22px!important;background:#e9dcc0!important;color:#5b4520!important;border-radius:7px!important}
+.dashboard-refresh-icon svg{width:18px;height:18px}
+.dashboard-welcome-row .dashboard-refresh-btn:focus-visible{outline:2px solid #9a7536!important;outline-offset:3px!important}
+.dashboard-grid .panel-head,.dashboard-grid .panel-head>div,.dashboard-grid .panel-head h3,.dashboard-grid .panel-head p{text-align:left!important}
+.dashboard-grid .panel-head{justify-content:flex-start!important}
+.dashboard-grid .panel-head>div{margin-right:auto!important}
+.dashboard-grid .panel-head p{color:#626b78!important}
+@media(max-width:760px){
+ .dashboard-welcome-row{align-items:flex-start!important;gap:12px}
+ .dashboard-welcome-row .dashboard-title{font-size:clamp(23px,6vw,30px)!important}
+ .dashboard-welcome-row .dashboard-refresh-btn{width:40px!important;min-width:40px!important;height:40px!important;padding:0!important}
+ .dashboard-welcome-row .dashboard-refresh-btn>span:not(.dashboard-refresh-icon){display:none}
+ .login-brand .brand-mark{width:170px;height:92px}
+}
