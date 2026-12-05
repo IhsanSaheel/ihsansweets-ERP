@@ -766,3 +766,11 @@
   .pos-customer-modal{max-height:90vh!important}
   @media(max-width:520px){.pos-customer-modal{max-height:90vh!important}}
 }
+
+.pos-completed-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0;padding:16px 18px;border:1px solid #d9c59e;background:linear-gradient(135deg,#fffdf8,#f8f4e9)}
+.pos-completed-actions h3{font-size:16px}
+.pos-completed-action-buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pos-completed-action-buttons button{min-height:44px;padding:10px 16px;border-radius:9px;font-weight:800}
+.pos-completed-action-buttons .primary-btn{background:#b88a2e!important;border:1px solid #9c7426!important;color:#211b11!important}
+.pos-completed-action-buttons .primary-btn:disabled{opacity:.55!important}
+@media(max-width:520px){.pos-completed-actions{align-items:stretch;flex-direction:column}.pos-completed-action-buttons{display:grid;grid-template-columns:1fr 1fr}.pos-completed-action-buttons button{width:100%;padding:9px 7px;font-size:11px}}
