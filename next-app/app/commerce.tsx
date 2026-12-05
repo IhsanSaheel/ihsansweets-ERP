@@ -414,7 +414,7 @@ export function ReturnsWorkspace({orgId,userId,role,branchIds,rows,onSaved}:Prop
   const w=window.open("","_blank","width=1100,height=800");
   if(!w){setMessage("Allow pop-ups to print or save the Return Register as PDF.");return;}
   const logoUrl=window.location.origin+"/ihsan-sweets-logo.png";
-  w.document.write(\`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ihsan Sweets & Supplies — Sales Return Register</title><style>
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ihsan Sweets & Supplies — Sales Return Register</title><style>
    @page{size:landscape;margin:10mm}
    *{box-sizing:border-box}
    body{font:11px Arial,Helvetica,sans-serif;color:#202020;margin:20px;background:#fff}
@@ -439,13 +439,13 @@ export function ReturnsWorkspace({orgId,userId,role,branchIds,rows,onSaved}:Prop
    .foot{margin-top:16px;padding-top:8px;border-top:1px solid #d7c49d;font-size:9px;color:#777;display:flex;justify-content:space-between}
    @media print{body{margin:0}.brand-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.stat{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   </style></head><body>
-   <header class="brand-header"><img class="brand-logo" src="\${esc(logoUrl)}" alt="Ihsan Sweets & Supplies logo"><div class="brand-copy"><h1>IHSAN SWEETS &amp; SUPPLIES</h1><div class="brand-sub">Quality Sweets • Everyday Supplies</div></div></header>
+   <header class="brand-header"><img class="brand-logo" src="${esc(logoUrl)}" alt="Ihsan Sweets & Supplies logo"><div class="brand-copy"><h1>IHSAN SWEETS &amp; SUPPLIES</h1><div class="brand-sub">Quality Sweets • Everyday Supplies</div></div></header>
    <h2>Sales Return Register</h2><div class="subtitle">Official return, stock and customer settlement report</div>
-   <div class="meta"><span>Generated: \${esc(new Date().toLocaleString("en-PK",{timeZone:"Asia/Karachi"}))}</span><span>Total records: \${ordered.length}</span></div>
-   <div class="stats"><div class="stat">Total return credits<b>\${esc(money(totalCredit))}</b></div><div class="stat">Balance adjusted<b>\${esc(money(totalApplied))}</b></div><div class="stat">Cash refunds<b>\${esc(money(totalCash))}</b></div><div class="stat">Customer advances<b>\${esc(money(totalAdvance))}</b></div></div>
-   <table><thead><tr><th>Date &amp; time</th><th>Invoice</th><th>Customer</th><th>Branch</th><th>Product</th><th>Qty</th><th>Return credit</th><th>Balance applied</th><th>Cash refund</th><th>Advance retained</th><th>Reason</th></tr></thead><tbody>\${body||'<tr><td class="empty" colspan="11">No sales returns recorded.</td></tr>'}</tbody></table>
+   <div class="meta"><span>Generated: ${esc(new Date().toLocaleString("en-PK",{timeZone:"Asia/Karachi"}))}</span><span>Total records: ${ordered.length}</span></div>
+   <div class="stats"><div class="stat">Total return credits<b>${esc(money(totalCredit))}</b></div><div class="stat">Balance adjusted<b>${esc(money(totalApplied))}</b></div><div class="stat">Cash refunds<b>${esc(money(totalCash))}</b></div><div class="stat">Customer advances<b>${esc(money(totalAdvance))}</b></div></div>
+   <table><thead><tr><th>Date &amp; time</th><th>Invoice</th><th>Customer</th><th>Branch</th><th>Product</th><th>Qty</th><th>Return credit</th><th>Balance applied</th><th>Cash refund</th><th>Advance retained</th><th>Reason</th></tr></thead><tbody>${body||'<tr><td class="empty" colspan="11">No sales returns recorded.</td></tr>'}</tbody></table>
    <div class="foot"><span>This report includes sales returns accessible to the signed-in user's permitted branches.</span><span>Ihsan Sweets &amp; Supplies · Official Register</span></div>
-   <script>window.onload=()=>{const logo=document.querySelector('.brand-logo');if(logo&&!logo.complete)logo.onload=()=>window.print();else window.print()}<\/script></body></html>\`);
+   <script>window.onload=()=>{const logo=document.querySelector('.brand-logo');if(logo&&!logo.complete)logo.onload=()=>window.print();else window.print()}<\/script></body></html>`);
   w.document.close();
  }
  async function save(){
