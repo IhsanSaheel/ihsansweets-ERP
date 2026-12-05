@@ -6512,7 +6512,7 @@ body:has(.page-content .hr-form) {
 .mp-qty-badge{position:absolute;top:7px;right:7px;padding:4px 6px;border-radius:10px;background:#2475ee;color:#fff;font-size:9px;font-weight:800}
 .mp-minus{position:absolute;right:7px;bottom:7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff0f0;border:1px solid #ffd4d4;color:#d74b55;font-size:17px;font-weight:800}
 .mp-empty-grid{grid-column:1/-1;padding:32px 12px;text-align:center;color:#8a95a5;font-size:12px}
-.mp-cart-bar{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(13px + env(safe-area-inset-bottom));min-height:58px;border:0;border-radius:13px;background:#2475ee;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:9px 16px;box-shadow:0 7px 20px #2475ee45}
+.mp-cart-bar{position:fixed;z-index:45;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));min-height:58px;border:0;border-radius:13px;background:#2475ee;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:9px 16px;box-shadow:0 7px 20px #2475ee45}
 .mp-cart-bar>span{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.mp-cart-bar b{font-size:12px}.mp-cart-bar small{font-size:9px;opacity:.8}.mp-cart-bar strong{font-size:14px}
 .mp-customers .mp-top h1{font-size:17px;flex:1}.mp-add-customer{width:39px;height:39px;border:0;border-radius:12px;background:#2475ee;color:#fff;font-size:24px}
 .mp-customer-list{background:#fff;border:1px solid #e8edf3;border-radius:14px;overflow:hidden}
