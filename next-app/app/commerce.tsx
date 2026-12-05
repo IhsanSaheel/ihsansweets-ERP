@@ -410,14 +410,16 @@ export function ReturnsWorkspace({orgId,userId,role,branchIds,rows,onSaved}:Prop
   const ordered=[...returns].sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime());
   const totalCredit=ordered.reduce((sum,r)=>sum+num(r.creditAmount??r.refund),0);
   const totalCash=ordered.reduce((sum,r)=>sum+num(r.cashRefund),0);const totalAdvance=ordered.reduce((sum,r)=>sum+num(r.advanceCreated),0);const totalApplied=ordered.reduce((sum,r)=>sum+num(r.balanceApplied),0);
-  const body=ordered.map(r=>`<tr><td>${esc(fmtDate(r.date))}</td><td>${esc(r.invoiceNo||r.saleId)}</td><td>${esc(r.customerName)}</td><td>${esc(r.branchName||"—")}</td><td>${esc(r.productName)}</td><td class="num">${esc(r.qty)}</td><td class="num">${esc(money(r.creditAmount??r.refund))}</td><td class="num">${esc(money(r.balanceApplied))}</td><td class="num">${esc(money(r.cashRefund))}</td><td class="num">${esc(money(r.advanceCreated))}</td><td>${esc(r.reason||"—")}</td></tr>`).join("");
+  const body=ordered.map(r=>`<tr><td class="date-cell">${esc(fmtDate(r.date))}</td><td class="invoice-cell">${esc(r.invoiceNo||r.saleId)}</td><td>${esc(r.customerName)}</td><td>${esc(r.branchName||"—")}</td><td>${esc(r.productName)}</td><td class="qty">${esc(r.qty)}</td><td class="num">${esc(money(r.creditAmount??r.refund))}</td><td class="num">${esc(money(r.balanceApplied))}</td><td class="num">${esc(money(r.cashRefund))}</td><td class="num">${esc(money(r.advanceCreated))}</td><td>${esc(r.reason||"—")}</td></tr>`).join("");
   const w=window.open("","_blank","width=1100,height=800");
   if(!w){setMessage("Allow pop-ups to print or save the Return Register as PDF.");return;}
   const logoUrl=window.location.origin+"/ihsan-sweets-logo.png";
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ihsan Sweets & Supplies — Sales Return Register</title><style>
-   @page{size:landscape;margin:10mm}
+   @page{size:A4 landscape;margin:8mm}
    *{box-sizing:border-box}
-   body{font:11px Arial,Helvetica,sans-serif;color:#202020;margin:20px;background:#fff}
+   html,body{width:100%;margin:0;padding:0}
+   body{font:10px Arial,Helvetica,sans-serif;color:#202020;background:#fff}
+   .report{width:100%;max-width:100%;margin:0 auto}
    .brand-header{display:flex;align-items:center;justify-content:center;gap:18px;border-bottom:4px solid #c49a45;padding:0 0 14px;margin-bottom:14px}
    .brand-logo{width:100px;height:76px;object-fit:contain}
    .brand-copy{text-align:left}
@@ -429,23 +431,27 @@ export function ReturnsWorkspace({orgId,userId,role,branchIds,rows,onSaved}:Prop
    .stats{display:flex;gap:10px;margin-bottom:16px}
    .stat{border:1px solid #d7c49d;border-top:3px solid #bd9140;border-radius:7px;padding:9px 11px;flex:1;background:#fcfaf5;color:#66512d}
    .stat b{display:block;font-size:15px;margin-top:5px;color:#171717}
-   table{width:100%;border-collapse:collapse;font-size:9px}
+   table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:8px;margin:0}
    thead{display:table-header-group}
-   th{background:#252525;color:#f5e5bd;text-align:left;font-size:8px;letter-spacing:.35px;text-transform:uppercase}
-   th,td{border:1px solid #ddd3c0;padding:7px 6px;vertical-align:top}
+   tr{break-inside:avoid;page-break-inside:avoid}
+   th{background:#252525;color:#f5e5bd;text-align:left;font-size:7px;line-height:1.2;letter-spacing:.15px;text-transform:uppercase;white-space:normal;overflow-wrap:anywhere}
+   th,td{border:1px solid #ddd3c0;padding:5px 4px;vertical-align:middle;line-height:1.25;overflow-wrap:anywhere;word-break:normal}
    tbody tr:nth-child(even){background:#faf8f3}
-   .num{text-align:right;white-space:nowrap}
+   .date-cell,.invoice-cell{font-size:7.5px}
+   .qty{text-align:center;white-space:nowrap}
+   .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+   th:nth-child(7),th:nth-child(8),th:nth-child(9),th:nth-child(10){text-align:right}
    .empty{text-align:center;padding:24px;color:#777}
    .foot{margin-top:16px;padding-top:8px;border-top:1px solid #d7c49d;font-size:9px;color:#777;display:flex;justify-content:space-between}
    @media print{body{margin:0}.brand-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.stat{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-  </style></head><body>
+  </style></head><body><main class="report">
    <header class="brand-header"><img class="brand-logo" src="${esc(logoUrl)}" alt="Ihsan Sweets & Supplies logo"><div class="brand-copy"><h1>IHSAN SWEETS &amp; SUPPLIES</h1><div class="brand-sub">Quality Sweets • Everyday Supplies</div></div></header>
    <h2>Sales Return Register</h2><div class="subtitle">Official return, stock and customer settlement report</div>
    <div class="meta"><span>Generated: ${esc(new Date().toLocaleString("en-PK",{timeZone:"Asia/Karachi"}))}</span><span>Total records: ${ordered.length}</span></div>
    <div class="stats"><div class="stat">Total return credits<b>${esc(money(totalCredit))}</b></div><div class="stat">Balance adjusted<b>${esc(money(totalApplied))}</b></div><div class="stat">Cash refunds<b>${esc(money(totalCash))}</b></div><div class="stat">Customer advances<b>${esc(money(totalAdvance))}</b></div></div>
-   <table><thead><tr><th>Date &amp; time</th><th>Invoice</th><th>Customer</th><th>Branch</th><th>Product</th><th>Qty</th><th>Return credit</th><th>Balance applied</th><th>Cash refund</th><th>Advance retained</th><th>Reason</th></tr></thead><tbody>${body||'<tr><td class="empty" colspan="11">No sales returns recorded.</td></tr>'}</tbody></table>
+   <table><colgroup><col style="width:10%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:10%"><col style="width:5%"><col style="width:10%"><col style="width:10%"><col style="width:9%"><col style="width:10%"><col style="width:11%"></colgroup><thead><tr><th>Date &amp; time</th><th>Invoice</th><th>Customer</th><th>Branch</th><th>Product</th><th>Qty</th><th>Return credit</th><th>Balance applied</th><th>Cash refund</th><th>Advance retained</th><th>Reason</th></tr></thead><tbody>${body||'<tr><td class="empty" colspan="11">No sales returns recorded.</td></tr>'}</tbody></table>
    <div class="foot"><span>This report includes sales returns accessible to the signed-in user's permitted branches.</span><span>Ihsan Sweets &amp; Supplies · Official Register</span></div>
-   <script>window.onload=()=>{const logo=document.querySelector('.brand-logo');if(logo&&!logo.complete)logo.onload=()=>window.print();else window.print()}<\/script></body></html>`);
+   </main><script>window.onload=()=>{const logo=document.querySelector('.brand-logo');if(logo&&!logo.complete)logo.onload=()=>window.print();else window.print()}<\/script></body></html>`);
   w.document.close();
  }
  async function save(){
