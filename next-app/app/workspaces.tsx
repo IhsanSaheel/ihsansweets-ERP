@@ -1088,8 +1088,8 @@ export function ProductManager({ orgId, userId, role, branchIds, rows, allRows, 
    for(let i=0;i<4;i++){const unit=units[i];values["unit"+(i+2)]=unit?.name||"";values["unit"+(i+2)+"BaseQty"]=unit?unit.conversionToBase??"":"";}
    return headers.map(header=>values[header]??"");
   });
-  const csv=[headers,...rowsOut].map(line=>line.map(value=>{const raw=String(value??"");const safe=typeof value==="string"&&/^\\s*[=+@-]/.test(raw)?"'"+raw:raw;return /[",\\n\\r]/.test(safe)?'"'+safe.replace(/"/g,'""')+'"':safe;}).join(",")).join("\\r\\n");
-  const blob=new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8;"});
+  const csv=[headers,...rowsOut].map(line=>line.map(value=>{const raw=String(value??"");const safe=typeof value==="string"&&/^\s*[=+@-]/.test(raw)?"'"+raw:raw;return /[",\n\r]/.test(safe)?'"'+safe.replace(/"/g,'""')+'"':safe;}).join(",")).join("\r\n");
+  const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8;"});
   const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="Ihsan-Sweets-Supplies-Existing-Products.csv";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
  }
  function readBulkFile(file?:File){setBulkError("");setBulkSummary("");setBulkRows([]);setBulkName("");if(!file)return;setBulkName(file.name);if(!/\\.csv$/i.test(file.name)&&file.type!=="text/csv"&&file.type!=="application/vnd.ms-excel"){setBulkError("Please choose a .csv file. Excel .xlsx files are not supported; save the sheet as CSV UTF-8 first.");return;}const reader=new FileReader();reader.onload=()=>{try{const parsed=parseProductCsv(String(reader.result||""));setBulkRows(parsed);if(!parsed.length)setBulkError("The selected CSV contains no product rows.");}catch(e){setBulkRows([]);setBulkError(e instanceof Error?e.message:"Could not read this CSV.");}};reader.onerror=()=>setBulkError("Could not read the selected file. Please save it as CSV UTF-8 and try again.");reader.readAsText(file,"UTF-8");}
