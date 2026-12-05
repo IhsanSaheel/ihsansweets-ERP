@@ -7006,3 +7006,42 @@ body:has(.page-content .hr-form) {
  .employee-edit-header{align-items:flex-start}
  .employee-edit-header>.outline-btn{flex:none}
 }
+
+
+/* Employee directory: aligned data columns and clear, touch-friendly actions */
+.employee-directory-panel{overflow:hidden}
+.employee-directory-head{align-items:center;gap:16px;padding:2px 2px 16px}
+.employee-directory-head>div{min-width:0}
+.employee-directory-head h3{margin:0 0 5px;color:#263548;font-size:16px;font-weight:800;letter-spacing:-.2px}
+.employee-directory-head p{margin:0;color:#7b8797;font-size:12px;line-height:1.5}
+.employee-add-button{min-height:44px;padding:0 17px;white-space:nowrap;flex:none}
+.employee-directory-wrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.employee-directory-table{width:100%;min-width:1050px;border-collapse:separate;border-spacing:0;table-layout:auto}
+.employee-directory-table th{padding:13px 12px;background:#f7f8fa;color:#687588;font-size:10px;font-weight:800;letter-spacing:.65px;white-space:nowrap;border-bottom:1px solid #e8edf2}
+.employee-directory-table td{padding:15px 12px;vertical-align:middle;border-bottom:1px solid #edf0f4;color:#344256;font-size:12px;line-height:1.45}
+.employee-directory-table tbody tr:last-child td{border-bottom:0}
+.employee-directory-table tbody tr:hover{background:#fcfbf8}
+.employee-directory-identity{min-width:150px}
+.employee-directory-identity b{display:block;color:#25354b;font-size:13px;font-weight:800;line-height:1.35}
+.employee-directory-identity small,.employee-login-email{display:block;margin-top:5px;color:#8993a2;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.employee-code-chip{display:inline-flex;align-items:center;min-height:27px;padding:4px 9px;border:1px solid #e6e9ee;border-radius:7px;background:#f7f8fa;color:#536176;font-size:11px;font-weight:750;white-space:nowrap}
+.employee-directory-contact{min-width:130px;overflow-wrap:anywhere}
+.employee-salary-cell{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.employee-directory-table .status{display:inline-flex;align-items:center;min-height:25px;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}
+.employee-directory-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:7px;min-width:230px}
+.employee-directory-actions .employee-action-button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 11px;border:1px solid #e1e6ec;border-radius:8px;background:#fff;color:#46566c;font-size:11px;font-weight:750;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.employee-directory-actions .employee-action-button:hover:not(:disabled){border-color:#c5a66f;background:#fbf8f1;color:#765b30}
+.employee-directory-actions .employee-action-button:focus-visible{outline:3px solid rgba(179,140,77,.22);outline-offset:2px}
+.employee-directory-actions .employee-action-button:disabled{opacity:.48;cursor:not-allowed}
+.employee-access-note{padding:5px 2px;color:#8b744d;font-size:10px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){
+ .employee-directory-head{align-items:flex-start;flex-wrap:wrap}
+ .employee-directory-head>div{flex:1 1 100%}
+ .employee-add-button{width:100%;justify-content:center}
+ .employee-directory-table{min-width:1000px}
+ .employee-directory-table th{padding:12px 10px;font-size:9px}
+ .employee-directory-table td{padding:13px 10px}
+ .employee-directory-actions{min-width:220px;gap:6px}
+ .employee-directory-actions .employee-action-button{min-height:40px;padding:8px 10px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.employee-directory-actions .employee-action-button{transition:none}}
