@@ -101,3 +101,27 @@
  .payment-row{grid-template-columns:1fr 1fr}
  .tender-shortcuts button{font-size:9px}
 }
+
+
+/* Mobile POS: keep the catalogue open while building a multi-item bill. */
+.mp-continue-shopping{width:100%;min-height:44px;margin-top:8px;border:1px solid #c9a45f;border-radius:10px;background:#fffaf0;color:#725523;font-weight:800;font-size:13px}
+.mp-payment-screen{overflow-y:auto;padding-bottom:22px}
+.mp-payment-settlement{padding:0 16px 18px;display:flex;flex-direction:column;gap:10px}
+.mp-payment-label{display:block;font-size:12px;font-weight:800;color:#5e5138;margin-top:5px}
+.mp-payment-select,.mp-payment-input{width:100%;min-height:46px;padding:11px 12px;border:1px solid #dfd5c2;border-radius:10px;background:#fff;color:#29251d;font-size:15px}
+.mp-payment-input{font-weight:800}
+.mp-payment-advance{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #e5d8b8;border-radius:10px;background:#fff9eb;color:#725523;font-size:12px;font-weight:700}
+.mp-payment-advance input,.mp-payment-resolution input{width:18px;height:18px;accent-color:#a77d32}
+.mp-payment-shortcuts{display:flex;gap:8px;flex-wrap:wrap}
+.mp-payment-shortcuts button{min-height:38px;padding:7px 12px;border:1px solid #e5dccb;border-radius:8px;background:#fff;color:#6a552b;font-size:11px;font-weight:700}
+.mp-payment-breakdown{padding:12px;border:1px solid #e9e1d3;border-radius:12px;background:#faf8f3}
+.mp-payment-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eee8dc;font-size:12px;color:#766e60}
+.mp-payment-breakdown>div:last-child{border-bottom:0}
+.mp-payment-breakdown b{color:#2c261b;font-variant-numeric:tabular-nums}
+.mp-payment-breakdown .mp-payment-highlight{color:#856222;font-weight:800}
+.mp-payment-resolution{display:flex!important;flex-direction:column;align-items:stretch!important;gap:9px!important;padding-top:12px!important}
+.mp-payment-resolution>b{color:#5e5138}
+.mp-payment-resolution label{display:flex;align-items:center;gap:9px;color:#4d463a}
+.mp-payment-hint{margin:0;padding:10px 12px;border-radius:9px;background:#f5efe2;color:#715a2e;font-size:11px;line-height:1.5}
+.mp-payment-bottom{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee8dc;box-shadow:0 -8px 18px #20180c0a}
+.mp-payment-bottom .mp-primary{min-height:50px;font-weight:900;letter-spacing:.2px}
