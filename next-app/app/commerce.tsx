@@ -413,18 +413,39 @@ export function ReturnsWorkspace({orgId,userId,role,branchIds,rows,onSaved}:Prop
   const body=ordered.map(r=>`<tr><td>${esc(fmtDate(r.date))}</td><td>${esc(r.invoiceNo||r.saleId)}</td><td>${esc(r.customerName)}</td><td>${esc(r.branchName||"—")}</td><td>${esc(r.productName)}</td><td class="num">${esc(r.qty)}</td><td class="num">${esc(money(r.creditAmount??r.refund))}</td><td class="num">${esc(money(r.balanceApplied))}</td><td class="num">${esc(money(r.cashRefund))}</td><td class="num">${esc(money(r.advanceCreated))}</td><td>${esc(r.reason||"—")}</td></tr>`).join("");
   const w=window.open("","_blank","width=1100,height=800");
   if(!w){setMessage("Allow pop-ups to print or save the Return Register as PDF.");return;}
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ihsan Sweets & Supplies — Return Register</title><style>
-   @page{size:landscape;margin:12mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#1d2939;margin:24px}
-   h1{font-size:22px;text-align:center;margin:0 0 4px}h2{font-size:16px;text-align:center;margin:0 0 18px;color:#475467}
-   .meta{display:flex;justify-content:space-between;margin:12px 0 16px;color:#475467}.stats{display:flex;gap:12px;margin-bottom:16px}
-   .stat{border:1px solid #d0d5dd;border-radius:6px;padding:10px;flex:1}.stat b{display:block;font-size:15px;margin-top:4px}
-   table{width:100%;border-collapse:collapse;font-size:10px}th{background:#f2f4f7;text-align:left}th,td{border:1px solid #d0d5dd;padding:7px;vertical-align:top}.num{text-align:right;white-space:nowrap}
-   .empty{text-align:center;padding:24px;color:#667085}.foot{margin-top:18px;font-size:10px;color:#667085}
-   </style></head><body><h1>IHSAN SWEETS & SUPPLIES</h1><h2>Sales Return Register</h2>
-   <div class="meta"><span>Generated: ${esc(new Date().toLocaleString("en-PK",{timeZone:"Asia/Karachi"}))}</span><span>Records: ${ordered.length}</span></div>
-   <div class="stats"><div class="stat">Total return credits<b>${esc(money(totalCredit))}</b></div><div class="stat">Balance adjusted<b>${esc(money(totalApplied))}</b></div><div class="stat">Cash refunds<b>${esc(money(totalCash))}</b></div><div class="stat">Customer advances<b>${esc(money(totalAdvance))}</b></div></div>
-   <table><thead><tr><th>Date & time</th><th>Invoice</th><th>Customer</th><th>Branch</th><th>Product</th><th>Qty</th><th>Return credit</th><th>Balance applied</th><th>Cash refund</th><th>Advance retained</th><th>Reason</th></tr></thead><tbody>${body||'<tr><td class="empty" colspan="11">No sales returns recorded.</td></tr>'}</tbody></table>
-   <div class="foot">This report includes sales returns accessible to the signed-in user's permitted branches.</div><script>window.onload=()=>window.print()<\/script></body></html>`);
+  const logoUrl=window.location.origin+"/ihsan-sweets-logo.png";
+  w.document.write(\`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ihsan Sweets & Supplies — Sales Return Register</title><style>
+   @page{size:landscape;margin:10mm}
+   *{box-sizing:border-box}
+   body{font:11px Arial,Helvetica,sans-serif;color:#202020;margin:20px;background:#fff}
+   .brand-header{display:flex;align-items:center;justify-content:center;gap:18px;border-bottom:4px solid #c49a45;padding:0 0 14px;margin-bottom:14px}
+   .brand-logo{width:100px;height:76px;object-fit:contain}
+   .brand-copy{text-align:left}
+   h1{font-size:24px;letter-spacing:1.4px;color:#171717;margin:0 0 5px;font-weight:800}
+   .brand-sub{font-size:10px;letter-spacing:2.2px;color:#a77c2d;text-transform:uppercase;font-weight:700}
+   h2{font-size:17px;text-align:center;margin:15px 0 5px;color:#252525}
+   .subtitle{text-align:center;color:#777;font-size:10px;margin-bottom:16px}
+   .meta{display:flex;justify-content:space-between;margin:12px 0 14px;color:#555;font-size:10px}
+   .stats{display:flex;gap:10px;margin-bottom:16px}
+   .stat{border:1px solid #d7c49d;border-top:3px solid #bd9140;border-radius:7px;padding:9px 11px;flex:1;background:#fcfaf5;color:#66512d}
+   .stat b{display:block;font-size:15px;margin-top:5px;color:#171717}
+   table{width:100%;border-collapse:collapse;font-size:9px}
+   thead{display:table-header-group}
+   th{background:#252525;color:#f5e5bd;text-align:left;font-size:8px;letter-spacing:.35px;text-transform:uppercase}
+   th,td{border:1px solid #ddd3c0;padding:7px 6px;vertical-align:top}
+   tbody tr:nth-child(even){background:#faf8f3}
+   .num{text-align:right;white-space:nowrap}
+   .empty{text-align:center;padding:24px;color:#777}
+   .foot{margin-top:16px;padding-top:8px;border-top:1px solid #d7c49d;font-size:9px;color:#777;display:flex;justify-content:space-between}
+   @media print{body{margin:0}.brand-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.stat{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style></head><body>
+   <header class="brand-header"><img class="brand-logo" src="\${esc(logoUrl)}" alt="Ihsan Sweets & Supplies logo"><div class="brand-copy"><h1>IHSAN SWEETS &amp; SUPPLIES</h1><div class="brand-sub">Quality Sweets • Everyday Supplies</div></div></header>
+   <h2>Sales Return Register</h2><div class="subtitle">Official return, stock and customer settlement report</div>
+   <div class="meta"><span>Generated: \${esc(new Date().toLocaleString("en-PK",{timeZone:"Asia/Karachi"}))}</span><span>Total records: \${ordered.length}</span></div>
+   <div class="stats"><div class="stat">Total return credits<b>\${esc(money(totalCredit))}</b></div><div class="stat">Balance adjusted<b>\${esc(money(totalApplied))}</b></div><div class="stat">Cash refunds<b>\${esc(money(totalCash))}</b></div><div class="stat">Customer advances<b>\${esc(money(totalAdvance))}</b></div></div>
+   <table><thead><tr><th>Date &amp; time</th><th>Invoice</th><th>Customer</th><th>Branch</th><th>Product</th><th>Qty</th><th>Return credit</th><th>Balance applied</th><th>Cash refund</th><th>Advance retained</th><th>Reason</th></tr></thead><tbody>\${body||'<tr><td class="empty" colspan="11">No sales returns recorded.</td></tr>'}</tbody></table>
+   <div class="foot"><span>This report includes sales returns accessible to the signed-in user's permitted branches.</span><span>Ihsan Sweets &amp; Supplies · Official Register</span></div>
+   <script>window.onload=()=>{const logo=document.querySelector('.brand-logo');if(logo&&!logo.complete)logo.onload=()=>window.print();else window.print()}<\/script></body></html>\`);
   w.document.close();
  }
  async function save(){
