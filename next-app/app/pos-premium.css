@@ -1,0 +1,103 @@
+/* Ihsan Prime POS — premium checkout refresh */
+.pos-workspace{gap:20px}
+.pos-heading{align-items:center;padding:22px 24px;background:linear-gradient(120deg,#17140e 0%,#2b2519 72%,#3a2e1c 100%);border:1px solid #59482b;border-radius:16px;box-shadow:0 12px 28px #17140e18}
+.pos-heading .section-kicker{color:#e8c77d;letter-spacing:2.4px}
+.pos-heading h2{color:#fff;font-size:29px;letter-spacing:-1.1px;margin:6px 0}
+.pos-heading p{color:#d2c7b2;font-size:12px}
+.invoice-language-control{display:inline-flex;align-items:center;gap:9px;margin-top:12px;color:#d7c69f;font-size:10px;font-weight:700}
+.invoice-language-control select{border:1px solid #76613a;background:#211c13;color:#fff;border-radius:8px;padding:8px 11px;font-size:11px}
+.pos-tabs{background:#ffffff18;border:1px solid #ffffff20;border-radius:10px;padding:4px}
+.pos-tabs button{color:#e8dfce;padding:10px 14px;border-radius:7px;font-size:10px;font-weight:600}
+.pos-tabs button.selected{background:#e7c77f;color:#211a0e;box-shadow:0 2px 8px #0002}
+.pos-layout{grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);gap:18px;align-items:start}
+.pos-catalog,.pos-bill{border:1px solid #e7e0d3;border-radius:15px;padding:20px;box-shadow:0 7px 24px #2c25170a}
+.pos-catalog-head{align-items:center;margin-bottom:5px}
+.pos-panel-kicker{color:#a17b39;font-size:9px;letter-spacing:2px;font-weight:800}
+.pos-catalog-head h3,.bill-title h3{font-size:16px;letter-spacing:-.35px;color:#211d16;margin-top:4px}
+.pos-catalog-head p,.bill-title p{font-size:10px;color:#858071;margin-top:6px}
+.pos-quick-manage{border-color:#d9c59e;color:#725523;background:#fffaf0;font-weight:700;padding:10px 13px}
+.pos-search{height:48px;border:1px solid #ddd5c7;border-radius:10px;background:#fbfaf7;color:#242018;font-size:12px;padding:0 15px;margin:15px 0 12px}
+.pos-search:focus{border-color:#b88a2e;box-shadow:0 0 0 4px #b88a2e18}
+.pos-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:650px;padding:2px}
+.pos-product{position:relative;min-height:145px;padding:13px;border:1px solid #eee9df;border-radius:12px;background:linear-gradient(180deg,#fff 0%,#fdfcf9 100%);gap:7px;transition:transform .16s,border-color .16s,box-shadow .16s}
+.pos-product:hover{transform:translateY(-2px);border-color:#c9a45f;box-shadow:0 9px 20px #9b78301a}
+.product-initial{width:34px;height:34px;border-radius:10px;background:#f4ecdc;color:#94702f;font-size:13px}
+.pos-product b{font-size:11px;color:#252116;white-space:normal;line-height:1.35;min-height:28px}
+.pos-product small{font-size:9px;color:#8c887d}
+.pos-product strong{font-size:12px;color:#856222;margin-top:auto}
+.pos-product em{font-size:9px;color:#27836a;font-weight:800}
+.pos-bill{top:82px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin}
+.bill-title{padding-bottom:14px;border-bottom:1px solid #eee9df}
+.bill-heading-copy{min-width:0}
+.bill-title p{display:flex;gap:12px;flex-wrap:wrap}
+.bill-title p strong{color:#725523}
+.bill-items{max-height:310px;padding:0 2px;scrollbar-width:thin}
+.bill-item{gap:9px;padding:13px 2px;border-bottom:1px solid #f0ece4}
+.bill-product b{font-size:10px;color:#29251d}
+.bill-product small{font-size:9px;color:#958b78}
+.bill-product select,.bill-price-type{height:32px;border:1px solid #e5dfd3;border-radius:7px;background:#fff;color:#4e473b;padding:5px 7px;font-size:9px}
+.bill-price-type{min-width:82px}
+.qty-control button{width:29px;height:29px;border-radius:8px;border-color:#e5dfd3;color:#735824;font-weight:800}
+.qty-control .qty-entry{width:48px;height:31px;border-radius:7px;font-size:10px}
+.bill-unit-price,.bill-amount-field input{height:32px;min-width:68px;border:1px solid #e5dfd3;border-radius:7px;padding:5px 7px;background:#fff;color:#332d22;font-size:10px}
+.bill-amount-field{display:flex;flex-direction:column;gap:4px;min-width:90px}
+.bill-amount-field span{font-size:8px;color:#8a806f}
+.remove-item{font-size:19px;color:#ba7770}
+.bill-empty{padding:42px 10px;background:#faf8f3;border:1px dashed #e4dccd;border-radius:12px;margin:14px 0;color:#817867}
+.customer-box{background:#faf8f3;border:1px solid #eee8dc;border-radius:11px;padding:14px;margin:14px 0 10px}
+.customer-box>label,.payment-box>label{font-size:10px;color:#5e5138;letter-spacing:.2px}
+.customer-box>input,.customer-fields input,.payment-box>input,.payment-row select,.payment-box textarea{min-height:40px;border:1px solid #e3dccf;border-radius:8px;padding:10px 11px;font-size:10px;background:#fff;color:#2b271f}
+.customer-box input:focus,.payment-box input:focus,.payment-row select:focus,.payment-box textarea:focus{outline:none;border-color:#b88a2e;box-shadow:0 0 0 3px #b88a2e16}
+.bill-summary{padding:14px 0 9px;border-top:1px solid #eae4d9}
+.bill-summary>div{font-size:11px;padding:6px 1px;color:#766e60}
+.bill-summary .bill-grand{margin-top:7px;padding:14px 13px;background:#211c13;border-radius:10px;color:#f3e6c9}
+.bill-grand strong{font-size:22px;color:#f1cf83}
+.bill-discount-control{align-items:center;gap:10px;flex-wrap:wrap}
+.bill-discount-control label{font-weight:700;color:#645638}
+.bill-discount-control input{width:116px;border:1px solid #e2d9c8;border-radius:7px;padding:8px;color:#282319}
+.bill-discount-control small{width:100%;color:#928878;font-size:9px}
+.payment-box{border-top:1px solid #eae4d9;padding-top:15px}
+.payment-box>input{font-size:16px;font-weight:800;min-height:46px}
+.payment-method-row label{font-size:10px;color:#645638}
+.payment-method-row select{min-height:42px;font-size:11px}
+.tender-shortcuts button{border-color:#e6dfd2;border-radius:8px;color:#65532f;font-size:10px;padding:8px 11px}
+.tender-shortcuts button:hover{background:#faf3e4;border-color:#c9a45f}
+.settlement-preview{background:#faf8f3;border:1px solid #eee8dc;border-radius:10px;padding:12px;margin:12px 0}
+.settlement-preview b{font-size:12px;color:#332b1d}
+.checkout-btn{min-height:48px;border-radius:10px;background:linear-gradient(110deg,#211b11,#49391d);font-size:12px;letter-spacing:.15px;box-shadow:0 7px 16px #3c2c111c}
+.checkout-btn:hover{background:#5b4522}
+.mobile-bill-dock{border-radius:12px}
+.pos-success,.notice-error{border-radius:10px;padding:12px 15px;font-size:11px}
+.pos-quick-manager{border:1px solid #e9dfca;border-radius:10px;background:#fffdf8;padding:14px}
+.pos-quick-manager-head{font-size:11px;color:#3a3020}
+.pos-quick-options label{border-bottom:1px solid #f0ece4;padding:9px 5px}
+@media(max-width:1050px){.pos-layout{grid-template-columns:minmax(0,1fr) minmax(360px,.95fr)}}
+@media(max-width:760px){
+ .pos-heading{padding:18px;border-radius:13px;gap:13px}
+ .pos-heading h2{font-size:24px}
+ .pos-tabs{overflow-x:auto;max-width:100%;width:100%}
+ .pos-tabs button{white-space:nowrap;flex:1 0 auto}
+ .pos-layout{grid-template-columns:1fr;gap:12px}
+ .pos-bill{grid-row:1;position:static;max-height:none;overflow:visible}
+ .pos-catalog{grid-row:2}
+ .pos-products{grid-template-columns:repeat(3,minmax(0,1fr));max-height:470px}
+ .pos-product{min-height:132px;padding:10px}
+ .bill-items{max-height:260px}
+}
+@media(max-width:480px){
+ .pos-heading{padding:15px}
+ .pos-heading h2{font-size:22px}
+ .pos-catalog,.pos-bill{padding:14px}
+ .pos-catalog-head{align-items:flex-start}
+ .pos-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bill-item{flex-wrap:wrap}
+ .bill-product{flex:1 1 38%}
+ .bill-price-type{flex:0 0 86px}
+ .qty-control{flex:0 0 auto}
+ .bill-unit-price{flex:0 0 78px}
+ .bill-amount-field{flex:1 1 100px}
+ .remove-item{margin-left:auto}
+ .customer-fields{grid-template-columns:1fr}
+ .payment-row{grid-template-columns:1fr 1fr}
+ .tender-shortcuts button{font-size:9px}
+}
