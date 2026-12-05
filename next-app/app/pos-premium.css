@@ -701,3 +701,68 @@
     min-height:26px!important;
   }
 }
+
+
+/* POS customer dialog mobile viewport repair.
+   Keep the title/close control at the top while the dialog content scrolls. */
+.pos-customer-modal-backdrop{
+  align-items:center!important;
+  justify-content:center!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch;
+  padding-top:max(12px,env(safe-area-inset-top))!important;
+  padding-bottom:max(12px,env(safe-area-inset-bottom))!important;
+}
+.pos-customer-modal{
+  display:flex!important;
+  flex-direction:column!important;
+  width:min(620px,100%)!important;
+  max-height:min(90dvh,820px)!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  scroll-padding-top:12px!important;
+  scrollbar-gutter:stable;
+}
+.pos-customer-modal-head{
+  position:sticky!important;
+  top:-1px!important;
+  z-index:3!important;
+  flex:0 0 auto!important;
+  margin:-1px -1px 14px!important;
+  padding:1px 1px 10px!important;
+  background:#fff!important;
+}
+.pos-customer-modal-head>div{min-width:0!important}
+.pos-customer-modal .customer-box{flex:0 0 auto!important;min-height:0!important}
+.pos-customer-modal-actions{
+  flex:0 0 auto!important;
+  padding-bottom:2px!important;
+}
+@media(max-width:520px){
+  .pos-customer-modal-backdrop{
+    align-items:flex-start!important;
+    justify-content:center!important;
+    padding: max(10px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom))!important;
+  }
+  .pos-customer-modal{
+    width:100%!important;
+    max-height:90dvh!important;
+    margin:auto 0!important;
+    padding:15px!important;
+    border-radius:15px!important;
+  }
+  .pos-customer-modal-head{
+    top:-15px!important;
+    margin:-15px -15px 12px!important;
+    padding:15px 15px 10px!important;
+    border-radius:15px 15px 0 0!important;
+  }
+}
+@supports not (height: 100dvh){
+  .pos-customer-modal{max-height:90vh!important}
+  @media(max-width:520px){.pos-customer-modal{max-height:90vh!important}}
+}
