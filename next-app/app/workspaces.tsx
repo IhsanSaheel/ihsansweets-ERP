@@ -591,7 +591,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const name=customerName.trim(),phone=customerPhone.trim();
     if(name.length<2){setMessage("Enter a customer name with at least 2 characters.");return;}
     if(normalizeCustomerPhone(phone).length<7){setMessage("Enter a valid customer phone number.");return;}
-    const existing=savedCustomers.find((c:any)=>normalizeCustomerPhone(c.phone)===normalizeCustomerPhone(phone));
+    const existing=savedCustomers.find((c:any)=>normalizeCustomerPhone(c.phone)===normalizeCustomerPhone(phone))||savedCustomers.filter((c:any)=>String(c.name||"").trim().replace(/\\s+/g," ").toLowerCase()===name.replace(/\\s+/g," ").toLowerCase()).sort((a:any,b:any)=>String(b.updatedAt||b.createdAt||"").localeCompare(String(a.updatedAt||a.createdAt||"")))[0];
     const id=String(existing?.id||makeId()),now=new Date().toISOString();
     const data={...(existing||{}),id,name,phone,email:String(existing?.email||""),address:String(existing?.address||""),active:existing?.active!==false,createdAt:existing?.createdAt||now,updatedAt:now};
     const {error}=await supabase.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customers",record_id:id,branch_ids:[],data,updated_by:userId},{onConflict:"org_id,collection,record_id"});
