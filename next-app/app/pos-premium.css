@@ -472,3 +472,34 @@
   .pos-workspace .pos-bill .bill-amount-field input{height:27px!important;font-size:9px!important;padding:2px!important}
   .pos-workspace .pos-bill .remove-item{width:18px!important;min-width:18px!important}
 }
+
+
+/* POS customer picker: premium Etihad/Ihsan gold theme, replaces the old scroll-to-card action. */
+.pos-workspace .bill-header-actions .pos-customer-trigger{
+  min-height:36px!important;padding:7px 14px!important;border:1px solid #b88a2e!important;
+  border-radius:8px!important;background:linear-gradient(115deg,#b88a2e,#d8b66b)!important;
+  color:#211b11!important;-webkit-text-fill-color:#211b11!important;font-weight:800!important;
+  box-shadow:0 3px 10px #8b68251c!important;
+}
+.pos-workspace .bill-header-actions .pos-customer-trigger:hover{background:#e3c77f!important;color:#211b11!important}
+.pos-customer-modal-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,18,27,.62);backdrop-filter:blur(3px)}
+.pos-customer-modal{width:min(620px,100%);max-height:min(88vh,820px);overflow:auto;background:#fff;border:1px solid #e6ddca;border-radius:16px;padding:20px;box-shadow:0 24px 70px #0005}
+.pos-customer-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+.pos-customer-modal-head h3{margin:4px 0;color:#211b11;font-size:20px}
+.pos-customer-modal-head p{margin:4px 0;color:#7b7468;font-size:12px}
+.pos-customer-modal-head>button{width:36px;height:36px;border:1px solid #e5dfd3;border-radius:9px;background:#faf8f3;color:#49391d;font-size:23px}
+.pos-customer-modal .customer-box{margin:0;padding:14px;background:#faf8f3}
+.pos-customer-modal .customer-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pos-customer-modal .customer-fields label{display:flex;flex-direction:column;gap:5px;color:#6b5a39;font-size:11px;font-weight:700}
+.pos-customer-modal .customer-fields input{width:100%;min-width:0}
+.pos-customer-modal-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.pos-customer-modal-actions button{min-height:42px}
+.pos-customer-modal-actions .primary-btn{background:#b88a2e!important;border:1px solid #9c7426!important;color:#211b11!important}
+.pos-customer-modal-actions .primary-btn:hover{background:#d8b66b!important}
+@media(max-width:520px){
+ .pos-customer-modal-backdrop{align-items:flex-end;padding:8px}
+ .pos-customer-modal{max-height:90vh;padding:15px;border-radius:15px 15px 10px 10px}
+ .pos-customer-modal .customer-fields{grid-template-columns:1fr}
+ .pos-customer-modal-actions{display:grid;grid-template-columns:1fr}
+ .pos-customer-modal-actions button{width:100%}
+}
