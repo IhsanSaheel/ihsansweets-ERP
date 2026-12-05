@@ -335,3 +335,140 @@
   .pos-workspace .pos-bill .bill-item{min-width:620px!important}
   .pos-workspace .pos-bill{overflow:visible!important}
 }
+
+
+/* POS bill line items: two aligned rows, compact controls, unchanged POS handlers. */
+.pos-workspace .pos-bill .bill-items{overflow-x:hidden!important;overflow-y:visible!important;max-width:100%!important}
+.pos-workspace .pos-bill .bill-item{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:8px 0!important;
+}
+.pos-workspace .pos-bill .bill-item-row{
+  display:grid!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  column-gap:7px!important;
+}
+.pos-workspace .pos-bill .bill-item-row-top{
+  grid-template-columns:minmax(0,1fr) 88px!important;
+}
+.pos-workspace .pos-bill .bill-product-name{
+  display:block!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#29251d!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+  font-weight:750!important;
+}
+.pos-workspace .pos-bill .bill-item-row .bill-price-type{
+  display:block!important;
+  width:88px!important;
+  min-width:0!important;
+  height:27px!important;
+  padding:2px 5px!important;
+  font-size:10px!important;
+}
+.pos-workspace .pos-bill .bill-item-row-bottom{
+  grid-template-columns:minmax(48px,.95fr) 76px minmax(48px,.85fr) minmax(68px,1.1fr) 20px!important;
+  gap:5px!important;
+}
+.pos-workspace .pos-bill .bill-unit-select,
+.pos-workspace .pos-bill .bill-unit-price,
+.pos-workspace .pos-bill .bill-amount-field input{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:29px!important;
+  box-sizing:border-box!important;
+  padding:2px 4px!important;
+  border:1px solid #ddd5c7!important;
+  border-radius:6px!important;
+  background:#fff!important;
+  color:#29251d!important;
+  font-size:10px!important;
+  line-height:1.2!important;
+}
+.pos-workspace .pos-bill .qty-control{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2px!important;
+  width:76px!important;
+  min-width:0!important;
+  flex:0 0 76px!important;
+}
+.pos-workspace .pos-bill .qty-control button{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 23px!important;
+  width:23px!important;
+  min-width:23px!important;
+  height:27px!important;
+  padding:0!important;
+  border-radius:5px!important;
+  font-size:12px!important;
+}
+.pos-workspace .pos-bill .qty-control input.qty-entry{
+  flex:0 0 28px!important;
+  width:28px!important;
+  min-width:28px!important;
+  max-width:28px!important;
+  height:27px!important;
+  margin:0!important;
+  padding:0 1px!important;
+  text-align:center!important;
+  font-size:10px!important;
+  line-height:25px!important;
+}
+.pos-workspace .pos-bill .bill-amount-field{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:1px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+.pos-workspace .pos-bill .bill-amount-field span{
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  font-size:8px!important;
+  line-height:1.1!important;
+  color:#64748b!important;
+}
+.pos-workspace .pos-bill .bill-amount-field input{font-size:10px!important}
+.pos-workspace .pos-bill .remove-item{
+  display:grid!important;
+  place-items:center!important;
+  width:20px!important;
+  min-width:20px!important;
+  height:27px!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:17px!important;
+}
+@media(max-width:420px){
+  .pos-workspace .pos-bill .bill-item-row-top{grid-template-columns:minmax(0,1fr) 78px!important;gap:5px!important}
+  .pos-workspace .pos-bill .bill-item-row .bill-price-type{width:78px!important;font-size:9px!important}
+  .pos-workspace .pos-bill .bill-item-row-bottom{grid-template-columns:minmax(43px,.9fr) 70px minmax(43px,.8fr) minmax(62px,1fr) 18px!important;gap:3px!important}
+  .pos-workspace .pos-bill .qty-control{width:70px!important;flex-basis:70px!important;gap:1px!important}
+  .pos-workspace .pos-bill .qty-control button{flex-basis:22px!important;width:22px!important;min-width:22px!important;height:26px!important}
+  .pos-workspace .pos-bill .qty-control input.qty-entry{flex-basis:24px!important;width:24px!important;min-width:24px!important;max-width:24px!important;height:26px!important}
+  .pos-workspace .pos-bill .bill-unit-select,
+  .pos-workspace .pos-bill .bill-unit-price,
+  .pos-workspace .pos-bill .bill-amount-field input{height:27px!important;font-size:9px!important;padding:2px!important}
+  .pos-workspace .pos-bill .remove-item{width:18px!important;min-width:18px!important}
+}
