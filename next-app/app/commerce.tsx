@@ -98,12 +98,17 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
   let normalizedPhone=digits.startsWith("00")?digits.slice(2):digits;
   if(normalizedPhone.startsWith("0")&&normalizedPhone.length>=10&&normalizedPhone.length<=11)normalizedPhone="92"+normalizedPhone.slice(1);
   const normalizeExisting=(value:any)=>{let d=String(value||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0")&&d.length>=10&&d.length<=11)d="92"+d.slice(1);return d;};
-  const duplicate=customers.find(c=>normalizeExisting(c.phone)===normalizedPhone&&String(c.id||"")!==String(editingCustomer?.id||""));
-  if(duplicate){setMessage("This phone number is already linked to another customer. Check the customer list before saving.");return;}
-  if(!pendingCustomerId.current)pendingCustomerId.current=String(editingCustomer?.id||id());
+  // Check every saved profile, not the name-grouped directory. Older duplicate profiles can be hidden in the directory while the database still enforces phone uniqueness.
+  const phoneOwner=customerRecords.find(c=>normalizeExisting(c.phone)===normalizedPhone&&String(c.id||"")!==String(editingCustomer?.id||""));
+  const sameCustomerOwner=phoneOwner&&customerNameKey(phoneOwner.name)===customerNameKey(name);
+  if(phoneOwner&&!sameCustomerOwner){setMessage("This number is already assigned to a different customer profile ("+String(phoneOwner.name||"Unnamed customer")+"). Open that customer profile and verify the number before reassigning it.");return;}
+  // If an older duplicate profile for this same customer already owns the number, update that exact row.
+  // This avoids the database unique-phone guard rejecting an edit because the duplicate is hidden by name grouping.
+  const targetCustomerId=String(sameCustomerOwner?phoneOwner.id:(editingCustomer?.id||id()));
+  if(!pendingCustomerId.current||pendingCustomerId.current!==targetCustomerId)pendingCustomerId.current=targetCustomerId;
   const customerId=pendingCustomerId.current;
   const now=new Date().toISOString();
-  const data={id:customerId,name,phone,address:customerAddress.trim().slice(0,500),email,photoUrl:customerPhoto.trim(),notes:customerNotes.trim().slice(0,2000),active:true,createdAt:editingCustomer?.createdAt||now,updatedAt:now};
+  const data={id:customerId,name,phone,address:customerAddress.trim().slice(0,500),email,photoUrl:customerPhoto.trim(),notes:customerNotes.trim().slice(0,2000),active:true,createdAt:(sameCustomerOwner?phoneOwner.createdAt:editingCustomer?.createdAt)||now,updatedAt:now};
   setBusy(true);setMessage("Saving customer profile…");
   try{
    const {error}=await db.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customers",record_id:customerId,branch_ids:[],updated_by:userId,data},{onConflict:"org_id,collection,record_id"});
