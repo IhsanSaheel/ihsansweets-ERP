@@ -338,8 +338,24 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     }
   };
   const savedCustomers=rows.filter(r=>r.collection==="mberp_customers").map(r=>r.data);
-  const customerOptions:Array<[string,{name:string;phone:string}]>=[...sales.filter(s=>s.customerName&&s.customerName!=="Walk-in Customer").map(s=>[s.customerPhone?"phone:"+normalizeCustomerPhone(s.customerPhone):"name:"+String(s.customerName).toLowerCase(),{name:String(s.customerName),phone:String(s.customerPhone||"")}] as [string,{name:string;phone:string}]),...savedCustomers.map(c=>[c.phone?"phone:"+normalizeCustomerPhone(c.phone):"id:"+String(c.id),{name:String(c.name||""),phone:String(c.phone||"")}] as [string,{name:string;phone:string}])];
-  const customers = Array.from(new Map<string,{name:string;phone:string}>(customerOptions).values()).filter(c => (c.name + " " + c.phone).toLowerCase().includes(customerSearch.toLowerCase())).slice(0, 6);
+  // Match the Customer & Ledger directory: customer name is the stable grouping key.
+  // A phone change must not create a second POS suggestion for the same customer.
+  const customerNameKey=(value:any)=>String(value||"").normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase();
+  const customerDirectory=new Map<string,{name:string;phone:string;updatedAt:string}>();
+  sales.filter(s=>s.customerName&&s.customerName!=="Walk-in Customer").forEach(s=>{
+    const key=customerNameKey(s.customerName);
+    if(!key)return;
+    const prior=customerDirectory.get(key);
+    if(!prior)customerDirectory.set(key,{name:String(s.customerName),phone:String(s.customerPhone||""),updatedAt:String(s.date||"")});
+    else if(!prior.phone&&s.customerPhone)customerDirectory.set(key,{...prior,phone:String(s.customerPhone)});
+  });
+  savedCustomers.filter(c=>c.active!==false).sort((a,b)=>String(a.updatedAt||a.createdAt||"").localeCompare(String(b.updatedAt||b.createdAt||""))).forEach(c=>{
+    const key=customerNameKey(c.name);
+    if(!key)return;
+    const prior=customerDirectory.get(key)||{name:String(c.name||""),phone:"",updatedAt:""};
+    customerDirectory.set(key,{name:String(c.name||prior.name),phone:String(c.phone||prior.phone),updatedAt:String(c.updatedAt||c.createdAt||prior.updatedAt)});
+  });
+  const customers=Array.from(customerDirectory.values()).filter(c=>(c.name+" "+c.phone).toLocaleLowerCase().includes(customerSearch.toLocaleLowerCase())).slice(0,6);
   const localPendingSales:Record<string,any>[]=pendingSales.filter(p=>!sales.some(s=>String(s.id)===String(p.id))).map(p=>({...p.sale,isOfflinePending:true,offlineQueueStatus:p.status,offlineLastError:p.lastError}));
   const recent = [...sales,...localPendingSales].sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime()).slice(0,100);
   const historySales=recent.filter(s=>{const query=searchText(historySearch);const matchesQuery=!query||[s.invoiceNo,s.customerName,s.customerPhone,s.branchName].some(v=>searchText(v).includes(query));const status=String(s.status||"").toLowerCase();const matchesStatus=historyStatus==="all"||(historyStatus==="cancelled"&&status==="cancelled")||(historyStatus==="pending"&&!!s.isOfflinePending)||(historyStatus==="balance"&&n(s.balance)>0&&status!=="cancelled");return matchesQuery&&matchesStatus;});
