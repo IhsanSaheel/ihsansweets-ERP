@@ -6488,6 +6488,7 @@ body:has(.page-content .hr-form) {
 .mp-empty b{font-size:15px;color:#27364b}.mp-empty p{font-size:11px;line-height:1.5}
 .mp-primary{height:49px;border:0;border-radius:12px;background:#2475ee;color:#fff;font-size:13px;font-weight:800;letter-spacing:.2px;box-shadow:0 5px 13px #2475ee2b}
 .mp-new-sale{width:100%;margin:0 0 16px}
+.app-shell.mobile-nav-open .mp-bottom-nav{display:none!important}
 .mp-bottom-nav{position:fixed;z-index:40;bottom:0;left:0;right:0;height:calc(66px + env(safe-area-inset-bottom));padding:5px 5px env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:space-around;background:#fff;border-top:1px solid #e8edf4;box-shadow:0 -5px 18px #1c31500b}
 .mp-bottom-nav button{flex:1;min-width:0;height:53px;border:0;background:transparent;color:#8792a2;font-size:9px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .mp-bottom-nav button span{font-size:18px;line-height:20px}.mp-bottom-nav button.active{color:#2475ee}
