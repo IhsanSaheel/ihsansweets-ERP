@@ -6936,3 +6936,33 @@ body:has(.page-content .hr-form) {
   }
   .login-form input{background:rgba(255,255,255,.50) !important}
 }
+
+
+/* Restore the classic single-page POS on mobile: catalogue and bill share one page. */
+@media(max-width:760px){
+  .mobile-pos-flow{display:none!important}
+  .page-content .pos-workspace,
+  .pos-workspace{display:flex!important;flex-direction:column!important}
+  .page-content .pos-workspace .pos-layout,
+  .pos-workspace .pos-layout{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:14px!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .page-content .pos-workspace .pos-catalog,
+  .page-content .pos-workspace .pos-bill,
+  .pos-workspace .pos-catalog,
+  .pos-workspace .pos-bill{
+    width:100%!important;
+    min-width:0!important;
+    position:static!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+  }
+  .page-content .pos-workspace .pos-catalog{order:1!important}
+  .page-content .pos-workspace .pos-bill{order:2!important}
+}
