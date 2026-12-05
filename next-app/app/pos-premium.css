@@ -645,3 +645,59 @@
   }
 }
 
+
+
+/* POS bill refinement: center the price tier and align the amount field with row controls.
+   CSS-only change; all POS JSX, state, handlers and calculations remain untouched. */
+.pos-workspace .pos-bill .bill-item-row-top{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(104px,36%)!important;
+  align-items:center!important;
+  gap:6px!important;
+}
+.pos-workspace .pos-bill .bill-item-row-top>.bill-price-type{
+  display:block!important;
+  justify-self:center!important;
+  width:110px!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.pos-workspace .pos-bill .bill-item-row-bottom{
+  align-items:center!important;
+}
+.pos-workspace .pos-bill .bill-item-row-bottom .bill-amount-field{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:0!important;
+  height:29px!important;
+  min-height:29px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.pos-workspace .pos-bill .bill-item-row-bottom .bill-amount-field>span{
+  display:none!important;
+}
+.pos-workspace .pos-bill .bill-item-row-bottom .bill-amount-field>.line-total-edit{
+  display:block!important;
+  width:100%!important;
+  height:29px!important;
+  min-height:29px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  align-self:center!important;
+}
+@media(max-width:420px){
+  .pos-workspace .pos-bill .bill-item-row-top{
+    grid-template-columns:minmax(0,1fr) minmax(92px,36%)!important;
+  }
+  .pos-workspace .pos-bill .bill-item-row-top>.bill-price-type{
+    width:96px!important;
+  }
+  .pos-workspace .pos-bill .bill-item-row-bottom .bill-amount-field,
+  .pos-workspace .pos-bill .bill-item-row-bottom .bill-amount-field>.line-total-edit{
+    height:26px!important;
+    min-height:26px!important;
+  }
+}
