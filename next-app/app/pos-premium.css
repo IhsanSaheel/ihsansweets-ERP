@@ -110,3 +110,42 @@
 .history-tools select{flex:0 0 145px}
 .history-tools span{font-size:11px;font-weight:750;color:#738096;white-space:nowrap}
 @media(max-width:760px){.history-panel-head{display:flex;flex-direction:column}.history-tools{width:100%;min-width:0}.history-tools input{flex-basis:100%;min-width:0}.history-tools select{flex:1}.history-tools span{margin-left:auto}}
+
+
+/* POS visual fixes: strong hero contrast, one-line bill rows, readable quantity and checkout. */
+.pos-heading .section-kicker{color:#e2e8f0!important}
+.pos-heading h2{color:#fff!important}
+.pos-heading p{color:#e2e8f0!important}
+.pos-heading .invoice-language-control{color:#e2e8f0!important}
+.pos-heading .invoice-language-control select{color:#fff!important;background:#172033!important;border-color:#64748b!important}
+.pos-heading .pos-tabs{display:flex;align-items:center;gap:3px}
+.pos-heading .pos-tabs button{color:#f8fafc!important;white-space:nowrap}
+.pos-heading .pos-tabs button.selected{color:#172033!important}
+.bill-item{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;min-width:640px;padding:9px 2px!important}
+.bill-items{overflow-x:auto!important;overflow-y:visible!important}
+.bill-product{flex:0 0 118px!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+.bill-product b{font-size:11px!important;line-height:1.2!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bill-product small{display:none!important}
+.bill-product select{width:100%;min-width:0;height:29px!important;padding:3px 5px!important;font-size:10px!important}
+.bill-price-type{flex:0 0 76px!important;min-width:0!important;height:29px!important;padding:3px 4px!important;font-size:10px!important}
+.qty-control{display:flex!important;flex:0 0 88px!important;align-items:center!important;justify-content:center!important;gap:3px!important;white-space:nowrap}
+.qty-control button{flex:0 0 26px!important;width:26px!important;height:29px!important;min-width:26px!important;padding:0!important}
+.qty-control .qty-entry{display:block!important;flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:29px!important;padding:2px!important;text-align:center!important;color:#172033!important;background:#fff!important;border:1px solid #cbd5e1!important;font-size:11px!important;font-weight:700!important;opacity:1!important;-webkit-text-fill-color:#172033!important}
+.bill-unit-price{flex:0 0 66px!important;width:66px!important;min-width:0!important;height:29px!important;padding:3px 4px!important;font-size:10px!important}
+.bill-amount-field{display:flex!important;flex:0 0 82px!important;min-width:0!important;gap:2px!important}
+.bill-amount-field span{font-size:8px!important;white-space:nowrap}
+.bill-amount-field input{width:100%!important;min-width:0!important;height:29px!important;padding:3px 4px!important;font-size:10px!important}
+.remove-item{flex:0 0 24px!important;width:24px!important;margin:0!important;padding:0!important;text-align:center!important}
+.checkout-btn,.checkout-btn:visited{background:#2563eb!important;background-image:none!important;color:#fff!important;border:1px solid #1d4ed8!important;opacity:1!important}
+.checkout-btn span,.checkout-btn:focus,.checkout-btn:hover{color:#fff!important}
+.checkout-btn:hover{background:#1d4ed8!important}
+.checkout-btn:disabled{background:#64748b!important;color:#fff!important;border-color:#64748b!important;opacity:1!important}
+.mobile-bill-dock{display:none!important}
+@media(max-width:760px){
+ .pos-heading{align-items:stretch!important}
+ .pos-heading .pos-tabs{display:flex!important;overflow-x:auto!important}
+ .pos-heading .pos-tabs button{flex:0 0 auto!important}
+ .bill-items{max-height:none!important}
+ .bill-item{min-width:640px!important}
+ .pos-bill{overflow:visible!important}
+}
