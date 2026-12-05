@@ -6977,7 +6977,7 @@ body:has(.page-content .hr-form) {
 .employee-edit-header p{margin:0;color:#778397;font-size:12px;line-height:1.5}
 .employee-edit-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px!important;margin:0!important}
 .employee-edit-fields label{display:flex!important;flex-direction:column;gap:7px!important;min-width:0;color:#465367!important;font-size:12px!important;font-weight:700}
-.employee-edit-fields input,.employee-edit-fields select{width:100%;min-width:0;min-height:44px;padding:10px 12px!important;border:1px solid #dce2e9!important;border-radius:9px!important;background:#fff!important;color:#263548!important;font:500 13px inherit!important;outline:none}
+.employee-edit-fields input,.employee-edit-fields select{width:100%;min-width:0;min-height:44px;padding:10px 12px!important;border:1px solid #dce2e9!important;border-radius:9px!important;background:#fff!important;color:#263548!important;font-size:13px!important;font-weight:500!important;font-family:inherit;outline:none}
 .employee-edit-fields input:focus,.employee-edit-fields select:focus{border-color:#b38c4d!important;box-shadow:0 0 0 3px rgba(179,140,77,.12)}
 .employee-edit-section{gap:14px!important;padding:17px;border:1px solid #e9edf1;border-radius:13px;background:#fbfcfd}
 .employee-edit-section .employee-section-title{align-items:flex-start}
