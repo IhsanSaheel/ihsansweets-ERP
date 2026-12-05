@@ -149,3 +149,189 @@
  .bill-item{min-width:640px!important}
  .pos-bill{overflow:visible!important}
 }
+
+
+/* Final POS overrides: this stylesheet is imported after globals.css in app/layout.tsx.
+   Keep these rules here so premium/mobile rules cannot undo the contrast and row fixes. */
+.pos-workspace .pos-heading{
+  position:relative;
+  isolation:isolate;
+  background:linear-gradient(120deg,#17140e 0%,#2b2519 72%,#3a2e1c 100%)!important;
+  color:#fff!important;
+}
+.pos-workspace .pos-heading .section-kicker,
+.pos-workspace .pos-heading .invoice-language-control{
+  color:#e2e8f0!important;
+  opacity:1!important;
+}
+.pos-workspace .pos-heading h2{
+  color:#fff!important;
+  opacity:1!important;
+}
+.pos-workspace .pos-heading p{
+  color:#e2e8f0!important;
+  opacity:1!important;
+}
+.pos-workspace .pos-heading .invoice-language-control select{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#172033!important;
+  border-color:#64748b!important;
+  opacity:1!important;
+}
+.pos-workspace .pos-heading .pos-tabs{
+  display:flex!important;
+  align-items:center!important;
+  gap:3px!important;
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+}
+.pos-workspace .pos-heading .pos-tabs button{
+  color:#f8fafc!important;
+  -webkit-text-fill-color:#f8fafc!important;
+  opacity:1!important;
+  white-space:nowrap!important;
+}
+.pos-workspace .pos-heading .pos-tabs button.selected{
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  background:#e7c77f!important;
+}
+.pos-workspace .pos-bill .bill-items{
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  max-width:100%!important;
+  -webkit-overflow-scrolling:touch;
+}
+.pos-workspace .pos-bill .bill-item{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  gap:4px!important;
+  width:max-content!important;
+  min-width:620px!important;
+  padding:8px 2px!important;
+}
+.pos-workspace .pos-bill .bill-product{
+  display:flex!important;
+  flex:0 0 108px!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  gap:3px!important;
+}
+.pos-workspace .pos-bill .bill-product b{
+  display:block!important;
+  max-width:108px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#29251d!important;
+  font-size:10px!important;
+}
+.pos-workspace .pos-bill .bill-product small{display:none!important}
+.pos-workspace .pos-bill .bill-product select,
+.pos-workspace .pos-bill .bill-price-type,
+.pos-workspace .pos-bill .bill-unit-price,
+.pos-workspace .pos-bill .bill-amount-field input{
+  min-width:0!important;
+  height:28px!important;
+  padding:2px 4px!important;
+  font-size:10px!important;
+  line-height:1.2!important;
+}
+.pos-workspace .pos-bill .bill-product select{width:100%!important}
+.pos-workspace .pos-bill .bill-price-type{flex:0 0 70px!important;width:70px!important}
+.pos-workspace .pos-bill .qty-control{
+  display:flex!important;
+  flex:0 0 82px!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  white-space:nowrap!important;
+}
+.pos-workspace .pos-bill .qty-control button{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 25px!important;
+  width:25px!important;
+  min-width:25px!important;
+  height:28px!important;
+  padding:0!important;
+  line-height:1!important;
+}
+.pos-workspace .pos-bill .qty-control input.qty-entry{
+  display:block!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  min-width:30px!important;
+  max-width:30px!important;
+  height:28px!important;
+  margin:0!important;
+  padding:0 1px!important;
+  border:1px solid #94a3b8!important;
+  border-radius:5px!important;
+  background:#fff!important;
+  color:#172033!important;
+  -webkit-text-fill-color:#172033!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  line-height:26px!important;
+  text-align:center!important;
+  opacity:1!important;
+  appearance:textfield!important;
+  -moz-appearance:textfield!important;
+}
+.pos-workspace .pos-bill .qty-control input.qty-entry::-webkit-inner-spin-button,
+.pos-workspace .pos-bill .qty-control input.qty-entry::-webkit-outer-spin-button{
+  -webkit-appearance:none!important;
+  margin:0!important;
+}
+.pos-workspace .pos-bill .bill-unit-price{flex:0 0 60px!important;width:60px!important}
+.pos-workspace .pos-bill .bill-amount-field{
+  display:flex!important;
+  flex:0 0 78px!important;
+  min-width:78px!important;
+  gap:2px!important;
+}
+.pos-workspace .pos-bill .bill-amount-field span{
+  color:#64748b!important;
+  font-size:8px!important;
+  white-space:nowrap!important;
+}
+.pos-workspace .pos-bill .bill-amount-field input{width:100%!important}
+.pos-workspace .pos-bill .remove-item{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 22px!important;
+  width:22px!important;
+  min-width:22px!important;
+  height:28px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.pos-workspace .pos-bill .checkout-btn,
+.pos-workspace .pos-bill .checkout-btn:visited,
+.pos-workspace .pos-bill .checkout-btn:focus{
+  background:#2563eb!important;
+  background-image:none!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid #1d4ed8!important;
+  opacity:1!important;
+}
+.pos-workspace .pos-bill .checkout-btn:hover{background:#1d4ed8!important;color:#fff!important}
+.pos-workspace .pos-bill .checkout-btn:disabled{
+  background:#64748b!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+}
+@media(max-width:760px){
+  .pos-workspace .pos-heading{align-items:stretch!important}
+  .pos-workspace .pos-heading .pos-tabs{width:100%!important;overflow-x:auto!important}
+  .pos-workspace .pos-heading .pos-tabs button{flex:0 0 auto!important}
+  .pos-workspace .pos-bill .bill-items{max-height:none!important}
+  .pos-workspace .pos-bill .bill-item{min-width:620px!important}
+  .pos-workspace .pos-bill{overflow:visible!important}
+}
