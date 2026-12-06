@@ -503,62 +503,63 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const clean=(v:any)=>String(v??"").normalize("NFKD").replace(/[^\x20-\x7E]/g," ").replace(/\s+/g," ").trim();
     const money=(v:any)=>"Rs. "+n(v).toLocaleString("en-PK",{minimumFractionDigits:2,maximumFractionDigits:2});
     const items=(Array.isArray(sale.items)?sale.items:[]);
-    const subtotal=items.reduce((sum:number,it:any)=>sum+n(it.originalUnitSalePrice??it.unitSalePrice??it.price)*n(it.saleQty??it.qty),0);
-    const pageW=595.28,pageH=Math.max(842,430+items.length*27);
+    const pageW=226.77,margin=13,contentW=pageW-margin*2;
     const commands:string[]=[];
     const escPdf=(v:any)=>clean(v).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
-    const text=(x:number,top:number,size:number,value:any,color="[0.12 0.17 0.25]")=>{commands.push("BT "+color+" rg /F1 "+size+" Tf 1 0 0 1 "+x.toFixed(2)+" "+(pageH-top).toFixed(2)+" Tm ("+escPdf(value)+") Tj ET");};
-    const rect=(x:number,top:number,w:number,h:number,color:string)=>commands.push(color+" rg "+x+" "+(pageH-top-h)+" "+w+" "+h+" re f");
-    const line=(x1:number,top1:number,x2:number,top2:number,color="[0.88 0.90 0.93]",width=0.7)=>commands.push(color+" RG "+width+" w "+x1+" "+(pageH-top1)+" m "+x2+" "+(pageH-top2)+" l S");
-    const navy="[0.09 0.16 0.26]",gold="[0.78 0.64 0.39]",muted="[0.43 0.48 0.56]",white="[1 1 1]";
-    rect(0,0,pageW,120,navy);rect(0,117,pageW,3,gold);
-    text(38,43,19,"IHSAN SWEETS & SUPPLIES",white);text(39,64,8,"GENERAL TRADING  |  WHOLESALE","[0.91 0.81 0.60]");
-    text(39,86,8,"Ihsan Saheel  |  Mob No. 0332-3222125",white);
-    text(420,43,12,"SALES INVOICE","[0.95 0.87 0.70]");text(420,62,8,"OFFICIAL CUSTOMER COPY","[0.86 0.89 0.93]");
-    text(38,151,9,"INVOICE NUMBER",muted);text(38,169,11,sale.invoiceNo||"—");
-    text(300,151,9,"DATE & TIME",muted);text(300,169,10,sale.date?new Date(sale.date).toLocaleString("en-PK",{timeZone:"Asia/Karachi"}):"—");
-    rect(34,188,pageW-68,76,"[0.96 0.97 0.98]");
-    text(48,211,8,"BILL TO",muted);text(48,231,11,sale.customerName||"Walk-in Customer");
-    text(300,211,8,"CUSTOMER CONTACT",muted);text(300,231,10,rawPhone||"—");
-    text(48,250,8,"BRANCH: "+(sale.branchName||"—"),muted);
-    text(300,250,8,"SERVED BY: "+(sale.cashier||"—"),muted);
-    text(38,294,10,"INVOICE ITEMS",navy);
-    rect(34,307,pageW-68,25,navy);
-    text(45,324,8,"#",white);text(69,324,8,"PRODUCT",white);text(330,324,8,"QTY",white);text(385,324,8,"UNIT PRICE",white);text(500,324,8,"AMOUNT",white);
-    let y=350;
+    const text=(x:number,top:number,size:number,value:any,color="0.12 0.17 0.25")=>{commands.push("BT "+color+" rg /F1 "+size+" Tf 1 0 0 1 "+x.toFixed(2)+" "+(pageH-top).toFixed(2)+" Tm ("+escPdf(value)+") Tj ET");};
+    const rect=(x:number,top:number,w:number,h:number,color:string)=>commands.push(color+" rg "+x.toFixed(2)+" "+(pageH-top-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re f");
+    const line=(x1:number,top1:number,x2:number,top2:number,color="0.88 0.90 0.93",width=0.7)=>commands.push(color+" RG "+width+" w "+x1.toFixed(2)+" "+(pageH-top1).toFixed(2)+" m "+x2.toFixed(2)+" "+(pageH-top2).toFixed(2)+" l S");
+    const navy="0.09 0.16 0.26",gold="0.78 0.64 0.39",muted="0.43 0.48 0.56",white="1 1 1",pale="0.96 0.97 0.98";
+    let pageH=520+items.length*42;
+    rect(0,0,pageW,103,navy);rect(0,100,pageW,3,gold);
+    rect(margin,13,35,35,gold);
+    text(margin+5,33,15,"ISS",navy);
+    text(58,23,9,"IHSAN SWEETS",white);text(58,36,9,"& SUPPLIES",white);
+    text(58,49,5.7,"GENERAL TRADING | WHOLESALE","0.91 0.81 0.60");
+    text(margin,67,11,"SALES INVOICE","0.95 0.87 0.70");
+    text(margin,82,6.5,"Ihsan Saheel | Mob No. 0332-3222125",white);
+    text(margin,94,5.8,"OFFICIAL CUSTOMER COPY","0.86 0.89 0.93");
+    let y=119;
+    text(margin,y,6.5,"INVOICE NUMBER",muted);text(margin,y+13,8.5,sale.invoiceNo||"—",navy);
+    text(119,y,6.5,"DATE & TIME",muted);text(119,y+13,7.1,sale.date?new Date(sale.date).toLocaleString("en-PK",{timeZone:"Asia/Karachi"}):"—",navy);
+    y+=35;rect(margin,y,contentW,55,pale);
+    text(margin+7,y+13,6.2,"BILL TO",muted);text(margin+7,y+26,8,clean(sale.customerName||"Walk-in Customer").slice(0,30),navy);
+    text(margin+7,y+40,6.2,"CONTACT: "+clean(rawPhone||"—").slice(0,25),muted);
+    y+=69;text(margin,y,7.4,"INVOICE ITEMS",navy);y+=10;
+    rect(margin,y,contentW,17,navy);
+    text(margin+5,y+11,6.1,"PRODUCT",white);text(139,y+11,5.7,"QTY",white);text(169,y+11,5.7,"AMOUNT",white);
+    y+=27;
     items.forEach((it:any,index:number)=>{
       const qty=n(it.saleQty??it.qty),unit=clean(it.saleUnit||it.unit||"");
       const rate=n(it.originalUnitSalePrice??it.unitSalePrice??it.price),amount=rate*qty;
-      const label=clean(it.name||"Item");
-      if(index%2===1)rect(34,y-17,pageW-68,26,"[0.97 0.98 0.99]");
-      text(45,y,index+1<10?8:7,String(index+1),muted);
-      text(69,y,8,label.slice(0,48));
-      text(330,y,8,(qty+" "+unit).slice(0,14));
-      text(385,y,8,money(rate));
-      text(500,y,8,money(amount));
-      y+=27;
+      const label=clean(it.name||"Item").slice(0,32);
+      if(index%2===1)rect(margin,y-11,contentW,35,"0.97 0.98 0.99");
+      text(margin+5,y,6.7,label,navy);
+      text(margin+5,y+12,5.8,String(qty)+" "+unit+"  x  "+money(rate),muted);
+      text(169,y+5,6.4,money(amount),navy);
+      y+=39;
     });
-    y+=12;line(34,y,pageW-34,y,gold,1.2);y+=23;
+    y+=3;line(margin,y,pageW-margin,y,gold,1);y+=16;
     const totals:[string,any][]=[
-      ["Subtotal",sale.originalSubtotal??sale.subtotal??subtotal],
+      ["Subtotal",sale.originalSubtotal??sale.subtotal??items.reduce((sum:number,it:any)=>sum+n(it.originalUnitSalePrice??it.unitSalePrice??it.price)*n(it.saleQty??it.qty),0)],
       ...(n(sale.billDiscount)>0?[["Bill discount",-n(sale.billDiscount)] as [string,any]]:[]),
       ...(n(sale.loyaltyDiscount)>0?[["Loyalty discount",-n(sale.loyaltyDiscount)] as [string,any]]:[]),
       ["TOTAL BILL",sale.total],["Amount received",sale.cashReceived??sale.paid],
-      ...(n(sale.advanceUsed)>0?[["Customer advance applied",sale.advanceUsed] as [string,any]]:[]),
+      ...(n(sale.advanceUsed)>0?[["Advance applied",sale.advanceUsed] as [string,any]]:[]),
       ["Paid / applied",sale.paid],["BALANCE DUE",sale.balance]
     ];
-    const totalsX=pageW-245;
     totals.forEach(([label,value])=>{
-      const isTotal=label==="TOTAL BILL",isBalance=label==="BALANCE DUE";
-      if(isTotal||isBalance){rect(totalsX-8,y-15,211,25,navy);text(totalsX,y+2,9,label,white);text(totalsX+120,y+2,9,money(value),white);}
-      else {text(totalsX,y,8,label,muted);text(totalsX+120,y,8,money(value));}
-      y+=isTotal||isBalance?31:19;
+      const strong=label==="TOTAL BILL"||label==="BALANCE DUE";
+      if(strong){rect(margin,y-10,contentW,19,navy);text(margin+6,y+3,6.8,label,white);text(135,y+3,6.8,money(value),white);}
+      else{text(margin+6,y,6.3,label,muted);text(135,y,6.3,money(value),navy);}
+      y+=strong?25:16;
     });
-    y+=18;
-    if(sale.note){text(38,y,8,"NOTE",muted);y+=17;text(38,y,9,clean(sale.note).slice(0,95));y+=18;}
-    text(38,y+8,10,"Thank you for your business!",navy);
-    text(38,y+26,7,"IHSAN SWEETS & SUPPLIES  |  QUALITY & TRUST","[0.55 0.43 0.24]");
-    text(38,pageH-24,7,"This invoice was generated electronically. All amounts are in PKR.",muted);
+    y+=8;
+    if(sale.note){text(margin,y,6.2,"NOTE",muted);y+=11;text(margin,y,6.4,clean(sale.note).slice(0,42),navy);y+=15;}
+    line(margin,y,pageW-margin,y,"0.88 0.90 0.93",0.6);
+    text(margin,y+17,7.2,"Thank you for your business!",navy);
+    text(margin,y+29,5.7,"IHSAN SWEETS & SUPPLIES | QUALITY & TRUST","0.55 0.43 0.24");
+    text(margin,pageH-13,5.2,"Generated electronically | All amounts in PKR",muted);
     const stream=commands.join("\n");
     const streamBytes=new TextEncoder().encode(stream);
     const objects:string[]=[
@@ -583,25 +584,22 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
       const url=URL.createObjectURL(file),anchor=document.createElement("a");anchor.href=url;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();window.setTimeout(()=>URL.revokeObjectURL(url),120000);
     };
     if(channel==="whatsapp"){
-      // WhatsApp's click-to-chat URL can target the saved customer number, but it cannot attach a local PDF.
-      // Download the branded PDF first, then open the exact customer's chat with a prepared message.
       downloadPdf();
-      setMessage("Branded invoice PDF downloaded. Opening WhatsApp chat for "+(sale.customerName||"the saved customer")+". Attach the downloaded PDF in that chat before sending.");
+      setMessage("Branded 80mm invoice PDF downloaded. Opening WhatsApp chat for "+(sale.customerName||"the saved customer")+". Attach the downloaded PDF in that chat before sending.");
       const whatsappUrl="https://wa.me/"+whatsappPhone+"?text="+encodeURIComponent(chatText);
       window.setTimeout(()=>{window.location.href=whatsappUrl;},450);
       return;
     }
     if(channel==="share"){
       if(typeof navigator!=="undefined"&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],title:shareText,text:shareText}).then(()=>setMessage("Branded invoice PDF shared.")).catch((err:any)=>{if(err?.name!=="AbortError")setMessage("Could not open the share menu. Please try again.");});return;
+        navigator.share({files:[file],title:shareText,text:shareText}).then(()=>setMessage("Branded 80mm invoice PDF shared.")).catch((err:any)=>{if(err?.name!=="AbortError")setMessage("Could not open the share menu. Please try again.");});return;
       }
-      downloadPdf();setMessage("Branded invoice PDF downloaded. Native file sharing is not supported by this browser.");return;
+      downloadPdf();setMessage("Branded 80mm invoice PDF downloaded. Native file sharing is not supported by this browser.");return;
     }
     downloadPdf();
     window.location.href="mailto:"+encodeURIComponent(email)+"?subject="+encodeURIComponent(shareText)+"&body="+encodeURIComponent("Please find your invoice from Ihsan Sweets & Supplies.");
-    setMessage("Branded invoice PDF downloaded. Attach it to the email before sending.");
+    setMessage("Branded 80mm invoice PDF downloaded. Attach it to the email before sending.");
   }
-
   function beginEditSale(sale:Product) {
     if(role!=="owner"&&role!=="manager") { setMessage("Only an owner or manager can edit a completed sale."); return; }
     if(sale.status==="cancelled") { setMessage("Cancelled invoices cannot be edited."); return; }
