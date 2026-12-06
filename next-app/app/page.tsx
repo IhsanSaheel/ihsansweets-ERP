@@ -578,7 +578,7 @@ function OutstandingWorkspace({rows}:{rows:RecordRow[]}) {
 
 function StockValueWorkspace({rows}:{rows:RecordRow[]}) {
   const [search,setSearch]=useState("");
-  const products=rows.filter(r=>r.collection==="mberp_products").map(r=>({...r.data,id:r.data?.id||r.record_id}));
+  const products:any[]=rows.filter((r:RecordRow)=>r.collection==="mberp_products").map((r:RecordRow)=>({...r.data,id:r.data?.id||r.record_id}));
   const filtered=products.filter(p=>(String(p.name||"")+" "+String(p.sku||"")+" "+String(p.category||"")+" "+String(p.unit||"")).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
   const totalQty=filtered.reduce((sum,p)=>sum+Math.max(0,amount(p.qty)),0);
   const totalCost=filtered.reduce((sum,p)=>sum+Math.max(0,amount(p.qty))*Math.max(0,amount(p.cost)),0);
