@@ -432,20 +432,25 @@ export default function Home() {
   const periodCashRefunds = periodReturns.reduce((sum:number,r:any)=>sum+amount(r.cashRefund),0);
   const monthCashReceived = paymentRowsInPeriod.reduce((sum:number,payment:any)=>sum+Math.max(0,amount(payment.amount)-amount(payment.reversedAmount)),0)+legacyReceiptsInPeriod-Math.max(periodRefundPayments,periodCashRefunds);
   const monthOutstanding = monthSales.reduce((sum,sale)=>sum+invoiceBalance(sale,returnAppliedBySale.get(String(sale.id||''))||0),0);
-  // Match the invoice-history profit rule: use only the cost snapshots saved on
-  // invoice lines. Never substitute today's product cost for a historical sale.
+  // Historical invoice profit follows the current catalogue cost for each product.
+  // Original invoice selling prices and quantities remain unchanged.
+  const currentCostForItem = (it:any) => {
+    const product=products.find((p:any)=>String(p.id)===String(it.productId));
+    const cost=product?.cost;
+    return cost!==undefined&&cost!==null&&Number.isFinite(Number(cost))?Number(cost):it.cost;
+  };
   const profitEligibleSales = monthSales.filter(s=>!["cancelled","returned"].includes(String(s.status||"").toLowerCase()));
-  const missingCostSales = profitEligibleSales.filter(s=>!(s.items||[]).every((it:any)=>it.cost!==undefined&&it.cost!==null&&Number.isFinite(Number(it.cost))));
+  const missingCostSales = profitEligibleSales.filter(s=>!(s.items||[]).every((it:any)=>currentCostForItem(it)!==undefined&&currentCostForItem(it)!==null&&Number.isFinite(Number(currentCostForItem(it)))));
   const invoiceGrossProfit = (sale:any)=>{
     const status=String(sale.status||"").toLowerCase();
     if(status==="cancelled"||status==="returned")return 0;
     const items=Array.isArray(sale.items)?sale.items:[];
-    if(!items.every((it:any)=>it.cost!==undefined&&it.cost!==null&&Number.isFinite(Number(it.cost))))return null;
-    const itemProfit=items.reduce((sum:number,it:any)=>sum+(amount(it.price)-amount(it.cost))*amount(it.qty),0);
+    if(!items.every((it:any)=>currentCostForItem(it)!==undefined&&currentCostForItem(it)!==null&&Number.isFinite(Number(currentCostForItem(it)))))return null;
+    const itemProfit=items.reduce((sum:number,it:any)=>sum+(amount(it.price)-amount(currentCostForItem(it)))*amount(it.qty),0);
     const saleReturns=allReturns.filter(r=>String(r.saleId)===String(sale.id));
     const returnProfit=saleReturns.reduce((sum:number,r:any)=>{
       const soldItem=items.find((it:any)=>String(it.productId)===String(r.productId));
-      return sum+amount(r.data?.creditAmount??r.creditAmount??r.data?.refund??r.refund)-amount(soldItem?.cost)*amount(r.data?.qty??r.qty);
+      return sum+amount(r.data?.creditAmount??r.creditAmount??r.data?.refund??r.refund)-amount(soldItem?currentCostForItem(soldItem):0)*amount(r.data?.qty??r.qty);
     },0);
     return itemProfit-returnProfit;
   };
