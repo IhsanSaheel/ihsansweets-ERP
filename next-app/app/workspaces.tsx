@@ -484,7 +484,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     popup.document.close();
   }
 
-  function shareSaleInvoice(sale:Product,channel:"whatsapp"|"email"|"share") {
+  async function shareSaleInvoice(sale:Product,channel:"whatsapp"|"email"|"share") {
     const normalizeDigits=(value:any)=>String(value??"").replace(/\D/g,"");
     const salePhone=normalizeDigits(sale.customerPhone);
     const saleName=searchText(sale.customerName);
@@ -503,6 +503,31 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const clean=(v:any)=>String(v??"").normalize("NFKD").replace(/[^\x20-\x7E]/g," ").replace(/\s+/g," ").trim();
     const money=(v:any)=>"Rs. "+n(v).toLocaleString("en-PK",{minimumFractionDigits:2,maximumFractionDigits:2});
     const items=(Array.isArray(sale.items)?sale.items:[]);
+    const logoUrl=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||"/ihsan-sweets-logo.png?v=20261204-png-brand");
+    const loadLogo=async()=>{
+      const sources=[logoUrl,"/ihsan-sweets-logo.png?v=20261204-png-brand"];
+      for(const source of [...new Set(sources)]){
+        try{
+          const image=await new Promise<HTMLImageElement>((resolve,reject)=>{
+            const el=new Image();
+            if(!source.startsWith("data:"))el.crossOrigin="anonymous";
+            el.onload=()=>resolve(el);el.onerror=()=>reject(new Error("Logo could not be loaded"));el.src=source;
+          });
+          const canvas=document.createElement("canvas");
+          const scale=Math.min(2,Math.max(1,600/Math.max(image.naturalWidth,image.naturalHeight)));
+          canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+          const ctx=canvas.getContext("2d");if(!ctx)continue;
+          ctx.drawImage(image,0,0,canvas.width,canvas.height);
+          const encoded=canvas.toDataURL("image/jpeg",0.94).split(",")[1];
+          const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+          for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+          return {bytes,width:canvas.width,height:canvas.height};
+        }catch{}
+      }
+      return null;
+    };
+    const logo=await loadLogo();
+    if(!logo){setMessage("Your saved shop logo could not be loaded, so the invoice PDF was not generated. Please check the logo in Brand Settings.");return;}
     const pageW=226.77,margin=13,contentW=pageW-margin*2;
     const commands:string[]=[];
     const escPdf=(v:any)=>clean(v).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
@@ -512,10 +537,11 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const navy="0.09 0.16 0.26",gold="0.78 0.64 0.39",muted="0.43 0.48 0.56",white="1 1 1",pale="0.96 0.97 0.98";
     let pageH=520+items.length*42;
     rect(0,0,pageW,103,navy);rect(0,100,pageW,3,gold);
-    rect(margin,13,35,35,gold);
-    text(margin+5,33,15,"ISS",navy);
-    text(58,23,9,"IHSAN SWEETS",white);text(58,36,9,"& SUPPLIES",white);
-    text(58,49,5.7,"GENERAL TRADING | WHOLESALE","0.91 0.81 0.60");
+    const logoW=Math.min(66,48*logo.width/logo.height),logoH=Math.min(48,66*logo.height/logo.width);
+    const logoX=margin+(66-logoW)/2,logoTop=8+(48-logoH)/2;
+    commands.push("q "+logoW.toFixed(2)+" 0 0 "+logoH.toFixed(2)+" "+logoX.toFixed(2)+" "+(pageH-logoTop-logoH).toFixed(2)+" cm /ShopLogo Do Q");
+    text(88,23,8.4,"IHSAN SWEETS",white);text(88,36,8.4,"& SUPPLIES",white);
+    text(88,49,5.4,"GENERAL TRADING | WHOLESALE","0.91 0.81 0.60");
     text(margin,67,11,"SALES INVOICE","0.95 0.87 0.70");
     text(margin,82,6.5,"Ihsan Saheel | Mob No. 0332-3222125",white);
     text(margin,94,5.8,"OFFICIAL CUSTOMER COPY","0.86 0.89 0.93");
@@ -565,9 +591,10 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const objects:string[]=[
       "<< /Type /Catalog /Pages 2 0 R >>",
       "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageW+" "+pageH+"] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageW+" "+pageH+"] /Resources << /Font << /F1 4 0 R >> /XObject << /ShopLogo 6 0 R >> >> /Contents 5 0 R >>",
       "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-      "<< /Length "+streamBytes.length+" >>\nstream\n"+stream+"\nendstream"
+      "<< /Length "+streamBytes.length+" >>\nstream\n"+stream+"\nendstream",
+      "<< /Type /XObject /Subtype /Image /Width "+logo.width+" /Height "+logo.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode] /Length "+Array.from(logo.bytes).map(b=>b.toString(16).padStart(2,"0")).join("").length+" >>\nstream\n"+Array.from(logo.bytes).map(b=>b.toString(16).padStart(2,"0")).join("")+">\nendstream"
     ];
     let pdf="%PDF-1.4\n",offsets:number[]=[0];
     objects.forEach((obj,i)=>{offsets.push(new TextEncoder().encode(pdf).length);pdf+=(i+1)+" 0 obj\n"+obj+"\nendobj\n";});
