@@ -7119,3 +7119,101 @@ body:has(.page-content .hr-form) {
   .employee-directory-table tbody tr{padding:11px;gap:8px}
   .employee-directory-actions .employee-action-button{flex-basis:100%!important}
 }
+
+
+/* Sales history: consistent receipt, sharing and management action alignment */
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-cell,
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-management-actions{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  min-width:0!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-cell>.status{
+  display:inline-flex!important;
+  align-self:flex-start!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:25px!important;
+  padding:4px 9px!important;
+  border-radius:999px!important;
+  white-space:nowrap!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-actions{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  gap:6px!important;
+  min-width:0!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-actions .text-action,
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-management-actions .text-action{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:36px!important;
+  margin:0!important;
+  padding:7px 10px!important;
+  border:1px solid #e2e5e9!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#26364b!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  box-shadow:0 1px 2px rgba(16,24,40,.04)!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-management-actions .danger-action{
+  border-color:#f0d2d0!important;
+  background:#fff8f7!important;
+  color:#a83f38!important;
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-actions .text-action:active,
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-management-actions .text-action:active{
+  transform:translateY(1px);
+}
+.page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-management-actions small{
+  display:block!important;
+  margin:0 0 2px!important;
+  color:#687487!important;
+  line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+}
+@media(min-width:761px){
+  .page-content .pos-workspace .data-panel:has(#product-history-section) tbody td:nth-child(8),
+  .page-content .pos-workspace .data-panel:has(#product-history-section) tbody td:nth-child(9){
+    vertical-align:top!important;
+    padding-top:12px!important;
+  }
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-cell,
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-management-actions{
+    width:100%!important;
+    max-width:156px!important;
+  }
+}
+@media(max-width:760px){
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-cell,
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-management-actions{
+    width:100%!important;
+    max-width:none!important;
+    gap:7px!important;
+  }
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-actions{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-receipt-actions .text-action,
+  .page-content .pos-workspace .data-panel:has(#product-history-section) .sale-history-management-actions .text-action{
+    min-height:40px!important;
+    padding:8px 7px!important;
+    font-size:11px!important;
+    text-align:center!important;
+  }
+}
