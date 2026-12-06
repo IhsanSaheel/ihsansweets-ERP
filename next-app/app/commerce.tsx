@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 import QRCode from "qrcode";
+import { saveOfflineRecordMutation } from "@/lib/offline-records";
 type Row={collection:string;record_id:string;data:Record<string,any>;updated_by?:string};
 type Props={orgId:string;userId:string;role:string;branchIds:string[];rows:Row[];onSaved:()=>void;cashier?:string};
 const num=(v:any)=>Number(v||0), money=(v:any)=>new Intl.NumberFormat("en-PK",{style:"currency",currency:"PKR",maximumFractionDigits:0}).format(num(v)), id=()=>crypto.randomUUID().replaceAll("-","").slice(0,13);
@@ -111,13 +112,23 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
   const data={id:customerId,name,phone,address:customerAddress.trim().slice(0,500),email,photoUrl:customerPhoto.trim(),notes:customerNotes.trim().slice(0,2000),active:true,createdAt:(sameCustomerOwner?phoneOwner.createdAt:editingCustomer?.createdAt)||now,updatedAt:now};
   setBusy(true);setMessage("Saving customer profile…");
   try{
+   const saveLocally=async(reason:string)=>{
+    await saveOfflineRecordMutation({orgId,userId,collection:"mberp_customers",recordId:customerId,branchIds:[],data,updatedBy:userId});
+    pendingCustomerId.current=null;
+    setMessage((editingCustomer?"Customer profile updated":"Customer added")+" and saved securely on this device. It will appear in Customer Directory and Ledger now, then synchronise automatically when internet returns. "+reason);
+    beginCustomerEdit();setActiveSection("customers");onSaved();
+   };
+   if(!navigator.onLine){await saveLocally("Offline mode is active.");return;}
    const {error}=await db.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customers",record_id:customerId,branch_ids:[],updated_by:userId,data},{onConflict:"org_id,collection,record_id"});
-   if(error){setMessage("Customer was not confirmed as saved. Your details are kept on this screen. Check your connection and retry; the same record ID will be used to prevent duplicate profiles. "+error.message);return;}
+   if(error){
+    if(!navigator.onLine||/fetch|network|timeout|offline|load failed|connection|request failed|temporarily unavailable/i.test(String(error.message||""))){await saveLocally("The connection was interrupted.");return;}
+    setMessage("Customer was not confirmed as saved. Your details are kept on this screen. "+error.message);return;
+   }
    pendingCustomerId.current=null;
    setMessage(editingCustomer?"Customer profile updated successfully.":"Customer added successfully.");
    beginCustomerEdit();setActiveSection("customers");onSaved();
   }catch(error:any){
-   setMessage("The save could not be confirmed because the connection failed. Your entered details are still on this screen. Retry safely; the same customer record ID will be reused. "+String(error?.message||""));
+   setMessage("Customer could not be saved locally. Keep this screen open and retry; no confirmation was given. "+String(error?.message||""));
   }finally{setBusy(false);}
  }
   async function deleteCustomerProfile(c:any){
