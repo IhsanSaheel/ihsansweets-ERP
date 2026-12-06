@@ -549,7 +549,7 @@ function OutstandingWorkspace({rows}:{rows:RecordRow[]}) {
   const returnApplied=new Map<string,number>();
   for(const r of returns){const id=String(r.saleId||"");if(!id)continue;const applied=r.balanceApplied!==undefined&&r.balanceApplied!==null?amount(r.balanceApplied):r.creditAmount!==undefined&&r.creditAmount!==null?0:Math.max(0,amount(r.amount)-amount(r.refundAmount)-amount(r.cashRefund));returnApplied.set(id,(returnApplied.get(id)||0)+applied);}
   const paymentRows=payments.filter(p=>{const t=String(p.type||"").toLowerCase();return t==="sale_payment"||t==="advance_applied"||(!t&&Boolean(p.saleId));});
-  const invoiceRows=sales.map(s=>{
+  const invoiceRows=sales.map((s:any)=>{
     const id=String(s.id||"");
     const due=invoiceBalance(s,returnApplied.get(id)||0);
     const events=paymentRows.filter(p=>String(p.saleId||"")===id).sort((a,b)=>new Date(a.date||a.paidAt||a.createdAt||0).getTime()-new Date(b.date||b.paidAt||b.createdAt||0).getTime());
