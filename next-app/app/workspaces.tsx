@@ -492,31 +492,74 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
       ||savedCustomers.find((c:any)=>salePhone&&[c.phone,c.whatsapp,c.whatsappNumber,c.mobile].some((v:any)=>normalizeDigits(v)===salePhone))
       ||savedCustomers.find((c:any)=>saleName&&searchText(c.name)===saleName);
     const email=String(profile?.email||profile?.emailAddress||profile?.contactEmail||sale.customerEmail||"").trim();
-    const rowsBrandLogo=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||"/ihsan-sweets-logo.png?v=20261204-png-brand");
     const rawPhone=String(profile?.whatsapp||profile?.whatsappNumber||profile?.phone||profile?.mobile||sale.customerPhone||"").trim();
     let digits=normalizeDigits(rawPhone);
     if(digits.startsWith("00"))digits=digits.slice(2);
     if(digits.startsWith("0"))digits="92"+digits.slice(1);
     else if(digits.length===10&&digits.startsWith("3"))digits="92"+digits;
     const whatsappPhone=digits;
-    if(channel==="whatsapp"&&(!whatsappPhone||whatsappPhone.length<10||whatsappPhone.length>15)){setMessage("A valid WhatsApp number is not saved for this customer. Update the customer's phone/WhatsApp number in their profile.");return;}
+    if(channel==="whatsapp"&&(!whatsappPhone||whatsappPhone.length<10||whatsappPhone.length>15)){setMessage("No valid WhatsApp number is saved on this invoice or customer profile. Update the customer's phone/WhatsApp number, then try again.");return;}
     if(channel==="email"&&!email){setMessage("This customer has no email address saved in their profile.");return;}
     const clean=(v:any)=>String(v??"").normalize("NFKD").replace(/[^\x20-\x7E]/g," ").replace(/\s+/g," ").trim();
-    const money=(v:any)=>"Rs. "+cash(n(v));
-    const itemLines=(Array.isArray(sale.items)?sale.items:[]).flatMap((it:any)=>{
-      const name=clean(it.name||"Item");
+    const money=(v:any)=>"Rs. "+n(v).toLocaleString("en-PK",{minimumFractionDigits:2,maximumFractionDigits:2});
+    const items=(Array.isArray(sale.items)?sale.items:[]);
+    const subtotal=items.reduce((sum:number,it:any)=>sum+n(it.originalUnitSalePrice??it.unitSalePrice??it.price)*n(it.saleQty??it.qty),0);
+    const pageW=595.28,pageH=Math.max(842,430+items.length*27);
+    const commands:string[]=[];
+    const escPdf=(v:any)=>clean(v).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+    const text=(x:number,top:number,size:number,value:any,color="[0.12 0.17 0.25]")=>{commands.push("BT "+color+" rg /F1 "+size+" Tf 1 0 0 1 "+x.toFixed(2)+" "+(pageH-top).toFixed(2)+" Tm ("+escPdf(value)+") Tj ET");};
+    const rect=(x:number,top:number,w:number,h:number,color:string)=>commands.push(color+" rg "+x+" "+(pageH-top-h)+" "+w+" "+h+" re f");
+    const line=(x1:number,top1:number,x2:number,top2:number,color="[0.88 0.90 0.93]",width=0.7)=>commands.push(color+" RG "+width+" w "+x1+" "+(pageH-top1)+" m "+x2+" "+(pageH-top2)+" l S");
+    const navy="[0.09 0.16 0.26]",gold="[0.78 0.64 0.39]",muted="[0.43 0.48 0.56]",white="[1 1 1]";
+    rect(0,0,pageW,120,navy);rect(0,117,pageW,3,gold);
+    text(38,43,19,"IHSAN SWEETS & SUPPLIES",white);text(39,64,8,"GENERAL TRADING  |  WHOLESALE","[0.91 0.81 0.60]");
+    text(39,86,8,"Ihsan Saheel  |  Mob No. 0332-3222125",white);
+    text(420,43,12,"SALES INVOICE","[0.95 0.87 0.70]");text(420,62,8,"OFFICIAL CUSTOMER COPY","[0.86 0.89 0.93]");
+    text(38,151,9,"INVOICE NUMBER",muted);text(38,169,11,sale.invoiceNo||"—");
+    text(300,151,9,"DATE & TIME",muted);text(300,169,10,sale.date?new Date(sale.date).toLocaleString("en-PK",{timeZone:"Asia/Karachi"}):"—");
+    rect(34,188,pageW-68,76,"[0.96 0.97 0.98]");
+    text(48,211,8,"BILL TO",muted);text(48,231,11,sale.customerName||"Walk-in Customer");
+    text(300,211,8,"CUSTOMER CONTACT",muted);text(300,231,10,rawPhone||"—");
+    text(48,250,8,"BRANCH: "+(sale.branchName||"—"),muted);
+    text(300,250,8,"SERVED BY: "+(sale.cashier||"—"),muted);
+    text(38,294,10,"INVOICE ITEMS",navy);
+    rect(34,307,pageW-68,25,navy);
+    text(45,324,8,"#",white);text(69,324,8,"PRODUCT",white);text(330,324,8,"QTY",white);text(385,324,8,"UNIT PRICE",white);text(500,324,8,"AMOUNT",white);
+    let y=350;
+    items.forEach((it:any,index:number)=>{
       const qty=n(it.saleQty??it.qty),unit=clean(it.saleUnit||it.unit||"");
       const rate=n(it.originalUnitSalePrice??it.unitSalePrice??it.price),amount=rate*qty;
-      return [name,qty+" "+unit+" x "+money(rate)+" = "+money(amount)];
+      const label=clean(it.name||"Item");
+      if(index%2===1)rect(34,y-17,pageW-68,26,"[0.97 0.98 0.99]");
+      text(45,y,index+1<10?8:7,String(index+1),muted);
+      text(69,y,8,label.slice(0,48));
+      text(330,y,8,(qty+" "+unit).slice(0,14));
+      text(385,y,8,money(rate));
+      text(500,y,8,money(amount));
+      y+=27;
     });
-    const lines=["IHSAN SWEETS & SUPPLIES","SALES INVOICE","Invoice: "+clean(sale.invoiceNo||"—"),"Date: "+(sale.date?new Date(sale.date).toLocaleString("en-PK",{timeZone:"Asia/Karachi"}):"—"),"Customer: "+clean(sale.customerName||"Walk-in Customer"),"Phone: "+clean(rawPhone||sale.customerPhone||"—"),"Branch: "+clean(sale.branchName||"—"),"--------------------------------",...itemLines,"--------------------------------","Bill discount: "+money(sale.billDiscount||0),"Loyalty discount: "+money(sale.loyaltyDiscount||0),"Total: "+money(sale.total),"Paid: "+money(sale.paid),"Balance due: "+money(sale.balance),"Payment: "+clean(sale.paymentMethod||"—"),"","Thank you for your business!"];
-    const escapePdf=(value:string)=>value.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
-    const wrapped:string[]=[];
-    for(const line of lines){if(!line){wrapped.push("");continue;}let rest=line;while(rest.length>42){let cut=rest.lastIndexOf(" ",42);if(cut<1)cut=42;wrapped.push(rest.slice(0,cut));rest=rest.slice(cut).trim();}wrapped.push(rest);}
-    const pageW=226.77,pageH=Math.max(360,wrapped.length*12+48);
-    let stream="BT /F1 8 Tf 10 "+(pageH-24)+" Td 12 TL ";
-    wrapped.forEach((line,i)=>{if(i)stream+="T* ";stream+="("+escapePdf(line)+") Tj ";});
-    stream+="ET";
+    y+=12;line(34,y,pageW-34,y,gold,1.2);y+=23;
+    const totals:[string,any][]=[
+      ["Subtotal",sale.originalSubtotal??sale.subtotal??subtotal],
+      ...(n(sale.billDiscount)>0?[["Bill discount",-n(sale.billDiscount)] as [string,any]]:[]),
+      ...(n(sale.loyaltyDiscount)>0?[["Loyalty discount",-n(sale.loyaltyDiscount)] as [string,any]]:[]),
+      ["TOTAL BILL",sale.total],["Amount received",sale.cashReceived??sale.paid],
+      ...(n(sale.advanceUsed)>0?[["Customer advance applied",sale.advanceUsed] as [string,any]]:[]),
+      ["Paid / applied",sale.paid],["BALANCE DUE",sale.balance]
+    ];
+    const totalsX=pageW-245;
+    totals.forEach(([label,value])=>{
+      const isTotal=label==="TOTAL BILL",isBalance=label==="BALANCE DUE";
+      if(isTotal||isBalance){rect(totalsX-8,y-15,211,25,navy);text(totalsX,y+2,9,label,white);text(totalsX+120,y+2,9,money(value),white);}
+      else {text(totalsX,y,8,label,muted);text(totalsX+120,y,8,money(value));}
+      y+=isTotal||isBalance?31:19;
+    });
+    y+=18;
+    if(sale.note){text(38,y,8,"NOTE",muted);y+=17;text(38,y,9,clean(sale.note).slice(0,95));y+=18;}
+    text(38,y+8,10,"Thank you for your business!",navy);
+    text(38,y+26,7,"IHSAN SWEETS & SUPPLIES  |  QUALITY & TRUST","[0.55 0.43 0.24]");
+    text(38,pageH-24,7,"This invoice was generated electronically. All amounts are in PKR.",muted);
+    const stream=commands.join("\n");
     const streamBytes=new TextEncoder().encode(stream);
     const objects:string[]=[
       "<< /Type /Catalog /Pages 2 0 R >>",
@@ -535,34 +578,28 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     const fileName="Ihsan-Sweets-Invoice-"+clean(sale.invoiceNo||"receipt").replace(/\s+/g,"-")+".pdf";
     const file=new File([pdfBytes],fileName,{type:"application/pdf"});
     const shareText="Ihsan Sweets & Supplies invoice "+String(sale.invoiceNo||"");
-    if(channel==="share"){
-      if(typeof navigator!=="undefined"&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:shareText,text:shareText}).then(()=>setMessage("Receipt PDF shared.")).catch((err:any)=>{if(err?.name!=="AbortError")setMessage("Could not open the share sheet. Please try again.");});return;}
-      const downloadUrl=URL.createObjectURL(file),anchor=document.createElement("a");anchor.href=downloadUrl;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),120000);setMessage("Receipt PDF downloaded. Native file sharing is not supported by this browser.");return;
-    }
+    const chatText="Hello "+clean(sale.customerName||"")+", please find your invoice "+clean(sale.invoiceNo||"")+" from Ihsan Sweets & Supplies.";
+    const downloadPdf=()=>{
+      const url=URL.createObjectURL(file),anchor=document.createElement("a");anchor.href=url;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();window.setTimeout(()=>URL.revokeObjectURL(url),120000);
+    };
     if(channel==="whatsapp"){
-      const chatText=lines.join("\\n");
-      // Share the PDF and invoice message together through Android's native share sheet.
+      // WhatsApp's click-to-chat URL can target the saved customer number, but it cannot attach a local PDF.
+      // Download the branded PDF first, then open the exact customer's chat with a prepared message.
+      downloadPdf();
+      setMessage("Branded invoice PDF downloaded. Opening WhatsApp chat for "+(sale.customerName||"the saved customer")+". Attach the downloaded PDF in that chat before sending.");
+      const whatsappUrl="https://wa.me/"+whatsappPhone+"?text="+encodeURIComponent(chatText);
+      window.setTimeout(()=>{window.location.href=whatsappUrl;},450);
+      return;
+    }
+    if(channel==="share"){
       if(typeof navigator!=="undefined"&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],title:shareText,text:chatText}).then(()=>setMessage("Invoice PDF shared. Choose the customer's WhatsApp chat and press Send.")).catch((err:any)=>{if(err?.name!=="AbortError")setMessage("Could not share the invoice PDF. Please try again.");});
-        return;
+        navigator.share({files:[file],title:shareText,text:shareText}).then(()=>setMessage("Branded invoice PDF shared.")).catch((err:any)=>{if(err?.name!=="AbortError")setMessage("Could not open the share menu. Please try again.");});return;
       }
-      const downloadUrl=URL.createObjectURL(file),anchor=document.createElement("a");
-      anchor.href=downloadUrl;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();
-      window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),120000);
-      const whatsappUrl="https://wa.me/"+whatsappPhone+"?text="+encodeURIComponent("Hello, please find invoice "+String(sale.invoiceNo||"")+" from Ihsan Sweets & Supplies.");
-      setMessage("Invoice PDF downloaded. Opening the customer's WhatsApp chat; attach the downloaded PDF before sending.");
-      window.setTimeout(()=>{window.location.href=whatsappUrl;},350);
-      return;
+      downloadPdf();setMessage("Branded invoice PDF downloaded. Native file sharing is not supported by this browser.");return;
     }
-    if(typeof navigator!=="undefined"&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:shareText,text:shareText}).catch((err:any)=>{if(err?.name!=="AbortError")setMessage("Could not open the share menu. Please try again.");});
-      return;
-    }
-    const downloadUrl=URL.createObjectURL(file);
-    const anchor=document.createElement("a");anchor.href=downloadUrl;anchor.download=fileName;document.body.appendChild(anchor);anchor.click();anchor.remove();
-    window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),120000);
-    window.location.href="mailto:"+encodeURIComponent(email)+"?subject="+encodeURIComponent(shareText);
-    setMessage("Invoice PDF downloaded. Attach it to the email before sending.");
+    downloadPdf();
+    window.location.href="mailto:"+encodeURIComponent(email)+"?subject="+encodeURIComponent(shareText)+"&body="+encodeURIComponent("Please find your invoice from Ihsan Sweets & Supplies.");
+    setMessage("Branded invoice PDF downloaded. Attach it to the email before sending.");
   }
 
   function beginEditSale(sale:Product) {
