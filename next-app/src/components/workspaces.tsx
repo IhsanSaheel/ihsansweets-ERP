@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { listPendingSales, removePendingSale, savePendingSale, updatePendingSale, type PendingSale } from "@/lib/offline-sales";
 import { getSupabase } from "@/lib/supabase";
 
-type Row = { collection: string; record_id: string; data: Record<string, any> };
+type Row = { collection: string; record_id: string; branch_ids?: string[]; data: Record<string, any> };
 type Product = Record<string, any>;
 type Props = { orgId: string; userId: string; cashier?: string; role: string; branchIds: string[]; rows: Row[]; onSaved: () => void };
 type POSProps = Props & { initialTab?: "new" | "history" };
