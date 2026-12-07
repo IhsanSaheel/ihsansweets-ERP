@@ -85,7 +85,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
   const syncLock = useRef(false);
   const onSavedRef = useRef(onSaved);
   const [tab, setTab] = useState<"new" | "history" | "orders" | "quotes">(initialTab);
-  const openOrders=rows.filter(r=>r.collection==="mberp_open_orders"||r.collection==="mberp_orders").map(r=>({...r.data,reference:r.data.reference||r.data.number||r.data.id,customerName:r.data.customerName||r.data.customer||"Walk-in Customer",customerPhone:r.data.customerPhone||r.data.phone||"",branchId:r.data.branchId||r.branch_ids?.[0]||"",_sourceCollection:r.collection})).filter(x=>!["converted","cancelled"].includes(String(x.status||"").toLowerCase()));
+  const openOrders=rows.filter(r=>r.collection==="mberp_open_orders"||r.collection==="mberp_orders").map(r=>({...r.data,reference:r.data.reference||r.data.number||r.data.id,customerName:r.data.customerName||r.data.customer||"Walk-in Customer",customerPhone:r.data.customerPhone||r.data.phone||"",branchId:r.data.branchId||r.branch_ids?.[0]||"",_sourceCollection:r.collection})).filter((x:any)=>!["converted","cancelled"].includes(String(x.status||"").toLowerCase()));
   const quotations=rows.filter(r=>r.collection==="mberp_quotations").map(r=>r.data).filter(x=>x.status!=="converted"&&x.status!=="cancelled");
   const [draftBusy,setDraftBusy]=useState(false);
   const [draftTitle,setDraftTitle]=useState("");
