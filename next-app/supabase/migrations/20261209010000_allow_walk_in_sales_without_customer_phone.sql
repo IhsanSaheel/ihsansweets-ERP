@@ -18,9 +18,10 @@ BEGIN
   IF v_definition IS NULL THEN
     RAISE EXCEPTION 'Expected public.etihad_create_sale function was not found';
   END IF;
-  IF strpos(v_definition,v_old)=0 THEN
-    RAISE EXCEPTION 'Expected customer-phone validation block was not found; migration stopped safely';
+  IF strpos(v_definition,v_old)>0 THEN
+    EXECUTE replace(v_definition,v_old,v_new);
+  ELSIF strpos(v_definition,'A phone number is required for a named customer')>0 THEN
+    RAISE EXCEPTION 'Unexpected customer phone validation remains; migration stopped safely';
   END IF;
-  EXECUTE replace(v_definition,v_old,v_new);
 END
 $migration$;
