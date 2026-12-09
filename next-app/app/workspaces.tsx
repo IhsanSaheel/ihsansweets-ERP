@@ -409,7 +409,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
       try {
         const items = await refreshQueue();
         for (const item of items) {
-          if (!active || item.status === "failed") continue;
+          if (!active) continue; // Retry previously failed invoices after sync fixes; keep them queued until cloud confirms success.
           const originalArgs = item.rpcArgs as Record<string, any>;
           const originalSale = (originalArgs?.p_sale || item.sale || {}) as Record<string, any>;
           const enteredName = String(originalSale.customerName || "").trim();
