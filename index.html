@@ -501,6 +501,26 @@ input:focus,select:focus{border-color:#D4AF37!important;box-shadow:0 0 0 3px #D4
 footer{color:#766b55!important}
 @media(max-width:760px){#etihadMainNav{background:#000000!important}nav#etihadMainNav{border-right:1px solid #936511!important}}
 </style>
+
+<style id="etihad-original-erp-workspace-restore">
+/* Restore the established ERP workspace: compact dashboard + slide-out module sidebar. */
+#etihadMobileBar,#etihadMobileMore{display:none!important}
+#dashboard>.et-dashboard-welcome{display:none!important}
+@media(max-width:760px){
+  body{padding-bottom:0!important}
+  body>nav#etihadMainNav{
+    display:flex!important;position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+    width:min(280px,84vw)!important;height:100dvh!important;z-index:1200!important;
+    flex-direction:column!important;align-items:stretch!important;overflow-y:auto!important;
+    background:#102a43!important;transform:translateX(-105%)!important;
+    transition:transform .22s ease!important;box-shadow:8px 0 30px #0004!important;
+  }
+  body.et-sidebar-open #etihadMainNav{transform:translateX(0)!important}
+  #etihadMobileBar,#etihadMobileMore{display:none!important}
+  main{width:100%!important;max-width:none!important;margin:0!important;padding:16px 12px 28px!important}
+  header{padding-left:65px!important;min-height:66px!important}
+}
+</style>
 </head>
 <body>
 <style>
@@ -626,7 +646,7 @@ footer{color:#766b55!important}
 </script>
 <header>
 <div><h2>Etihad Prime Supplies</h2><small>Retail & Wholesale Management System</small></div>
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a href="demo.html" style="display:inline-block;padding:9px 13px;border:1px solid #d5a83b;border-radius:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:700">Demo Mode</a><div id="today"></div></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div id="today"></div></div>
 </header>
 
 <button id="etihadMenuToggle" class="et-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -660,17 +680,6 @@ footer{color:#766b55!important}
 
 <section id="dashboard" class="page">
 <h3>Business Dashboard</h3>
-<div class="et-dashboard-welcome">
-  <div class="et-dashboard-welcome-copy"><span class="et-dashboard-eyebrow">ETIHAD PRIME SUPPLIES • BUSINESS OVERVIEW</span><h4>Your business, at a glance</h4><p>Monitor sales, stock, cash flow and daily activity from one place.</p></div>
-  <div class="et-dashboard-shortcuts" aria-label="Dashboard quick navigation">
-    <button type="button" onclick="document.getElementById('etihadNewSaleButton')?.click()">＋ New Sale</button>
-    <button type="button" onclick="document.querySelector('#etihadMainNav button[data-tab=\'products\']')?.click()">＋ Inventory</button>
-    <button type="button" onclick="document.querySelector('#etihadMainNav button[data-tab=\'customers\']')?.click()">Customers</button>
-    <button type="button" onclick="document.querySelector('#etihadMainNav button[data-tab=\'expenses\']')?.click()">Expenses</button>
-    <button type="button" onclick="document.querySelector('#etihadMainNav button[data-tab=\'reports\']')?.click()">Reports</button>
-  </div>
-</div>
-
 <div class="panel" style="padding:10px 14px;margin-bottom:12px">
   <p id="dashboardLastSync" style="margin:0;color:#16845b;font-size:13px;font-weight:600">
     Last cloud sync: Not yet synced
