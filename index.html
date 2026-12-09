@@ -194,23 +194,7 @@ body.etihad-blackgold .panel,body.etihad-blackgold .card{background:var(--surfac
 @media(prefers-reduced-motion:reduce){.etihad-theme-choice,.btn,button{transition:none!important}}
 </style>
 
-<style id="etihad-dashboard-experience-v3">
-#dashboard>.et-dashboard-welcome{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:23px 25px;margin:0 0 16px;border:1px solid #dfd0aa;border-radius:19px;background:radial-gradient(ellipse at 90% 0%,rgba(225,190,111,.22),transparent 42%),linear-gradient(115deg,#111d2c,#20364d 72%,#4b3a20);color:#fff;box-shadow:0 12px 28px rgba(16,29,49,.11)}
-#dashboard .et-dashboard-welcome-copy{min-width:220px;flex:1}
-#dashboard .et-dashboard-eyebrow{font-size:10px;font-weight:850;letter-spacing:.13em;color:#e5c77f}
-#dashboard .et-dashboard-welcome h4{margin:7px 0 5px;font-size:clamp(19px,2.2vw,25px);letter-spacing:-.035em;color:#fff}
-#dashboard .et-dashboard-welcome p{margin:0;color:#cbd5e1;font-size:13px}
-#dashboard .et-dashboard-shortcuts{display:flex;gap:8px;flex-wrap:wrap}
-#dashboard .et-dashboard-shortcuts button{min-height:39px;padding:9px 13px;border:1px solid rgba(235,211,158,.42);border-radius:10px;background:rgba(255,255,255,.09);color:#fff;font-weight:750;font-size:12px}
-#dashboard .et-dashboard-shortcuts button:first-child{background:linear-gradient(135deg,#d5b36a,#f0d99e);color:#172033;border-color:#e7cc8d}
-#dashboard .et-dashboard-shortcuts button:hover{filter:brightness(1.1);transform:translateY(-1px)}
-#dashboard #dashboardLastSync{font-size:12px!important}
-#dashboard .cards .card{transition:transform .18s,box-shadow .18s}
-#dashboard .cards .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,42,67,.1)}
-#dashboard>.panel>h3{font-size:15px;letter-spacing:-.01em}
-@media(max-width:600px){#dashboard>.et-dashboard-welcome{padding:18px 16px;gap:15px;border-radius:15px}#dashboard .et-dashboard-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}#dashboard .et-dashboard-shortcuts button{width:100%;padding:10px 7px}#dashboard .et-dashboard-shortcuts button:first-child{grid-column:1/-1}}
-body.etihad-dark #dashboard .et-dashboard-welcome,body.etihad-blackgold #dashboard .et-dashboard-welcome{border-color:#594a2d}
-</style>
+
 <style id="etihad-sales-records-dashboard-v2">
 #sales .et-sales-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 #sales .et-sales-action-buttons{display:flex;gap:8px;flex-wrap:wrap}
@@ -502,25 +486,7 @@ footer{color:#766b55!important}
 @media(max-width:760px){#etihadMainNav{background:#000000!important}nav#etihadMainNav{border-right:1px solid #936511!important}}
 </style>
 
-<style id="etihad-original-erp-workspace-restore">
-/* Restore the established ERP workspace: compact dashboard + slide-out module sidebar. */
-#etihadMobileBar,#etihadMobileMore{display:none!important}
-#dashboard>.et-dashboard-welcome{display:none!important}
-@media(max-width:760px){
-  body{padding-bottom:0!important}
-  body>nav#etihadMainNav{
-    display:flex!important;position:fixed!important;left:0!important;top:0!important;bottom:0!important;
-    width:min(280px,84vw)!important;height:100dvh!important;z-index:1200!important;
-    flex-direction:column!important;align-items:stretch!important;overflow-y:auto!important;
-    background:#102a43!important;transform:translateX(-105%)!important;
-    transition:transform .22s ease!important;box-shadow:8px 0 30px #0004!important;
-  }
-  body.et-sidebar-open #etihadMainNav{transform:translateX(0)!important}
-  #etihadMobileBar,#etihadMobileMore{display:none!important}
-  main{width:100%!important;max-width:none!important;margin:0!important;padding:16px 12px 28px!important}
-  header{padding-left:65px!important;min-height:66px!important}
-}
-</style>
+
 </head>
 <body>
 <style>
@@ -6892,7 +6858,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
 /* Correct selectors for the real Etihad Prime Supplies markup: header, nav, main, .page */
 @media screen and (max-width:700px){
  html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
- body{font-size:14px;line-height:1.45;padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ body{font-size:14px;line-height:1.45;padding-bottom:0!important}
  header{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:11px 12px!important;min-height:62px}
  header>div:first-child{flex:1 1 150px!important;min-width:0}
  header h2{font-size:18px!important;line-height:1.2}
@@ -6900,22 +6866,6 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
  header>div:nth-child(2){gap:6px!important;justify-content:flex-end!important}
  header a{padding:7px 9px!important;font-size:11px!important}
  #today{font-size:11px!important}
- body>nav,nav:not(.tabs):not(.tab-nav){
-  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
-  z-index:999990!important;width:100%!important;min-height:64px!important;
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  align-items:center!important;gap:5px!important;margin:0!important;
-  padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;
-  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
-  background:#fff!important;border-top:1px solid #d9e0e9!important;
-  box-shadow:0 -5px 20px rgba(15,23,42,.13)!important;
-  -webkit-overflow-scrolling:touch
- }
- body>nav button,nav:not(.tabs):not(.tab-nav) button{
-  flex:0 0 auto!important;min-width:78px!important;min-height:44px!important;
-  padding:8px 10px!important;margin:0!important;border-radius:10px!important;
-  font-size:10px!important;line-height:1.2!important
- }
  main{width:100%!important;max-width:none!important;margin:0!important;padding:13px 10px 22px!important;min-width:0!important}
  main>.page{width:100%!important;max-width:100%!important;min-width:0!important}
  main>.page>h3{font-size:20px!important;margin:3px 0 13px!important}
@@ -6944,101 +6894,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
  main{padding-left:8px!important;padding-right:8px!important}
 }
 </style>
-<style id="etihad-mobile-native-shell-v3">
-#etihadMobileBar,#etihadMobileMore{display:none}
-@media (max-width:760px){
- html,body{width:100%;max-width:100%;overflow-x:hidden}
- body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
- body>nav#etihadMainNav{display:none!important}
- header{position:relative!important;top:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:8px!important;padding:10px 12px!important;min-height:58px}
- header>div:first-child{min-width:0!important;flex:1 1 auto!important}
- header h2{font-size:17px!important;line-height:1.2!important;margin:0!important}
- header small{font-size:9px!important}
- header>div:nth-child(2){flex:0 0 auto!important;gap:5px!important}
- header a{font-size:10px!important;padding:7px 8px!important;white-space:nowrap}
- #today{font-size:10px!important;white-space:nowrap}
- main{width:100%!important;max-width:none!important;margin:0!important;padding:12px 10px 20px!important}
- main>.page{width:100%!important;min-width:0!important}
- main>.page>h3{font-size:20px!important;margin:2px 0 13px!important}
- .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
- .card,.panel{min-width:0!important;padding:12px!important;margin-bottom:10px!important;border-radius:13px!important}
- .card strong{font-size:18px!important;overflow-wrap:anywhere}
- .grid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
- input,select,textarea{min-width:0!important;max-width:100%!important;width:100%!important;min-height:44px!important;font-size:16px!important}
- .table-wrap{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
- .table-wrap table{min-width:620px}
- #pos .pos-pro-layout{display:flex!important;flex-direction:column!important;gap:10px!important}
- #pos .pos-pro-main,#pos .pos-pro-side{width:100%!important;min-width:0!important;max-height:none!important;position:static!important}
- #pos .pos-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #etihadMobileBar{position:fixed!important;z-index:2147483000!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding:6px 5px calc(6px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.98)!important;border-top:1px solid #dce3ec!important;box-shadow:0 -5px 22px rgba(15,23,42,.13)!important;backdrop-filter:blur(16px)!important}
- #etihadMobileBar button{display:flex!important;min-width:0!important;min-height:49px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:4px 2px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#65758a!important;font-size:9px!important;font-weight:750!important;line-height:1.1!important;box-shadow:none!important}
- #etihadMobileBar button .et-mob-icon{font-size:19px!important;line-height:1.1!important}
- #etihadMobileBar button.active{background:#f5edda!important;color:#795a22!important}
- #etihadMobileMore{position:fixed!important;z-index:2147483001!important;inset:auto 10px calc(68px + env(safe-area-inset-bottom)) 10px!important;max-height:min(65vh,520px)!important;overflow:auto!important;padding:13px!important;border:1px solid #e0e5ec!important;border-radius:18px!important;background:#fff!important;box-shadow:0 14px 45px rgba(15,23,42,.24)!important;display:none}
- #etihadMobileMore.open{display:block!important}
- #etihadMobileMore h3{margin:2px 4px 10px!important;font-size:14px!important;color:#102a43!important}
- #etihadMobileMore .et-more-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- #etihadMobileMore button{min-height:44px!important;padding:10px!important;border:1px solid #e4e8ee!important;border-radius:11px!important;background:#f8fafc!important;color:#26384d!important;text-align:left!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important}
- #etihadNetworkStatus{bottom:calc(82px + env(safe-area-inset-bottom))!important}
-}
-@media(max-width:380px){header h2{font-size:15px!important}header small{display:none!important}main{padding-left:8px!important;padding-right:8px!important}}
-</style>
-<script id="etihad-mobile-navigation-v3">
-(function(){
- 'use strict';
- if(window.__etihadMobileNavigationV3)return;
- window.__etihadMobileNavigationV3=true;
- function build(){
-  const nav=document.querySelector('nav#etihadMainNav')||document.querySelector('body>nav');
-  if(!nav||document.getElementById('etihadMobileBar'))return;
-  const primary=[
-   {tab:'dashboard',label:'Home',icon:'⌂'},
-   {tab:'sales',label:'Sales',icon:'▣'},
-   {tab:'products',label:'Stock',icon:'▤'},
-   {tab:'customers',label:'Customers',icon:'♙'}
-  ];
-  const bar=document.createElement('div');bar.id='etihadMobileBar';bar.setAttribute('aria-label','Main mobile navigation');
-  const more=document.createElement('button');more.type='button';more.innerHTML='<span class="et-mob-icon">☰</span><span>More</span>';more.setAttribute('aria-expanded','false');
-  function activate(tab){
-   const target=[...nav.querySelectorAll('button[data-tab]')].find(b=>b.dataset.tab===tab);
-   if(target)target.click();
-   const isPrimary=primary.some(x=>x.tab===tab);
-   bar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mobileTab===tab||(!isPrimary&&b===more)));
-   document.getElementById('etihadMobileMore')?.classList.remove('open');
-   more.setAttribute('aria-expanded','false');
-  }
-  primary.forEach(item=>{
-   const b=document.createElement('button');b.type='button';b.dataset.mobileTab=item.tab;b.innerHTML='<span class="et-mob-icon">'+item.icon+'</span><span>'+item.label+'</span>';
-   b.addEventListener('click',()=>activate(item.tab));bar.appendChild(b);
-  });
-  more.addEventListener('click',()=>{
-   const sheet=document.getElementById('etihadMobileMore');if(!sheet)return;
-   sheet.classList.toggle('open');more.setAttribute('aria-expanded',String(sheet.classList.contains('open')));
-  });
-  bar.appendChild(more);
-  const sheet=document.createElement('section');sheet.id='etihadMobileMore';sheet.setAttribute('aria-label','More sections');
-  sheet.innerHTML='<h3>All business sections</h3><div class="et-more-grid"></div>';
-  const grid=sheet.querySelector('.et-more-grid');
-  [...nav.querySelectorAll('button[data-tab]')].forEach(source=>{
-   const tab=source.dataset.tab;if(primary.some(x=>x.tab===tab))return;
-   const b=document.createElement('button');b.type='button';b.textContent=source.textContent.trim();
-   b.addEventListener('click',()=>activate(tab));grid.appendChild(b);
-  });
-  const theme=nav.querySelector('.etihad-theme-tools');
-  if(theme){const themeButton=document.createElement('button');themeButton.type='button';themeButton.textContent='Appearance & themes';themeButton.addEventListener('click',()=>{activate('backup');setTimeout(()=>document.getElementById('etihadAppearanceSettings')?.scrollIntoView({behavior:'smooth',block:'start'}),100)});grid.appendChild(themeButton);}
-  document.body.appendChild(sheet);document.body.appendChild(bar);
-  document.addEventListener('click',e=>{if(!sheet.contains(e.target)&&!bar.contains(e.target)){sheet.classList.remove('open');more.setAttribute('aria-expanded','false')}});
-  nav.addEventListener('click',e=>{const source=e.target.closest('button[data-tab]');if(source){bar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mobileTab===source.dataset.tab));}});
-  const active=nav.querySelector('button.active[data-tab]')||nav.querySelector('button[data-tab="dashboard"]');
-  if(active){
-   const primaryActive=bar.querySelector('[data-mobile-tab="'+active.dataset.tab+'"]');
-   if(primaryActive)primaryActive.classList.add('active');else more.classList.add('active');
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
- window.addEventListener('resize',build);
-})();
-</script>
+
 
 <style id="etihad-navigation-menu-cleanup-style-v1">
 #etihadMainNav{position:relative;overflow:visible}
@@ -8121,8 +7977,7 @@ body.etihad-blackgold input,body.etihad-blackgold select,body.etihad-blackgold t
 <style id="etihad-phone-first-layout-v1">
 @media(max-width:760px){
  html,body{width:100%;max-width:100%;overflow-x:hidden}
- body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
- body>nav#etihadMainNav{display:none!important}
+ body{padding-bottom:0!important}
  header{min-height:60px!important;padding:9px 10px 9px 58px!important;gap:7px!important;flex-wrap:nowrap!important}
  header h2{font-size:16px!important;line-height:1.2!important}
  header small{font-size:9px!important}
@@ -8158,7 +8013,6 @@ body.etihad-blackgold input,body.etihad-blackgold select,body.etihad-blackgold t
  .et-sales-tabs button{flex:0 0 auto!important;white-space:nowrap!important}
  .et-workflow-actions,.et-sales-action-buttons{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
  .et-workflow-actions button,.et-sales-action-buttons button{width:100%!important;margin:0!important}
- #etihadMobileBar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
  #etihadNetworkStatus{bottom:calc(84px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 24px)!important}
 }
 @media(max-width:380px){
@@ -8669,5 +8523,27 @@ body.etihad-blackgold input,body.etihad-blackgold select,body.etihad-blackgold t
 })();
 </script>
 
+
+<style id="etihad-nex-sidebar-recovery-v1">
+/* Recover the original Nex-style ERP workspace navigation without reverting business features. */
+:root{--et-sidebar-width:248px;--et-sidebar-bg:#102a43;--et-sidebar-muted:#9fb3c8;--et-sidebar-active:#1d4f78}
+#etihadMobileBar,#etihadMobileMore{display:none!important}
+@media(min-width:761px){
+  #etihadMainNav{position:fixed!important;left:0!important;top:72px!important;bottom:0!important;width:var(--et-sidebar-width)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:15px 12px 14px!important;background:var(--et-sidebar-bg)!important;border:0!important;border-right:1px solid #0b2238!important;border-radius:0!important;box-shadow:3px 0 14px #0b22381a!important}
+  main{width:calc(100% - var(--et-sidebar-width))!important;max-width:none!important;margin:0 0 0 var(--et-sidebar-width)!important;padding:22px 26px!important;min-height:calc(100vh - 72px)!important}
+  .et-menu-toggle{display:none!important}
+}
+@media(max-width:760px){
+  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+  body{padding-bottom:0!important}
+  header{position:relative!important;top:auto!important;min-height:66px!important;padding:10px 12px 10px 65px!important;gap:8px!important}
+  header h2{font-size:18px!important;line-height:1.2!important}
+  #etihadMainNav{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:min(280px,84vw)!important;height:100dvh!important;z-index:2147482000!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;padding:18px 12px 14px!important;background:#102a43!important;border:0!important;border-right:1px solid #0b2238!important;border-radius:0!important;box-shadow:8px 0 30px #0004!important;transform:translateX(-105%)!important;transition:transform .22s ease!important}
+  body.et-sidebar-open #etihadMainNav{transform:translateX(0)!important}
+  .et-menu-toggle{display:block!important;position:fixed!important;z-index:2147483000!important;top:13px!important;left:14px!important;width:40px!important;height:40px!important}
+  body.et-sidebar-open .et-sidebar-backdrop{display:block!important;position:fixed!important;inset:0!important;background:#0b1725a6!important;z-index:2147481000!important}
+  main{width:100%!important;max-width:none!important;margin:0!important;padding:16px 12px 28px!important;min-height:calc(100vh - 66px)!important}
+}
+</style>
 </body>
 </html>
