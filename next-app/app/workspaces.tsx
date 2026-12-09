@@ -410,7 +410,22 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
         const items = await refreshQueue();
         for (const item of items) {
           if (!active || item.status === "failed") continue;
-          const { data, error } = await supabase.rpc("etihad_create_sale", item.rpcArgs);
+          const originalArgs = item.rpcArgs as Record<string, any>;
+          const originalSale = (originalArgs?.p_sale || item.sale || {}) as Record<string, any>;
+          const enteredName = String(originalSale.customerName || "").trim();
+          const enteredPhone = String(originalSale.customerPhone || "").trim();
+          const phoneDigits = enteredPhone.replace(/\D/g, "");
+          const isNamedCustomer = enteredName.length >= 2 && !["walk-in customer", "walk in customer"].includes(enteredName.toLowerCase());
+          const hasValidPhone = phoneDigits.length >= 7 && phoneDigits.length <= 15;
+          // Ordinary offline invoices must not be blocked by incomplete optional customer details.
+          // Preserve a supplied name; only attach a phone when it is valid and belongs to a named customer.
+          const saleForSync = {
+            ...originalSale,
+            customerName: isNamedCustomer ? enteredName : "Walk-in Customer",
+            customerPhone: isNamedCustomer && hasValidPhone ? enteredPhone : ""
+          };
+          const syncArgs = { ...originalArgs, p_sale: saleForSync };
+          const { data, error } = await supabase.rpc("etihad_create_sale", syncArgs);
           if (error || !data?.success) {
             const detail = error?.message || "The server could not confirm this sale.";
             const transient = !error?.code && /fetch|network|timeout|offline|load failed|connection|request failed|temporarily unavailable/i.test(detail);
