@@ -268,8 +268,8 @@ body.etihad-auth-ready .et-menu-toggle{
 #etihadCloudPanel[style*="display: none"]{display:none!important}
 #etihadCloudPanel::before{
   content:"BUSINESS MANAGEMENT, REIMAGINED\A\A ONE CLEAR VIEW.\A EVERY BUSINESS MOVE.\A\A A connected workspace for sales, inventory, customers and your team.";
-  white-space:pre-line;grid-column:1;grid-row:1 / span 5;align-self:stretch;
-  width:100%;box-sizing:border-box;display:flex;align-items:center;
+  white-space:pre-line;position:absolute;left:0;top:0;bottom:0;width:54%;
+  box-sizing:border-box;display:flex;align-items:center;
   padding:clamp(34px,7vw,105px);
   background:radial-gradient(ellipse at 72% 48%,#493a1e 0,#211d14 47%,#11100d 100%);
   border-right:1px solid rgba(216,181,106,.4);color:#fff;
@@ -283,7 +283,7 @@ body.etihad-auth-ready .et-menu-toggle{
 }
 #etihadCloudPanel>*{
   grid-column:2;width:min(390px,calc(100% - 56px));max-width:390px;
-  justify-self:center;box-sizing:border-box;margin:0!important;
+  justify-self:center;box-sizing:border-box;margin:0!important;position:relative;z-index:1;
 }
 #etihadCloudPanel>h3{
   grid-row:1;color:#171612!important;background:transparent!important;
