@@ -17,6 +17,8 @@ export function PWARegister() {
       "ihsan-sweets-supplies.vercel.app",
       "ihsan-sweets-supplies-saheel5.vercel.app",
       "ihsan-sweets-supplies-l39nv2zxq-saheel5.vercel.app",
+      "retail-wholesale-erp.vercel.app",
+      "retail-wholesale-erp-saheel5.vercel.app",
       "etihad-traders-saheel5.vercel.app",
       "etihad-traders-rho.vercel.app",
       "etihadsweets.app",
@@ -46,7 +48,7 @@ export function PWARegister() {
     window.addEventListener("appinstalled",onInstalled);
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.addEventListener("controllerchange",onControllerChange);
-      navigator.serviceWorker.register("/sw.js?release=20261203-2",{updateViaCache:"none"}).then(registration => {
+      navigator.serviceWorker.register("/sw.js?release=20261209-1",{updateViaCache:"none"}).then(registration => {
         const activateWaitingWorker = () => {
           if (registration.waiting && navigator.serviceWorker.controller) registration.waiting.postMessage({type:"SKIP_WAITING"});
         };
