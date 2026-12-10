@@ -31,7 +31,7 @@ body.etihad-auth-ready header #etihadHeaderLogo{
   object-fit:contain!important;object-position:left center!important;
 }
 body.etihad-auth-ready #etihadMainNav{
-  --et-sidebar-width:254px!important;
+  --et-sidebar-width:254px!important;width:254px!important;
   background:linear-gradient(180deg,#1b1914 0%,#11100c 100%)!important;
   border-right:1px solid rgba(199,163,93,.24)!important;
   box-shadow:4px 0 22px rgba(25,22,15,.08)!important;
