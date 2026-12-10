@@ -491,7 +491,7 @@ footer{color:#766b55!important}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ihsan-reference-theme.css?v=6">
+<link rel="stylesheet" href="ihsan-reference-theme.css?v=7">
 </head>
 <body>
 <style>
@@ -1711,16 +1711,24 @@ function printInvoice(sid){
  document.getElementById('etihadDesktopMoreButton')?.remove();
  const themeTools=nav.querySelector('.etihad-theme-tools');
  const buttons=[...nav.querySelectorAll('button[data-tab]')];
- const unique=[];
- const seen=new Set();
+ const byTab=new Map();
  buttons.forEach(button=>{
   const tab=String(button.dataset.tab||'');
-  if(!tab||seen.has(tab)){button.remove();return;}
-  seen.add(tab);
-  button.hidden=false;
-  button.removeAttribute('aria-hidden');
-  button.removeAttribute('data-etihad-secondary');
-  unique.push(button);
+  if(!tab)return;
+  if(!byTab.has(tab))byTab.set(tab,[]);
+  byTab.get(tab).push(button);
+ });
+ const unique=[];
+ byTab.forEach((items,tab)=>{
+  // Sales History and Employees & Payroll receive their final workflow
+  // handlers from later module initializers; keep those live source buttons.
+  const preferred=new Set(['sales','employees']);
+  const keep=preferred.has(tab)?items[items.length-1]:items[0];
+  items.forEach(button=>{if(button!==keep)button.remove();});
+  keep.hidden=false;
+  keep.removeAttribute('aria-hidden');
+  keep.removeAttribute('data-etihad-secondary');
+  unique.push(keep);
  });
  const labels={
   dashboard:['WORKSPACE','Dashboard','▦'],
