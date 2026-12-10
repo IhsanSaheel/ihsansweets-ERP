@@ -222,7 +222,7 @@ body.etihad-auth-ready .et-menu-toggle{
     min-height:calc(100vh - 66px)!important;
   }
 }
-@media(max-width:760px){
+@media(max-width:900px){
   body.etihad-auth-ready header:not(.invoice-head){min-height:66px!important;padding:10px 12px 10px 65px!important}
   body.etihad-auth-ready header #etihadHeaderLogo{
     width:62px!important;min-width:62px!important;max-width:62px!important;
