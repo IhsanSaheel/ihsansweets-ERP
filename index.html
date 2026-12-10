@@ -624,7 +624,7 @@ footer{color:#766b55!important}
 <button id="etihadMenuToggle" class="et-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
 <div id="etihadSidebarBackdrop" class="et-sidebar-backdrop"></div>
 <nav id="etihadMainNav" aria-label="Main navigation">
-  <div class="et-sidebar-brand"><span class="et-brand-mark">ISS</span><span><strong>IHSAN SWEETS & SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span></div>
+  <div class="et-sidebar-brand"><img class="et-brand-mark et-brand-logo" src="ihsan-sweets-logo.png" alt="Ihsan Sweets & Supplies logo" onerror="this.onerror=null;this.src='ihsan-sweets-logo.png'"><span><strong>IHSAN SWEETS & SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span></div>
   <div class="et-nav-group"><div class="et-nav-label">WORKSPACE</div>
     <button class="active" data-tab="dashboard"><span class="et-nav-icon">▦</span><span>Dashboard</span></button>
   </div>
@@ -5153,18 +5153,19 @@ if ('serviceWorker' in navigator) {
   if(backupPanels.length>1){const h=backupPanels[1].querySelector('h3');if(h)h.textContent='Data Backup & Restore';}
  }
  // Add the logo to the existing header without altering its business title or other controls.
+ const loginPanel=$('etihadCloudPanel');if(loginPanel&&!loginPanel.querySelector('.etihad-login-brand')){const loginLogo=document.createElement('img');loginLogo.className='etihad-login-brand';loginLogo.src='ihsan-sweets-logo.png';loginLogo.alt='Ihsan Sweets & Supplies';loginLogo.onerror=function(){this.onerror=null;this.style.display='none';};loginPanel.prepend(loginLogo);}
  const header=document.querySelector('header');
  const brand=header?.firstElementChild;
  if(brand&&!$('etihadHeaderLogo')){
   brand.classList.add('etihad-brand');
-  const img=document.createElement('img');img.id='etihadHeaderLogo';img.className='etihad-brand-logo';img.alt='Ihsan Sweets & Supplies logo';
+  const img=document.createElement('img');img.id='etihadHeaderLogo';img.className='etihad-brand-logo';img.alt='Ihsan Sweets & Supplies logo';img.onerror=function(){this.onerror=null;this.src='ihsan-sweets-logo.png';};
   const copy=document.createElement('div');copy.className='etihad-brand-copy';while(brand.firstChild)copy.appendChild(brand.firstChild);brand.appendChild(img);brand.appendChild(copy);
  }
  function setLogo(data){
   const img=$('etihadHeaderLogo'),preview=$('etihadLogoPreview');
   [img,preview].forEach(el=>{if(!el)return;if(data){el.src=data;el.classList.add('has-logo')}else{el.removeAttribute('src');el.classList.remove('has-logo')}});
  }
- let logo='';try{logo=localStorage.getItem('etihad_business_logo')||''}catch(e){};if(!logo)logo='ihsan-sweets-logo.png';
+ let logo='';try{logo=localStorage.getItem('etihad_business_logo')||''}catch(e){};if(!/^data:image\/(png|jpeg|webp|svg\+xml);base64,/i.test(logo))logo='ihsan-sweets-logo.png';
  setLogo(logo);
  const file=$('etihadLogoFile');
  if(file)file.addEventListener('change',()=>{
