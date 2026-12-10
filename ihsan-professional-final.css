@@ -277,3 +277,82 @@ body.etihad-auth-ready #sales .et-sales-tabs button.active{
     scroll-behavior:auto!important;transition:none!important;animation:none!important;
   }
 }
+
+/* Video-reference alignment: navy + ivory + restrained gold, presentation only. */
+:root{
+  --ihp-bg:#f4f3ee;--ihp-surface:#ffffff;--ihp-ink:#202a38;--ihp-muted:#78818c;
+  --ihp-line:#e6e8eb;--ihp-sidebar:#102744;--ihp-sidebar-2:#0a1c32;
+  --ihp-gold:#c8a45e;--ihp-gold-light:#ead9b4;--ihp-shadow:0 5px 18px rgba(20,38,58,.055);
+}
+body.etihad-auth-ready{background:#f4f3ee!important;color:#202a38!important}
+body.etihad-auth-ready header:not(.invoice-head){
+  background:linear-gradient(105deg,#102744,#173655)!important;
+  border-bottom:1px solid rgba(200,164,94,.55)!important;
+  box-shadow:0 3px 14px rgba(12,31,52,.12)!important;
+}
+body.etihad-auth-ready header:not(.invoice-head) h2{color:#fff!important}
+body.etihad-auth-ready header:not(.invoice-head) small,
+body.etihad-auth-ready header:not(.invoice-head) #today{color:#d6dfeb!important}
+body.etihad-auth-ready #etihadMainNav{
+  background:linear-gradient(180deg,#102744 0%,#0b1e35 100%)!important;
+  border-right:1px solid rgba(200,164,94,.25)!important;
+  box-shadow:5px 0 22px rgba(13,32,53,.10)!important;
+  scrollbar-color:#49627f transparent!important;
+}
+body.etihad-auth-ready #etihadMainNav .et-brand-mark{
+  background:linear-gradient(145deg,#f1dfb9,#c8a45e)!important;color:#102744!important;
+}
+body.etihad-auth-ready #etihadMainNav .et-sidebar-brand strong{color:#f0dcb5!important}
+body.etihad-auth-ready #etihadMainNav .et-sidebar-brand small,
+body.etihad-auth-ready #etihadMainNav .et-nav-label{color:#aabbd0!important}
+body.etihad-auth-ready #etihadMainNav button{color:#e0e8f1!important}
+body.etihad-auth-ready #etihadMainNav button:hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
+body.etihad-auth-ready #etihadMainNav button.active{
+  color:#f5dfb0!important;background:linear-gradient(90deg,rgba(200,164,94,.24),rgba(200,164,94,.07))!important;
+  border-color:rgba(220,190,132,.25)!important;box-shadow:inset 3px 0 #d6b574!important;
+}
+body.etihad-auth-ready #etihadMainNav button.active .et-nav-icon{color:#e8c982!important}
+body.etihad-auth-ready main{background:#f4f3ee!important;color:#202a38!important}
+body.etihad-auth-ready .page>h3,
+body.etihad-auth-ready #dashboard>h3,
+body.etihad-auth-ready #products>h3,
+body.etihad-auth-ready #pos>h3,
+body.etihad-auth-ready #sales>h3{color:#1b2b40!important}
+body.etihad-auth-ready .page>h3:after{background:linear-gradient(90deg,#b78c43,#e4cc96)!important}
+body.etihad-auth-ready .panel,
+body.etihad-auth-ready .card{border-color:#e5e7e9!important;box-shadow:0 4px 16px rgba(22,42,64,.045)!important}
+body.etihad-auth-ready .card{border-radius:13px!important}
+body.etihad-auth-ready .card strong{color:#172c45!important}
+body.etihad-auth-ready h3,
+body.etihad-auth-ready .panel h3{color:#203650!important}
+body.etihad-auth-ready label{color:#647184!important}
+body.etihad-auth-ready input:not([type=checkbox]):not([type=radio]),
+body.etihad-auth-ready select,
+body.etihad-auth-ready textarea{border-color:#dce2e8!important;border-radius:8px!important;color:#1f3044!important}
+body.etihad-auth-ready input:focus,
+body.etihad-auth-ready select:focus,
+body.etihad-auth-ready textarea:focus{border-color:#c5a15b!important;box-shadow:0 0 0 3px rgba(197,161,91,.15)!important}
+body.etihad-auth-ready .btn,
+body.etihad-auth-ready button.btn{
+  background:linear-gradient(135deg,#173653,#102744)!important;border-color:#173653!important;
+  border-radius:8px!important;box-shadow:0 2px 7px rgba(16,39,68,.10)!important;
+}
+body.etihad-auth-ready .btn.light,
+body.etihad-auth-ready button.btn.light{background:#f5f3ed!important;border-color:#e2ded3!important;color:#34465b!important}
+body.etihad-auth-ready table th{background:#f1f3f5!important;color:#68778a!important;border-bottom-color:#e1e5e9!important}
+body.etihad-auth-ready table td{color:#344256!important;border-bottom-color:#edf0f2!important}
+body.etihad-auth-ready table tbody tr:nth-child(even){background:#fafbfc!important}
+body.etihad-auth-ready table tbody tr:hover{background:#fff9eb!important}
+body.etihad-auth-ready .total{background:#fbf5e9!important;border-color:#ead9b6!important;color:#74571e!important}
+body.etihad-auth-ready #pos .sales-hero,
+body.etihad-auth-ready #pos .pos-pro-head,
+body.etihad-auth-ready #sales .et-sales-actions{
+  background:linear-gradient(112deg,#102744,#1b3b5a)!important;border-color:rgba(200,164,94,.42)!important;
+}
+body.etihad-auth-ready #pos .sales-hero h2,
+body.etihad-auth-ready #pos .pos-pro-head h2,
+body.etihad-auth-ready #sales .et-sales-actions b{color:#f3dfb8!important}
+@media(max-width:760px){
+  body.etihad-auth-ready #etihadMainNav{background:linear-gradient(180deg,#102744,#0b1e35)!important}
+  body.etihad-auth-ready .et-menu-toggle{background:#102744!important;color:#f2dfb9!important}
+}
