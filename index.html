@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" sizes="192x192" href="etihad-icon-192.jpg">
+<link rel="apple-touch-icon" sizes="any" href="icon.svg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#171612">
 
 <meta name="mobile-web-app-capable" content="yes">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 
-<meta name="apple-mobile-web-app-title" content="Ihsan"> 
+<meta name="apple-mobile-web-app-title" content="Ihsan Sweets & Supplies"> 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ihsan Sweets & Supplies</title>
@@ -595,7 +596,7 @@ footer{color:#766b55!important}
 #etihadSplash .et-logo-fallback b{font:800 13px/1.4 Inter,Arial,sans-serif;letter-spacing:.24em}
 </style>
 <div id="etihadSplash" role="status" aria-live="polite">
-  <img class="et-logo" src="etihad-prime-logo.svg" alt="Ihsan Sweets & Supplies company logo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'et-logo-fallback',innerHTML:'<span>ISS</span><b>IHSAN SWEETS & SUPPLIES</b>'}))">
+  <img class="et-logo" src="ihsan-sweets-logo.png" alt="Ihsan Sweets & Supplies company logo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'et-logo-fallback',innerHTML:'<span>ISS</span><b>IHSAN SWEETS & SUPPLIES</b>'}))">
   <span class="et-loading" aria-label="Loading"></span>
 </div>
 
@@ -604,7 +605,7 @@ footer{color:#766b55!important}
   const splash = document.getElementById('etihadSplash');
   const logo = splash && splash.querySelector('.et-logo');
   try {
-    const savedLogo = localStorage.getItem('etihad_business_logo') || 'etihad-prime-logo.svg';
+    const savedLogo = localStorage.getItem('etihad_business_logo') || 'ihsan-sweets-logo.png';
     if (logo && savedLogo && /^data:image\/(png|jpeg|webp);base64,/i.test(savedLogo)) logo.src = savedLogo;
   } catch (_) {}
   window.setTimeout(function() {
@@ -622,7 +623,7 @@ footer{color:#766b55!important}
 <button id="etihadMenuToggle" class="et-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
 <div id="etihadSidebarBackdrop" class="et-sidebar-backdrop"></div>
 <nav id="etihadMainNav" aria-label="Main navigation">
-  <div class="et-sidebar-brand"><span class="et-brand-mark">ISS</span><span><strong>IHSAN SWEETS & SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span></div>
+  <div class="et-sidebar-brand"><img class="et-brand-mark et-brand-logo" src="ihsan-sweets-logo.png" alt="Ihsan Sweets & Supplies logo"><span><strong>IHSAN SWEETS & SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span></div>
   <div class="et-nav-group"><div class="et-nav-label">WORKSPACE</div>
     <button class="active" data-tab="dashboard"><span class="et-nav-icon">▦</span><span>Dashboard</span></button>
   </div>
@@ -5162,7 +5163,7 @@ if ('serviceWorker' in navigator) {
   const img=$('etihadHeaderLogo'),preview=$('etihadLogoPreview');
   [img,preview].forEach(el=>{if(!el)return;if(data){el.src=data;el.classList.add('has-logo')}else{el.removeAttribute('src');el.classList.remove('has-logo')}});
  }
- let logo='';try{logo=localStorage.getItem('etihad_business_logo')||''}catch(e){};if(!logo)logo='etihad-prime-logo.svg';
+ let logo='';try{logo=localStorage.getItem('etihad_business_logo')||''}catch(e){};if(!logo)logo='ihsan-sweets-logo.png';
  setLogo(logo);
  const file=$('etihadLogoFile');
  if(file)file.addEventListener('change',()=>{
