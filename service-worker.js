@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'etihad-prime-supplies-v96';
+const CACHE_NAME = 'ihsan-sweets-supplies-v97';
 // Derive the base path from the registered scope so the same PWA works on
 // GitHub Pages (/retail-wholesale-erp/) and Vercel (/) without path rewrites.
 const APP_PREFIX = new URL('./', self.registration.scope).pathname;
@@ -24,14 +24,14 @@ self.addEventListener('install', event => {
   );
 });
 
-// Activate the new version and remove old Etihad Traders caches.
+// Activate the new version and remove previous branded application caches.
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
         keys
           .filter(key =>
-            (key.startsWith('etihad-traders-') || key.startsWith('etihad-prime-supplies-')) &&
+            (key.startsWith('etihad-traders-') || key.startsWith('etihad-prime-supplies-') || key.startsWith('ihsan-sweets-supplies-')) &&
             key !== CACHE_NAME
           )
           .map(key => caches.delete(key))
