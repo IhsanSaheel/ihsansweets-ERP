@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ihsan-sweets-supplies-v108';
+const CACHE_NAME = 'ihsan-sweets-supplies-v109';
 // Derive the base path from the registered scope so the same PWA works on
 // GitHub Pages (/retail-wholesale-erp/) and Vercel (/) without path rewrites.
 const APP_PREFIX = new URL('./', self.registration.scope).pathname;
@@ -15,7 +15,7 @@ const APP_FILES = [
   `${APP_PREFIX}etihad-prime-logo.svg`,
   `${APP_PREFIX}ihsan-sweets-logo.png`,
   `${APP_PREFIX}ihsan-reference-theme.css?v=8`,
-  `${APP_PREFIX}ihsan-professional-final.css?v=1`
+  `${APP_PREFIX}ihsan-professional-final.css?v=2`
 ];
 
 // Install the new application cache.
