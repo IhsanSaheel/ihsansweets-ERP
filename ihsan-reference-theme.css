@@ -703,3 +703,124 @@ body.etihad-auth-ready footer{color:#8a8173!important}
     transition:none!important;animation:none!important;
   }
 }
+
+
+/* Premium translucent glass finish — visual-only layer; preserves all ERP behavior. */
+body.etihad-auth-ready{
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(213,184,124,.17),transparent 34%),
+    radial-gradient(ellipse at 92% 16%,rgba(126,157,184,.15),transparent 32%),
+    radial-gradient(ellipse at 58% 100%,rgba(199,177,139,.13),transparent 38%),
+    var(--ihsan-page)!important;
+  background-attachment:fixed!important;
+}
+/* Frosted glass surfaces: layered transparency, soft highlights and restrained depth. */
+body.etihad-auth-ready .panel,
+body.etihad-auth-ready .card,
+body.etihad-auth-ready .table-wrap,
+body.etihad-auth-ready .data-panel,
+body.etihad-auth-ready .workspace-panel{
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.62))!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 12px 34px rgba(35,31,23,.065),inset 0 1px 0 rgba(255,255,255,.88)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+}
+body.etihad-auth-ready .card{
+  border-color:rgba(255,255,255,.9)!important;
+  box-shadow:0 8px 24px rgba(35,31,23,.055),inset 0 1px 0 rgba(255,255,255,.94)!important;
+}
+body.etihad-auth-ready .card:hover{
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,255,255,.76))!important;
+  border-color:rgba(201,169,105,.55)!important;
+  box-shadow:0 16px 36px rgba(35,31,23,.09),inset 0 1px 0 #fff!important;
+}
+body.etihad-auth-ready .panel{
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.60))!important;
+}
+body.etihad-auth-ready .table-wrap{
+  background:rgba(255,255,255,.58)!important;
+  overflow:auto!important;
+}
+body.etihad-auth-ready table th{
+  background:rgba(248,246,240,.78)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+  backdrop-filter:blur(12px)!important;
+}
+body.etihad-auth-ready table td{background:rgba(255,255,255,.22)!important}
+body.etihad-auth-ready table tbody tr:nth-child(even){background:rgba(247,244,237,.42)!important}
+body.etihad-auth-ready table tbody tr:hover{background:rgba(224,207,173,.18)!important}
+body.etihad-auth-ready input,
+body.etihad-auth-ready select,
+body.etihad-auth-ready textarea{
+  background:rgba(255,255,255,.76)!important;
+  border-color:rgba(205,195,176,.68)!important;
+  box-shadow:inset 0 1px 2px rgba(40,34,23,.025)!important;
+}
+body.etihad-auth-ready input:focus,
+body.etihad-auth-ready select:focus,
+body.etihad-auth-ready textarea:focus{
+  background:rgba(255,255,255,.96)!important;
+}
+body.etihad-auth-ready .btn{
+  box-shadow:0 6px 16px rgba(67,49,20,.14),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+body.etihad-auth-ready .btn.light,
+body.etihad-auth-ready .light{
+  background:rgba(255,255,255,.68)!important;
+  border-color:rgba(205,190,160,.7)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+  backdrop-filter:blur(12px)!important;
+}
+/* Keep brand navigation dark and solid for dependable contrast. */
+body.etihad-auth-ready header:not(.invoice-head),
+body.etihad-auth-ready #etihadMainNav{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+/* Glass treatment for common POS and checkout surfaces. */
+body.etihad-auth-ready #pos .sales-metric,
+body.etihad-auth-ready #pos .pos-catalog,
+body.etihad-auth-ready #pos .pos-bill,
+body.etihad-auth-ready #pos .customer-box,
+body.etihad-auth-ready #pos .payment-box,
+body.etihad-auth-ready #pos .settlement-preview,
+body.etihad-auth-ready #pos .pos-quick-manager{
+  background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.64))!important;
+  border:1px solid rgba(255,255,255,.86)!important;
+  box-shadow:0 10px 28px rgba(35,31,23,.06),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(140%)!important;
+  backdrop-filter:blur(16px) saturate(140%)!important;
+}
+body.etihad-auth-ready #pos .sales-hero,
+body.etihad-auth-ready #dashboard .et-dashboard-welcome{
+  box-shadow:0 16px 38px rgba(18,16,11,.16),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+body.etihad-auth-ready .modal,
+body.etihad-auth-ready .modal-content,
+body.etihad-auth-ready .dialog,
+body.etihad-auth-ready .drawer{
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:0 24px 70px rgba(16,20,27,.20)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+}
+@media(max-width:760px){
+  body.etihad-auth-ready .panel,
+  body.etihad-auth-ready .card,
+  body.etihad-auth-ready .table-wrap,
+  body.etihad-auth-ready .data-panel,
+  body.etihad-auth-ready .workspace-panel{
+    -webkit-backdrop-filter:blur(13px) saturate(135%)!important;
+    backdrop-filter:blur(13px) saturate(135%)!important;
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  body.etihad-auth-ready .panel,
+  body.etihad-auth-ready .card,
+  body.etihad-auth-ready .table-wrap,
+  body.etihad-auth-ready .data-panel,
+  body.etihad-auth-ready .workspace-panel{
+    background:var(--ihsan-card)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}
