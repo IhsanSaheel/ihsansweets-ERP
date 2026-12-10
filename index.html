@@ -10,10 +10,10 @@
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 
-<meta name="apple-mobile-web-app-title" content="EPS"> 
+<meta name="apple-mobile-web-app-title" content="Ihsan"> 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Etihad Prime Supplies</title>
+<title>Ihsan Sweets & Supplies</title>
 <style>
 :root{--navy:#102a43;--blue:#1769aa;--bg:#f3f6fa;--line:#e2e8f0;--muted:#64748b;--green:#16845b;--red:#c0392b}
 *{box-sizing:border-box}
@@ -50,7 +50,7 @@ th{background:#f8fafc;color:#475569}
 .hidden{display:none!important}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:600px){main{padding:11px}header{padding:14px}nav button{padding:10px;font-size:12px}}
-  /* Etihad Prime Supplies Android Bottom Navigation */
+  /* Ihsan Sweets & Supplies Android Bottom Navigation */
 @media (max-width: 600px) {
 
   body {
@@ -591,7 +591,7 @@ footer{color:#766b55!important}
 #etihadSplash .et-logo-fallback b{font:800 13px/1.4 Inter,Arial,sans-serif;letter-spacing:.24em}
 </style>
 <div id="etihadSplash" role="status" aria-live="polite">
-  <img class="et-logo" src="etihad-prime-logo.svg" alt="Etihad Prime Supplies company logo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'et-logo-fallback',innerHTML:'<span>EPS</span><b>ETIHAD PRIME SUPPLIES</b>'}))">
+  <img class="et-logo" src="etihad-prime-logo.svg" alt="Ihsan Sweets & Supplies company logo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'et-logo-fallback',innerHTML:'<span>ISS</span><b>IHSAN SWEETS & SUPPLIES</b>'}))">
   <span class="et-loading" aria-label="Loading"></span>
 </div>
 
@@ -611,14 +611,14 @@ footer{color:#766b55!important}
 })();
 </script>
 <header>
-<div><h2>Etihad Prime Supplies</h2><small>Retail & Wholesale Management System</small></div>
+<div><h2>Ihsan Sweets & Supplies</h2><small>Retail & Wholesale Management System</small></div>
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div id="today"></div></div>
 </header>
 
 <button id="etihadMenuToggle" class="et-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
 <div id="etihadSidebarBackdrop" class="et-sidebar-backdrop"></div>
 <nav id="etihadMainNav" aria-label="Main navigation">
-  <div class="et-sidebar-brand"><span class="et-brand-mark">EPS</span><span><strong>ETIHAD PRIME SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span></div>
+  <div class="et-sidebar-brand"><span class="et-brand-mark">ISS</span><span><strong>IHSAN SWEETS & SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span></div>
   <div class="et-nav-group"><div class="et-nav-label">WORKSPACE</div>
     <button class="active" data-tab="dashboard"><span class="et-nav-icon">▦</span><span>Dashboard</span></button>
   </div>
@@ -790,7 +790,7 @@ style="padding:10px 16px;background:#1769aa;color:white;border:0;border-radius:7
 <section id="pos" class="page hidden">
 <div class="sales-hero">
   <div>
-    <div class="sales-eyebrow">ETIHAD PRIME SUPPLIES · SALES MANAGEMENT</div>
+    <div class="sales-eyebrow">IHSAN SWEETS & SUPPLIES · SALES MANAGEMENT</div>
     <h2>Sales workspace</h2>
     <p>Manage checkout, invoices and customer collections in one place.</p>
   </div>
@@ -962,7 +962,7 @@ style="padding:10px 16px;background:#1769aa;color:white;border:0;border-radius:7
 </section>
 
 </main>
-<footer>Etihad Prime Supplies · Business management made simple.</footer>
+<footer>Ihsan Sweets & Supplies · Business management made simple.</footer>
 
 <script>
 const KEY_PRODUCTS='mberp_products';
@@ -1481,8 +1481,8 @@ function printInvoice(sid){
  let businessLogo='';
  try{businessLogo=localStorage.getItem('etihad_business_logo')||'';}catch(_){businessLogo='';}
  const invoiceBrand=businessLogo
-  ? `<img src="${businessLogo}" alt="Etihad Prime Supplies logo" style="width:76px;height:66px;object-fit:contain;background:#fff;padding:4px;border-radius:8px;border:1px solid #e5e7eb">`
-  : `<div style="width:76px;height:66px;display:grid;place-items:center;background:#172635;color:#d8bd79;border-radius:8px;font-weight:900;font-size:22px">EPS</div>`;
+  ? `<img src="${businessLogo}" alt="Ihsan Sweets & Supplies logo" style="width:76px;height:66px;object-fit:contain;background:#fff;padding:4px;border-radius:8px;border:1px solid #e5e7eb">`
+  : `<div style="width:76px;height:66px;display:grid;place-items:center;background:#172635;color:#d8bd79;border-radius:8px;font-weight:900;font-size:22px">ISS</div>`;
  const html=`<!DOCTYPE html>
  <html>
  <head>
@@ -1530,7 +1530,7 @@ function printInvoice(sid){
  </style>
  </head>
  <body>
- <header class="invoice-head">${invoiceBrand}<div><div class="invoice-brand-name">${esc((window.etihadGetCompanyProfile?.().name)||"ETIHAD PRIME SUPPLIES")}</div><div class="invoice-tagline">${esc((window.etihadGetCompanyProfile?.().tagline)||"WHOLESALE · RETAIL · DISTRIBUTION")}</div><div style="font-size:11px;color:#667085;margin-top:5px">${esc((window.etihadGetCompanyProfile?.().phone)||"")} ${((window.etihadGetCompanyProfile?.().email)||"")?" · "+esc(window.etihadGetCompanyProfile().email):""}</div><div style="font-size:10px;color:#667085;margin-top:3px">${esc((window.etihadGetCompanyProfile?.().address)||"")}</div><div style="font-size:12px;color:#667085;margin-top:7px">SALES INVOICE</div></div></header>
+ <header class="invoice-head">${invoiceBrand}<div><div class="invoice-brand-name">${esc((window.etihadGetCompanyProfile?.().name)||"IHSAN SWEETS & SUPPLIES")}</div><div class="invoice-tagline">${esc((window.etihadGetCompanyProfile?.().tagline)||"WHOLESALE · RETAIL · DISTRIBUTION")}</div><div style="font-size:11px;color:#667085;margin-top:5px">${esc((window.etihadGetCompanyProfile?.().phone)||"")} ${((window.etihadGetCompanyProfile?.().email)||"")?" · "+esc(window.etihadGetCompanyProfile().email):""}</div><div style="font-size:10px;color:#667085;margin-top:3px">${esc((window.etihadGetCompanyProfile?.().address)||"")}</div><div style="font-size:12px;color:#667085;margin-top:7px">SALES INVOICE</div></div></header>
 
  <p>
  <b>Invoice:</b> ${esc(invoiceNo(s))}<br>
@@ -1807,7 +1807,7 @@ function printPaymentReceipt(pid){
  const s=sales.find(x=>x.id===p.saleId);
  const html=`<!DOCTYPE html><html><head><title>${esc(paymentReceipt(p))}</title><meta name="viewport" content="width=device-width,initial-scale=1">
  <style>body{font-family:Arial;padding:25px;max-width:600px;margin:auto}h1{text-align:center}hr{margin:20px 0}.line{padding:10px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:15px}.amount{font-size:23px;font-weight:bold;color:#16845b;text-align:center;margin:25px}.note{color:#555}button{padding:10px 18px;background:#1769aa;color:white;border:0}@media print{button{display:none}}</style></head><body>
- <h1>ETIHAD PRIME SUPPLIES</h1><center>PAYMENT RECEIPT</center><hr>
+ <h1>IHSAN SWEETS & SUPPLIES</h1><center>PAYMENT RECEIPT</center><hr>
  <div class="line"><b>Receipt No.</b><span>${esc(paymentReceipt(p))}</span></div>
  <div class="line"><b>Date</b><span>${new Date(p.date).toLocaleString()}</span></div>
  <div class="line"><b>Customer</b><span>${esc(p.customerName)}</span></div>
@@ -2441,7 +2441,7 @@ function printPurchase(pid){
  .total{text-align:right;font-size:18px;font-weight:bold}
  button{padding:10px;background:#1769aa;color:white;border:0}
  @media print{button{display:none}}</style></head><body>
- <h1>ETIHAD PRIME SUPPLIES</h1><center>Purchase Record</center><hr>
+ <h1>IHSAN SWEETS & SUPPLIES</h1><center>Purchase Record</center><hr>
  <p><b>Purchase No:</b> ${esc(p.purchaseNo)}<br>
  <b>Date:</b> ${esc(p.date)}<br>
  <b>Supplier:</b> ${esc(p.supplierName)}<br>
@@ -2528,7 +2528,7 @@ businessReportSection.innerHTML=`
 </div><div class="br-actions"><button class="btn" type="button" onclick="renderBusinessReport()">Apply filters</button><button class="btn green" type="button" onclick="exportBusinessReport()">Export CSV</button><button class="btn gray" type="button" onclick="clearBusinessReport()">Reset filters</button></div></div>
 <div class="br-categories" id="brCategories"></div>
 <div class="br-workspace"><aside class="br-library"><h3>Report library</h3><p>Choose the report you want to analyse.</p><div class="br-report-list" id="brReportList"></div></aside>
-<div class="br-results"><div class="br-results-head"><div><h3 id="businessReportHeading">Business Summary</h3><p id="brReportCaption">All available records · All branches</p></div><button class="btn light" type="button" onclick="printBusinessReport()">Print report</button></div><div class="br-mini" id="businessReportCards"></div><div class="br-table-wrap"><table><thead id="businessReportHead"></thead><tbody id="businessReportBody"></tbody></table></div><div class="br-note" id="brReportNote">Figures are calculated from records currently saved in Etihad Prime Supplies.</div></div></div>
+<div class="br-results"><div class="br-results-head"><div><h3 id="businessReportHeading">Business Summary</h3><p id="brReportCaption">All available records · All branches</p></div><button class="btn light" type="button" onclick="printBusinessReport()">Print report</button></div><div class="br-mini" id="businessReportCards"></div><div class="br-table-wrap"><table><thead id="businessReportHead"></thead><tbody id="businessReportBody"></tbody></table></div><div class="br-note" id="brReportNote">Figures are calculated from records currently saved in Ihsan Sweets & Supplies.</div></div></div>
 `;
 document.querySelector('main').appendChild(businessReportSection);
 if(legacyReportsNav){legacyReportsNav.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));legacyReportsNav.classList.add('active');businessReportSection.classList.remove('hidden');renderBusinessReport();});}
@@ -2590,9 +2590,9 @@ function brReportBuild(){
  if(key==='customerBalances'){const m=new Map();ss.forEach(s=>{const n=brCustomer(s),a=m.get(n)||{customer:n,invoices:0,total:0,paid:0,due:0};a.invoices++;a.total+=saleTotal(s);a.paid+=salePaid(s);a.due+=saleDue(s);m.set(n,a);});const d=[...m.values()].sort((a,b)=>b.due-a.due);tabular(d.map(x=>({customer:x.customer,invoices:x.invoices,total:moneyCol(x.total),paid:moneyCol(x.paid),due:moneyCol(x.due)})),['customer','invoices','total','paid','due']);cards=[['Customers',d.length],['Outstanding',money(sum(d,'due'))]];}
  return {key,title:brTitles[key]||'Business Report',headers,rows,cards,note};
 }
-function renderBusinessReport(){updateBusinessReportFilters();brRenderCategories();brRenderReportList();brSetOverview();const r=brReportBuild();currentBusinessReportData=r;document.getElementById('businessReportHeading').textContent=r.title;document.getElementById('brReportCaption').textContent=(document.getElementById('businessReportFrom').value||'All dates')+' to '+(document.getElementById('businessReportTo').value||'All dates')+' · '+(document.getElementById('businessReportBranch').selectedOptions[0]?.textContent||'All branches');document.getElementById('businessReportCards').innerHTML=r.cards.map(c=>`<div><span>${esc(c[0])}</span><strong>${esc(c[1])}</strong></div>`).join('');document.getElementById('businessReportHead').innerHTML='<tr>'+r.headers.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>';document.getElementById('businessReportBody').innerHTML=r.rows.map(row=>'<tr>'+row.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>').join('')||`<tr><td colspan="${Math.max(1,r.headers.length)}">No records found for the selected filters.</td></tr>`;document.getElementById('brReportNote').textContent=r.note||'Figures are calculated from records currently saved in Etihad Prime Supplies.';}
+function renderBusinessReport(){updateBusinessReportFilters();brRenderCategories();brRenderReportList();brSetOverview();const r=brReportBuild();currentBusinessReportData=r;document.getElementById('businessReportHeading').textContent=r.title;document.getElementById('brReportCaption').textContent=(document.getElementById('businessReportFrom').value||'All dates')+' to '+(document.getElementById('businessReportTo').value||'All dates')+' · '+(document.getElementById('businessReportBranch').selectedOptions[0]?.textContent||'All branches');document.getElementById('businessReportCards').innerHTML=r.cards.map(c=>`<div><span>${esc(c[0])}</span><strong>${esc(c[1])}</strong></div>`).join('');document.getElementById('businessReportHead').innerHTML='<tr>'+r.headers.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>';document.getElementById('businessReportBody').innerHTML=r.rows.map(row=>'<tr>'+row.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>').join('')||`<tr><td colspan="${Math.max(1,r.headers.length)}">No records found for the selected filters.</td></tr>`;document.getElementById('brReportNote').textContent=r.note||'Figures are calculated from records currently saved in Ihsan Sweets & Supplies.';}
 function exportBusinessReport(){const r=brReportBuild();if(!r.rows.length)return alert('There are no records to export.');const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[r.headers.map(q).join(','),...r.rows.map(row=>row.map(q).join(','))].join('\r\n');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(currentBusinessReport||'business')+'-report-'+todayISO()+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
-function printBusinessReport(){const r=brReportBuild(),rows=r.rows.map(row=>'<tr>'+row.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>').join('');const w=window.open('','_blank');if(!w)return alert('Allow pop-ups to print or save PDF.');w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(r.title)}</title><style>body{font:13px Arial;color:#172033;padding:28px}h1{color:#9b762d}p{color:#667085}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ddd;padding:9px;text-align:left}th{background:#f3f0e8}@media print{button{display:none}}</style></head><body><h1>ETIHAD PRIME SUPPLIES</h1><h2>${esc(r.title)}</h2><p>Generated: ${new Date().toLocaleString()}</p><p>Period: ${esc(document.getElementById('businessReportFrom').value||'All dates')} to ${esc(document.getElementById('businessReportTo').value||'All dates')} · Branch: ${esc(document.getElementById('businessReportBranch').selectedOptions[0]?.textContent||'All branches')}</p><table><thead><tr>${r.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td>No records found.</td></tr>'}</tbody></table><p>${esc(r.note||'')}</p><button onclick="window.print()">Print / Save PDF</button></body></html>`);w.document.close();}
+function printBusinessReport(){const r=brReportBuild(),rows=r.rows.map(row=>'<tr>'+row.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>').join('');const w=window.open('','_blank');if(!w)return alert('Allow pop-ups to print or save PDF.');w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(r.title)}</title><style>body{font:13px Arial;color:#172033;padding:28px}h1{color:#9b762d}p{color:#667085}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ddd;padding:9px;text-align:left}th{background:#f3f0e8}@media print{button{display:none}}</style></head><body><h1>IHSAN SWEETS & SUPPLIES</h1><h2>${esc(r.title)}</h2><p>Generated: ${new Date().toLocaleString()}</p><p>Period: ${esc(document.getElementById('businessReportFrom').value||'All dates')} to ${esc(document.getElementById('businessReportTo').value||'All dates')} · Branch: ${esc(document.getElementById('businessReportBranch').selectedOptions[0]?.textContent||'All branches')}</p><table><thead><tr>${r.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td>No records found.</td></tr>'}</tbody></table><p>${esc(r.note||'')}</p><button onclick="window.print()">Print / Save PDF</button></body></html>`);w.document.close();}
 function clearBusinessReport(){['businessReportFrom','businessReportTo','businessReportBranch','businessReportSearch','brProductFilter','brCustomerFilter','brSupplierFilter','brCategoryFilter','brBrandFilter','brPaymentFilter'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});renderBusinessReport();}
 ['businessReportFrom','businessReportTo','businessReportBranch','businessReportSearch','brProductFilter','brCustomerFilter','brSupplierFilter','brCategoryFilter','brBrandFilter','brPaymentFilter'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',renderBusinessReport);});
 
@@ -2685,7 +2685,7 @@ renderAll();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
  }
 
- document.getElementById('exportDeletionAudit').onclick=function(){let entries=[];try{entries=JSON.parse(localStorage.getItem('etihad_deletion_audit_v1')||'[]');}catch(_){}document.getElementById('deletionAuditCount').textContent=entries.length+' retained audit entr'+(entries.length===1?'y':'ies')+' (maximum 250).';downloadFile({app:'Etihad Prime Supplies',auditVersion:1,exportedAt:new Date().toISOString(),entries},'Etihad-Traders-Deletion-Audit-'+new Date().toISOString().slice(0,10)+'.json');};
+ document.getElementById('exportDeletionAudit').onclick=function(){let entries=[];try{entries=JSON.parse(localStorage.getItem('etihad_deletion_audit_v1')||'[]');}catch(_){}document.getElementById('deletionAuditCount').textContent=entries.length+' retained audit entr'+(entries.length===1?'y':'ies')+' (maximum 250).';downloadFile({app:'Ihsan Sweets & Supplies',auditVersion:1,exportedAt:new Date().toISOString(),entries},'Etihad-Traders-Deletion-Audit-'+new Date().toISOString().slice(0,10)+'.json');};
 
  document.getElementById('testDeletionAudit').onclick=function(){const status=document.getElementById('deletionAuditTestStatus');const key='etihad_deletion_audit_v1';const before=localStorage.getItem(key);const sample={id:'SAFE-TEST-'+Date.now(),name:'Temporary audit test (no business record)'};if(!recordDeletion('test_records',sample,'TEST ONLY — no business record deleted')){status.textContent='Test failed: this device could not save an audit copy. No business record was changed.';return;}try{const entries=JSON.parse(localStorage.getItem(key)||'[]');const testEntry=entries.find(x=>x.recordId===sample.id);if(!testEntry||!testEntry.snapshot||testEntry.snapshot.name!==sample.name)throw new Error('Test entry could not be verified');const remaining=entries.filter(x=>x.recordId!==sample.id);localStorage.setItem(key,JSON.stringify(remaining));status.textContent='PASS: audit copy was saved and verified, then the temporary test entry was removed. No real business record was deleted or changed.';const count=remaining.length;document.getElementById('deletionAuditCount').textContent=count+' retained audit entr'+(count===1?'y':'ies')+' (maximum 250).';}catch(error){try{if(before===null)localStorage.removeItem(key);else localStorage.setItem(key,before);}catch(_){}status.textContent='Test could not be fully completed. Your business records were not changed. Please export the audit log before further testing.';console.warn('Safe deletion audit test:',error);}};  const initialAudit=(()=>{try{return JSON.parse(localStorage.getItem('etihad_deletion_audit_v1')||'[]');}catch(_){return [];}})();document.getElementById('deletionAuditCount').textContent=initialAudit.length+' retained audit entr'+(initialAudit.length===1?'y':'ies')+' (maximum 250).';
 
@@ -2758,7 +2758,7 @@ renderAll();
    records[key]=JSON.parse(localStorage.getItem(key)||'[]');
   });
   return {
-   app:'Etihad Prime Supplies',
+   app:'Ihsan Sweets & Supplies',
    backupVersion:1,
    backupDate:new Date().toISOString(),
    records:records
@@ -2798,7 +2798,7 @@ renderAll();
     const backup=JSON.parse(reader.result);
 
     if(
-     (backup.app!=='Etihad Prime Supplies'&&backup.app!=='Etihad Traders'&&backup.app!=='My Business ERP')||
+     (backup.app!=='Ihsan Sweets & Supplies'&&backup.app!=='Etihad Traders'&&backup.app!=='My Business ERP')||
      !backup.records||
      typeof backup.records!=='object'
     ){
@@ -4006,7 +4006,7 @@ renderAll();
    const remaining=Math.max(0,Number(r.amount||0)-Number(r.refundReceived||0));
    const popup=window.open('','_blank','width=820,height=700');
    if(!popup)return alert('Please allow pop-ups to print the return receipt.');
-   popup.document.write('<!doctype html><html><head><title>Supplier Return '+safe(r.returnNo)+'</title><style>body{font:14px Arial,sans-serif;color:#222;padding:28px}h1{font-size:22px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:10px;text-align:left}.total{font-size:18px;font-weight:bold;margin-top:20px}.muted{color:#666}</style></head><body><h1>Etihad Prime Supplies</h1><h2>Supplier Purchase Return</h2><p><b>Return No:</b> '+safe(r.returnNo)+'<br><b>Date:</b> '+safe(r.date)+'<br><b>Original Purchase:</b> '+safe(r.purchaseNo)+'</p><p><b>Supplier:</b> '+safe(r.supplierName)+'<br><b>Branch:</b> '+safe(r.branchName||'-')+'</p><table><tr><th>Product</th><th>Qty</th><th>Unit Cost</th><th>Credit</th></tr><tr><td>'+safe(r.productName)+'</td><td>'+safe(r.qty)+'</td><td>PKR '+money(r.cost)+'</td><td>PKR '+money(r.amount)+'</td></tr></table><p><b>Refund received:</b> PKR '+money(r.refundReceived||0)+'<br><b>Credit outstanding:</b> PKR '+money(remaining)+'</p><p><b>Reason / Note:</b> '+safe(r.note||'-')+'</p><p class="muted">Generated by Etihad Prime Supplies</p><script>window.onload=function(){window.print();};<\/script></body></html>');
+   popup.document.write('<!doctype html><html><head><title>Supplier Return '+safe(r.returnNo)+'</title><style>body{font:14px Arial,sans-serif;color:#222;padding:28px}h1{font-size:22px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #ccc;padding:10px;text-align:left}.total{font-size:18px;font-weight:bold;margin-top:20px}.muted{color:#666}</style></head><body><h1>Ihsan Sweets & Supplies</h1><h2>Supplier Purchase Return</h2><p><b>Return No:</b> '+safe(r.returnNo)+'<br><b>Date:</b> '+safe(r.date)+'<br><b>Original Purchase:</b> '+safe(r.purchaseNo)+'</p><p><b>Supplier:</b> '+safe(r.supplierName)+'<br><b>Branch:</b> '+safe(r.branchName||'-')+'</p><table><tr><th>Product</th><th>Qty</th><th>Unit Cost</th><th>Credit</th></tr><tr><td>'+safe(r.productName)+'</td><td>'+safe(r.qty)+'</td><td>PKR '+money(r.cost)+'</td><td>PKR '+money(r.amount)+'</td></tr></table><p><b>Refund received:</b> PKR '+money(r.refundReceived||0)+'<br><b>Credit outstanding:</b> PKR '+money(remaining)+'</p><p><b>Reason / Note:</b> '+safe(r.note||'-')+'</p><p class="muted">Generated by Ihsan Sweets & Supplies</p><script>window.onload=function(){window.print();};<\/script></body></html>');
    popup.document.close();
    return;
   }
@@ -4399,7 +4399,7 @@ if ('serviceWorker' in navigator) {
           updatePromptShown = true;
 
           const reloadNow = confirm(
-            'A new Etihad Prime Supplies version is ready. ' +
+            'A new Ihsan Sweets & Supplies version is ready. ' +
             'Reload now to use the latest version?'
           );
 
@@ -4410,7 +4410,7 @@ if ('serviceWorker' in navigator) {
       );
 
       console.log(
-        'Etihad Prime Supplies app is ready:',
+        'Ihsan Sweets & Supplies app is ready:',
         registration.scope
       );
 
@@ -4419,7 +4419,7 @@ if ('serviceWorker' in navigator) {
 
     } catch (error) {
       console.error(
-        'Etihad Prime Supplies update check failed:',
+        'Ihsan Sweets & Supplies update check failed:',
         error
       );
     }
@@ -4500,7 +4500,7 @@ if ('serviceWorker' in navigator) {
     const panel=document.createElement('div');
     panel.id='etihadStartupRecovery';
     panel.style.cssText='position:fixed;inset:12px;z-index:2147483646;display:block;visibility:visible;background:#fff;color:#102a43;padding:22px;border:2px solid #c9a04e;border-radius:14px;box-shadow:0 3px 25px #0004;font-family:Arial;max-width:520px;margin:auto;max-height:calc(100vh - 24px);overflow:auto';
-    panel.innerHTML='<h3 style="margin-top:0">Etihad Prime Supplies — Secure startup</h3><p>The secure sign-in service has not started. Your business records remain locked and have not been changed.</p><p>Check your internet connection, then reload Etihad Prime Supplies. If this message continues, the authentication service could not be reached.</p><button type="button" id="etihadStartupRetry" style="padding:11px 18px;background:#1769aa;color:white;border:0;border-radius:7px">Reload securely</button>';
+    panel.innerHTML='<h3 style="margin-top:0">Ihsan Sweets & Supplies — Secure startup</h3><p>The secure sign-in service has not started. Your business records remain locked and have not been changed.</p><p>Check your internet connection, then reload Ihsan Sweets & Supplies. If this message continues, the authentication service could not be reached.</p><button type="button" id="etihadStartupRetry" style="padding:11px 18px;background:#1769aa;color:white;border:0;border-radius:7px">Reload securely</button>';
     document.body.appendChild(panel);
     document.getElementById('etihadStartupRetry').addEventListener('click',function(){window.location.reload();});
   },4000);
@@ -4533,7 +4533,7 @@ if ('serviceWorker' in navigator) {
   panel.id = 'etihadCloudPanel';
   panel.style.cssText = 'position:fixed;inset:12px;z-index:2147483647;background:#fff;color:#102a43;visibility:visible;display:block;padding:18px;border:2px solid #1769aa;border-radius:14px;box-shadow:0 3px 25px #0004;font-family:Arial;max-width:520px;margin:auto;overflow:auto;max-height:calc(100vh - 24px);';
   panel.innerHTML = `
-    <h3 style="margin:0 0 12px;color:#102a43">Etihad Prime Supplies — Secure Company Login</h3>
+    <h3 style="margin:0 0 12px;color:#102a43">Ihsan Sweets & Supplies — Secure Company Login</h3>
     <div id="etihadCloudLogin">
       <p style="font-size:13px">Sign in with your authorized company account to open the ERP.</p>
       <label>Email</label><input id="etCloudEmail" type="email" autocomplete="username" placeholder="Your company email" style="width:100%;box-sizing:border-box;padding:11px;margin:5px 0 10px">
@@ -4564,13 +4564,13 @@ if ('serviceWorker' in navigator) {
   const keyFor = r => String(r?.id ?? r?.key ?? '');
   const collectionData = () => Object.fromEntries(COLLECTIONS.map(k=>[k,readLocal(k)]));
   function backupLocal(){
-    const blob=new Blob([JSON.stringify({app:'Etihad Prime Supplies',backupDate:new Date().toISOString(),records:collectionData()},null,2)],{type:'application/json'});
+    const blob=new Blob([JSON.stringify({app:'Ihsan Sweets & Supplies',backupDate:new Date().toISOString(),records:collectionData()},null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='Etihad-Traders-Safety-Backup-'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
   }
   async function sessionUser(){ const r=await client.auth.getSession(); if(r.error)throw r.error; return r.data.session?.user||null; }
   async function membership(user){
     const r=await client.from('etihad_memberships').select('role,active,branch_ids,permissions').eq('org_id',ORG_ID).eq('user_id',user.id).maybeSingle();
-    if(r.error)throw r.error; if(!r.data||!r.data.active)throw new Error('This account is not an active Etihad Prime Supplies member. Ask the owner to authorize it.'); return r.data;
+    if(r.error)throw r.error; if(!r.data||!r.data.active)throw new Error('This account is not an active Ihsan Sweets & Supplies member. Ask the owner to authorize it.'); return r.data;
   }
   function revealApp(){ $('etCloudClose').style.display='inline-block'; document.body.classList.add('etihad-auth-ready'); panel.style.display='none'; }
   function showLogin(){ $('etCloudClose').style.display='none'; document.body.classList.remove('etihad-auth-ready'); panel.style.display='block'; $('etihadCloudLogin').style.display='block'; $('etihadCloudControls').style.display='none'; }
@@ -4753,7 +4753,7 @@ if ('serviceWorker' in navigator) {
   async function authorizeAndOpen(){
     let user;
     try{ user=await sessionUser(); }catch(e){ showLogin();message('Unable to verify your login session. Connect to the internet and try again. '+(e.message||String(e)));return; }
-    if(!user){showLogin();message('Please log in with your authorized Etihad Prime Supplies account.');return;}
+    if(!user){showLogin();message('Please log in with your authorized Ihsan Sweets & Supplies account.');return;}
     try{
       message('Verifying your company membership…');
       let m;
@@ -4885,7 +4885,7 @@ if ('serviceWorker' in navigator) {
       const snapshotId='snapshot_'+Date.now();
       const snapshotBranchId=String(records.mberp_branches[0]?.id||'');
       if(!snapshotBranchId||!records.mberp_branches.some(b=>String(b?.id||'')===snapshotBranchId))throw new Error('Snapshot stopped: a valid company branch reference could not be confirmed.');
-      const snapshot={id:snapshotId,app:'Etihad Prime Supplies',backupVersion:1,backupDate:new Date().toISOString(),createdBy:user.id,branchId:snapshotBranchId,cloudRecordCount:total,records};
+      const snapshot={id:snapshotId,app:'Ihsan Sweets & Supplies',backupVersion:1,backupDate:new Date().toISOString(),createdBy:user.id,branchId:snapshotBranchId,cloudRecordCount:total,records};
       const saved=await client.from('etihad_records').upsert({org_id:ORG_ID,collection:'etihad_backup_snapshots',record_id:snapshotId,branch_ids:[snapshotBranchId],data:snapshot,updated_by:user.id},{onConflict:'org_id,collection,record_id'});
       if(saved.error)throw saved.error;
       const check=await client.from('etihad_records').select('record_id,data').eq('org_id',ORG_ID).eq('collection','etihad_backup_snapshots').eq('record_id',snapshotId).single();
@@ -4911,7 +4911,7 @@ if ('serviceWorker' in navigator) {
     const snapshotId='snapshot_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
     const snapshotBranchId=String(records.mberp_branches[0]?.id||'');
     if(!snapshotBranchId||!records.mberp_branches.some(b=>String(b?.id||'')===snapshotBranchId))throw new Error('Safety snapshot stopped: a valid company branch reference could not be confirmed.');
-    const snapshot={id:snapshotId,app:'Etihad Prime Supplies',backupVersion:1,backupDate:new Date().toISOString(),createdBy:user.id,branchId:snapshotBranchId,cloudRecordCount:total,records};
+    const snapshot={id:snapshotId,app:'Ihsan Sweets & Supplies',backupVersion:1,backupDate:new Date().toISOString(),createdBy:user.id,branchId:snapshotBranchId,cloudRecordCount:total,records};
     const saved=await client.from('etihad_records').upsert({org_id:ORG_ID,collection:'etihad_backup_snapshots',record_id:snapshotId,branch_ids:[snapshotBranchId],data:snapshot,updated_by:user.id},{onConflict:'org_id,collection,record_id'});
     if(saved.error)throw saved.error;
     const check=await client.from('etihad_records').select('record_id,data').eq('org_id',ORG_ID).eq('collection','etihad_backup_snapshots').eq('record_id',snapshotId).single();
@@ -4940,7 +4940,7 @@ if ('serviceWorker' in navigator) {
       select.innerHTML='<option value="">Select a saved snapshot</option>';
       for(const row of (result.data||[])){
         const snap=row.data||{};
-        if(snap.app!=='Etihad Prime Supplies'||!snap.records||COLLECTIONS.some(k=>!Array.isArray(snap.records[k])))continue;
+        if(snap.app!=='Ihsan Sweets & Supplies'||!snap.records||COLLECTIONS.some(k=>!Array.isArray(snap.records[k])))continue;
         const option=document.createElement('option');option.value=row.record_id;
         option.textContent=(snap.backupDate?new Date(snap.backupDate).toLocaleString():'Undated')+' — '+(Number(snap.cloudRecordCount)||0)+' records — '+row.record_id;
         select.appendChild(option);
@@ -4959,7 +4959,7 @@ if ('serviceWorker' in navigator) {
       const found=await client.from('etihad_records').select('record_id,data').eq('org_id',ORG_ID).eq('collection','etihad_backup_snapshots').eq('record_id',snapshotId).single();
       if(found.error)throw found.error;
       const snapshot=found.data?.data;
-      if(!snapshot||snapshot.app!=='Etihad Prime Supplies'||!snapshot.records||COLLECTIONS.some(k=>!Array.isArray(snapshot.records[k])))throw new Error('Snapshot validation failed. No records were changed.');
+      if(!snapshot||snapshot.app!=='Ihsan Sweets & Supplies'||!snapshot.records||COLLECTIONS.some(k=>!Array.isArray(snapshot.records[k])))throw new Error('Snapshot validation failed. No records were changed.');
       const counts=COLLECTIONS.map(k=>k+': '+snapshot.records[k].length);
       const total=COLLECTIONS.reduce((n,k)=>n+snapshot.records[k].length,0);
       const preview='Snapshot date: '+(snapshot.backupDate||'unknown')+'\nTotal records: '+total+'\n\n'+counts.join('\n')+'\n\nRestore will UPSERT these records by ID. Records not included in this snapshot will be kept; newer versions of matching records will be replaced. A fresh cloud safety snapshot will be created first. Continue?';
@@ -5034,7 +5034,7 @@ if ('serviceWorker' in navigator) {
   }
   $('etCloudLoadDeletionHistory').onclick=async()=>{const button=$('etCloudLoadDeletionHistory');button.disabled=true;try{await loadCloudDeletionHistory();message('Cloud deletion history loaded.');}catch(e){message('Could not load cloud deletion history: '+(e.message||String(e)));}finally{button.disabled=false;}};
   $('etCloudLogout').onclick=async()=>{
-    if(!confirm('Log out of Etihad Prime Supplies on this device?'))return;
+    if(!confirm('Log out of Ihsan Sweets & Supplies on this device?'))return;
     try{const r=await client.auth.signOut();if(r.error)throw r.error;document.body.classList.remove('etihad-auth-ready');location.reload();}
     catch(e){message('Logout failed: '+(e.message||String(e)));}
   };
@@ -5141,7 +5141,7 @@ if ('serviceWorker' in navigator) {
  if(settings){
   settings.querySelector('h3')?.replaceWith(Object.assign(document.createElement('h3'),{textContent:'Settings & Personalisation'}));
   const panel=document.createElement('div');panel.className='panel';panel.id='etihadAppearanceSettings';
-  panel.innerHTML=`<h3>Appearance & Theme</h3><p class="muted">Choose the look that feels best for your business. Your selection is saved on this device.</p><div class="etihad-theme-options"><button type="button" class="etihad-theme-choice" data-etihad-theme="light" aria-pressed="false"><i class="etihad-theme-swatch" style="background:#f4f7fb;border:1px solid #cbd5e1"></i>Light<span>Bright, clean workspace</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="dark" aria-pressed="false"><i class="etihad-theme-swatch" style="background:#111827"></i>Dark<span>Comfortable low-light view</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="emerald" aria-pressed="false"><i class="etihad-theme-swatch" style="background:#07866d"></i>Emerald<span>Fresh green business style</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="blackgold" aria-pressed="false"><i class="etihad-theme-swatch" style="background:linear-gradient(135deg,#080808 50%,#d6b45c 50%)"></i>Black & Gold<span>Signature luxury brand finish</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="ocean" aria-pressed="false"><i class="etihad-theme-swatch" style="background:linear-gradient(135deg,#082f49,#0e7490)"></i>Ocean Blue<span>Confident modern business blue</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="graphite" aria-pressed="false"><i class="etihad-theme-swatch" style="background:linear-gradient(135deg,#171b22,#657184)"></i>Graphite<span>Minimal professional dark workspace</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="sand" aria-pressed="false"><i class="etihad-theme-swatch" style="background:linear-gradient(135deg,#f7f0e2,#c5a46d)"></i>Warm Sand<span>Soft elegant neutral workspace</span></button></div><p id="etihadCurrentTheme" class="muted" aria-live="polite"></p><div class="etihad-subheading"><h3>Business Logo</h3></div><p class="muted">Upload your shop or company logo. It will appear beside Etihad Prime Supplies at the top of the app and be saved on this device.</p><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0"><img id="etihadLogoPreview" class="etihad-logo-preview" alt="Business logo preview"><div style="flex:1;min-width:220px"><label for="etihadLogoFile">Choose logo image</label><input id="etihadLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><small class="muted">PNG, JPG, WEBP or SVG · Maximum 2 MB</small></div></div><button type="button" class="btn gray" id="etihadRemoveLogo">Remove Logo</button><p id="etihadLogoStatus" class="muted" aria-live="polite"></p>`;
+  panel.innerHTML=`<h3>Appearance & Theme</h3><p class="muted">Choose the look that feels best for your business. Your selection is saved on this device.</p><div class="etihad-theme-options"><button type="button" class="etihad-theme-choice" data-etihad-theme="light" aria-pressed="false"><i class="etihad-theme-swatch" style="background:#f4f7fb;border:1px solid #cbd5e1"></i>Light<span>Bright, clean workspace</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="dark" aria-pressed="false"><i class="etihad-theme-swatch" style="background:#111827"></i>Dark<span>Comfortable low-light view</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="emerald" aria-pressed="false"><i class="etihad-theme-swatch" style="background:#07866d"></i>Emerald<span>Fresh green business style</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="blackgold" aria-pressed="false"><i class="etihad-theme-swatch" style="background:linear-gradient(135deg,#080808 50%,#d6b45c 50%)"></i>Black & Gold<span>Signature luxury brand finish</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="ocean" aria-pressed="false"><i class="etihad-theme-swatch" style="background:linear-gradient(135deg,#082f49,#0e7490)"></i>Ocean Blue<span>Confident modern business blue</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="graphite" aria-pressed="false"><i class="etihad-theme-swatch" style="background:linear-gradient(135deg,#171b22,#657184)"></i>Graphite<span>Minimal professional dark workspace</span></button><button type="button" class="etihad-theme-choice" data-etihad-theme="sand" aria-pressed="false"><i class="etihad-theme-swatch" style="background:linear-gradient(135deg,#f7f0e2,#c5a46d)"></i>Warm Sand<span>Soft elegant neutral workspace</span></button></div><p id="etihadCurrentTheme" class="muted" aria-live="polite"></p><div class="etihad-subheading"><h3>Business Logo</h3></div><p class="muted">Upload your shop or company logo. It will appear beside Ihsan Sweets & Supplies at the top of the app and be saved on this device.</p><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0"><img id="etihadLogoPreview" class="etihad-logo-preview" alt="Business logo preview"><div style="flex:1;min-width:220px"><label for="etihadLogoFile">Choose logo image</label><input id="etihadLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><small class="muted">PNG, JPG, WEBP or SVG · Maximum 2 MB</small></div></div><button type="button" class="btn gray" id="etihadRemoveLogo">Remove Logo</button><p id="etihadLogoStatus" class="muted" aria-live="polite"></p>`;
   const backupHeading=settings.querySelector('h3');backupHeading?.after(panel);
   const backupPanels=[...settings.querySelectorAll('.panel')];
   if(backupPanels.length>1){const h=backupPanels[1].querySelector('h3');if(h)h.textContent='Data Backup & Restore';}
@@ -5151,7 +5151,7 @@ if ('serviceWorker' in navigator) {
  const brand=header?.firstElementChild;
  if(brand&&!$('etihadHeaderLogo')){
   brand.classList.add('etihad-brand');
-  const img=document.createElement('img');img.id='etihadHeaderLogo';img.className='etihad-brand-logo';img.alt='Etihad Prime Supplies logo';
+  const img=document.createElement('img');img.id='etihadHeaderLogo';img.className='etihad-brand-logo';img.alt='Ihsan Sweets & Supplies logo';
   const copy=document.createElement('div');copy.className='etihad-brand-copy';while(brand.firstChild)copy.appendChild(brand.firstChild);brand.appendChild(img);brand.appendChild(copy);
  }
  function setLogo(data){
@@ -5542,7 +5542,7 @@ body.etihad-emerald th{background:#eaf6f0;color:#426e5d}body.etihad-emerald td{c
  $('etihadSalesReturnButton')?.addEventListener('click',()=>{
   const route=nav.querySelector('button[data-tab="returns"]');
   if(route){route.click();return;}
-  alert('Sales Returns workspace could not be opened. Please refresh Etihad Prime Supplies.');
+  alert('Sales Returns workspace could not be opened. Please refresh Ihsan Sweets & Supplies.');
  });
  salesPage?.querySelectorAll('[data-sales-view]').forEach(b=>b.addEventListener('click',()=>{
   currentView=b.dataset.salesView;
@@ -5724,7 +5724,7 @@ body.etihad-emerald th{background:#eaf6f0;color:#426e5d}body.etihad-emerald td{c
    const total=(record.items||[]).reduce((n,x)=>n+Number(x.qty||0)*Number(x.price||0),0);
    const popup=window.open('','_blank','width=850,height=750');
    if(!popup)return alert('Please allow pop-ups to print or save this document as PDF.');
-   popup.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(record.number)+'</title><style>body{font:14px Arial,sans-serif;color:#222;padding:30px}h1{margin-bottom:4px}small{color:#666}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ccc;padding:10px;text-align:left}th{background:#f2f2f2}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:22px}.notes{margin-top:24px;white-space:pre-wrap}</style></head><body><h1>ETIHAD PRIME SUPPLIES</h1><small>'+(isOrder?'CUSTOMER SALES ORDER':'SALES QUOTATION')+'</small><div class="meta"><div><b>Document No:</b> '+esc(record.number)+'</div><div><b>Date:</b> '+esc(record.date||'')+'</div><div><b>Customer:</b> '+esc(record.customer||'Walk-in Customer')+'</div><div><b>Phone:</b> '+esc(record.phone||'—')+'</div><div><b>Branch:</b> '+esc(record.branchName||'—')+'</div><div><b>Status:</b> '+esc(record.status||(isOrder?'Open':'Draft'))+'</div></div><table><thead><tr><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Subtotal</th></tr></thead><tbody>'+lines+'</tbody></table><p class="total">Total: PKR '+money(total)+'</p><p class="notes"><b>Notes:</b> '+esc(record.notes||'—')+'</p><p><small>'+(isOrder?'Order only — stock is not deducted until invoiced.':'Quotation only — not a tax invoice and does not deduct stock.')+'</small></p><script>window.onload=function(){window.print();};<\\/script></body></html>');
+   popup.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(record.number)+'</title><style>body{font:14px Arial,sans-serif;color:#222;padding:30px}h1{margin-bottom:4px}small{color:#666}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ccc;padding:10px;text-align:left}th{background:#f2f2f2}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:22px}.notes{margin-top:24px;white-space:pre-wrap}</style></head><body><h1>IHSAN SWEETS & SUPPLIES</h1><small>'+(isOrder?'CUSTOMER SALES ORDER':'SALES QUOTATION')+'</small><div class="meta"><div><b>Document No:</b> '+esc(record.number)+'</div><div><b>Date:</b> '+esc(record.date||'')+'</div><div><b>Customer:</b> '+esc(record.customer||'Walk-in Customer')+'</div><div><b>Phone:</b> '+esc(record.phone||'—')+'</div><div><b>Branch:</b> '+esc(record.branchName||'—')+'</div><div><b>Status:</b> '+esc(record.status||(isOrder?'Open':'Draft'))+'</div></div><table><thead><tr><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Subtotal</th></tr></thead><tbody>'+lines+'</tbody></table><p class="total">Total: PKR '+money(total)+'</p><p class="notes"><b>Notes:</b> '+esc(record.notes||'—')+'</p><p><small>'+(isOrder?'Order only — stock is not deducted until invoiced.':'Quotation only — not a tax invoice and does not deduct stock.')+'</small></p><script>window.onload=function(){window.print();};<\\/script></body></html>');
    popup.document.close();return;
   }
   if(t.matches('[data-workflow-create]')){showForm(t.dataset.workflowCreate==='order'?'order':'quote');return;}
@@ -6158,13 +6158,13 @@ body.etihad-emerald th{background:#eaf6f0;color:#426e5d}body.etihad-emerald td{c
  async function scanFrame(){if(!stream||!detector||locked)return;try{if(video.readyState>=2){const codes=await detector.detect(video);if(codes.length&&codes[0].rawValue){locked=true;const value=codes[0].rawValue;stopCamera();addByCode(value);return;}}}catch(e){message.textContent='Scanning… keep the barcode steady and well lit.';}if(stream)raf=requestAnimationFrame(scanFrame);}
  function loadZXing(){if(window.ZXingBrowser?.BrowserMultiFormatReader)return Promise.resolve();if(window.etihadZXingLoadPromise)return window.etihadZXingLoadPromise;window.etihadZXingLoadPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://unpkg.com/@zxing/browser@0.1.5/umd/index.min.js';script.async=true;script.onload=()=>window.ZXingBrowser?.BrowserMultiFormatReader?resolve():reject(new Error('Scanner library did not initialize'));script.onerror=()=>reject(new Error('Could not load scanner library'));document.head.appendChild(script);});return window.etihadZXingLoadPromise;}
  start.addEventListener('click',async()=>{
-  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){alert('Camera access requires HTTPS. Open Etihad Prime Supplies using its https:// website address and allow camera permission.');return;}
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){alert('Camera access requires HTTPS. Open Ihsan Sweets & Supplies using its https:// website address and allow camera permission.');return;}
   start.disabled=true;message.textContent='Starting camera…';camera.style.display='block';start.style.display='none';stop.style.display='';
   try{
    if('BarcodeDetector' in window){try{detector=new BarcodeDetector({formats:['code_128','code_39','ean_13','ean_8','upc_a','upc_e','itf','qr_code','codabar','data_matrix']});stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});video.srcObject=stream;message.textContent='Camera active — hold the barcode steady inside the frame.';await video.play();scanFrame();return;}catch(nativeError){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}video.srcObject=null;detector=null;message.textContent='Starting compatible barcode scanner…';}}
    await loadZXing();const Reader=window.ZXingBrowser.BrowserMultiFormatReader,reader=new Reader();const devices=await reader.listVideoInputDevices();const rearCamera=devices.find(d=>/back|rear|environment/i.test(d.label));message.textContent='Camera active — point it at the barcode.';
    zxingControls=await reader.decodeFromVideoDevice(rearCamera?.deviceId,video,(result,error,controls)=>{if(controls&&!zxingControls)zxingControls=controls;if(result&&!locked){locked=true;const value=result.getText();stopCamera();addByCode(value);}});
-  }catch(e){stopCamera();alert('Camera scanner could not start. Check camera permission and internet connection, then reload Etihad Prime Supplies. Details: '+(e&&e.message?e.message:'Unknown error'));}
+  }catch(e){stopCamera();alert('Camera scanner could not start. Check camera permission and internet connection, then reload Ihsan Sweets & Supplies. Details: '+(e&&e.message?e.message:'Unknown error'));}
   finally{start.disabled=false;}
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(stream||zxingControls))stopCamera();});branch.addEventListener('change',()=>{input.value='';});window.addEventListener('pagehide',stopCamera);
@@ -6259,7 +6259,7 @@ body.etihad-dark #employees .hr-tabs button.active{background:#c49a45;color:#171
    }
   }
   let logo='';try{logo=localStorage.getItem('etihad_business_logo')||'';}catch(_){}
-  const logoHtml=logo?`<img class="id-logo" src="${logo}" alt="Etihad Prime Supplies logo">`:'<div class="id-logo-text">EPS</div>';
+  const logoHtml=logo?`<img class="id-logo" src="${logo}" alt="Ihsan Sweets & Supplies logo">`:'<div class="id-logo-text">ISS</div>';
   const photoHtml=photo?`<img class="id-photo" src="${photo}" alt="Employee photo">`:`<div class="id-photo id-placeholder">${esc((p?.full_name||'E').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>`;
   const name=esc(p?.full_name||'Employee');
   const body=`<style>
@@ -6272,9 +6272,9 @@ body.etihad-dark #employees .hr-tabs button.active{background:#c49a45;color:#171
   .id-back{background:linear-gradient(145deg,#fff,#f4f0e5);padding:5mm;color:#1b2733}.id-back-head{display:flex;align-items:center;gap:3mm;border-bottom:.5mm solid #b48a3a;padding-bottom:3mm}.id-back-head .id-logo{border:1px solid #ddd}.id-back-title{font-size:9pt;font-weight:900;letter-spacing:1pt}.id-back-sub{font-size:6pt;color:#8a6b2e;margin-top:1mm}.id-return{margin:5mm 0 3mm;text-align:center;font-size:10pt;font-weight:900;color:#8a6828;letter-spacing:.5pt}.id-instruction{font-size:7pt;line-height:1.55;text-align:center;margin:0 3mm 4mm}.id-contact{border:1px solid #d8c79f;border-radius:2mm;padding:3mm;font-size:6.5pt;line-height:1.8;background:#fff}.id-contact b{color:#8a6828}.id-warning{font-size:6pt;text-align:center;margin-top:3mm;color:#555}.id-back-foot{position:absolute;bottom:3mm;left:5mm;right:5mm;text-align:center;border-top:1px solid #d7c59a;padding-top:2mm;font-size:5.5pt;letter-spacing:1pt;color:#8a6828;font-weight:800}
   @media print{.id-card{box-shadow:none}.id-sheet{break-after:page}.id-sheet:last-child{break-after:auto}}
   </style>
-  <section class="id-sheet"><div class="id-card id-front"><div class="id-top">${logoHtml}<div><div class="id-company">${esc((window.etihadGetCompanyProfile?.().name)||'ETIHAD PRIME SUPPLIES')}</div><div class="id-sub">${esc((window.etihadGetCompanyProfile?.().tagline)||'WHOLESALE · RETAIL · DISTRIBUTION')}</div></div></div><div class="id-main">${photoHtml}<div class="id-info"><div class="id-type">OFFICIAL EMPLOYEE ID</div><div class="id-name">${name}</div><div class="id-designation">${esc(p?.designation||roleLabel(m.role))}</div><div class="id-number">${esc(code)}</div><div class="id-branch">Branch: ${esc(branchLabel(m.branch_ids))}</div></div></div><div class="id-footer"><span>PROPERTY OF ETIHAD PRIME SUPPLIES</span><span>NON-TRANSFERABLE</span></div></div></section>
-  <section class="id-sheet"><div class="id-card id-back"><div class="id-back-head">${logoHtml}<div><div class="id-back-title">ETIHAD PRIME SUPPLIES</div><div class="id-back-sub">EMPLOYEE IDENTIFICATION</div></div></div><div class="id-return">IF FOUND, PLEASE RETURN</div><p class="id-instruction">This card remains the property of Etihad Prime Supplies. If found, kindly return it to the company or contact the employee’s branch.</p><div class="id-contact"><b>RETURN TO:</b> Etihad Prime Supplies<br><b>Employee:</b> ${name}<br><b>Employee ID:</b> ${esc(code)}<br><b>Company phone:</b> ${esc((window.etihadGetCompanyProfile?.().phone)||'Not configured')}<br><b>Company address:</b> ${esc((window.etihadGetCompanyProfile?.().address)||'Not configured')}</div><div class="id-warning">If this card is lost, please notify the company immediately.</div><div class="id-back-foot">TRUST · SERVICE · INTEGRITY</div></div></section>`;
-  printDocument('Etihad Prime Supplies — Two-sided Employee ID Card',body);
+  <section class="id-sheet"><div class="id-card id-front"><div class="id-top">${logoHtml}<div><div class="id-company">${esc((window.etihadGetCompanyProfile?.().name)||'IHSAN SWEETS & SUPPLIES')}</div><div class="id-sub">${esc((window.etihadGetCompanyProfile?.().tagline)||'WHOLESALE · RETAIL · DISTRIBUTION')}</div></div></div><div class="id-main">${photoHtml}<div class="id-info"><div class="id-type">OFFICIAL EMPLOYEE ID</div><div class="id-name">${name}</div><div class="id-designation">${esc(p?.designation||roleLabel(m.role))}</div><div class="id-number">${esc(code)}</div><div class="id-branch">Branch: ${esc(branchLabel(m.branch_ids))}</div></div></div><div class="id-footer"><span>PROPERTY OF IHSAN SWEETS & SUPPLIES</span><span>NON-TRANSFERABLE</span></div></div></section>
+  <section class="id-sheet"><div class="id-card id-back"><div class="id-back-head">${logoHtml}<div><div class="id-back-title">IHSAN SWEETS & SUPPLIES</div><div class="id-back-sub">EMPLOYEE IDENTIFICATION</div></div></div><div class="id-return">IF FOUND, PLEASE RETURN</div><p class="id-instruction">This card remains the property of Ihsan Sweets & Supplies. If found, kindly return it to the company or contact the employee’s branch.</p><div class="id-contact"><b>RETURN TO:</b> Ihsan Sweets & Supplies<br><b>Employee:</b> ${name}<br><b>Employee ID:</b> ${esc(code)}<br><b>Company phone:</b> ${esc((window.etihadGetCompanyProfile?.().phone)||'Not configured')}<br><b>Company address:</b> ${esc((window.etihadGetCompanyProfile?.().address)||'Not configured')}</div><div class="id-warning">If this card is lost, please notify the company immediately.</div><div class="id-back-foot">TRUST · SERVICE · INTEGRITY</div></div></section>`;
+  printDocument('Ihsan Sweets & Supplies — Two-sided Employee ID Card',body);
  }
  function editEmployee(uid){const m=memberships.find(x=>x.user_id===uid),p=profiles.find(x=>x.user_id===uid);if(!m)return;editing=uid;const box=$('hrEditPanel');box.hidden=false;box.innerHTML=`<div class="hr-pane-head"><h3>Edit employee & access</h3><button type="button" id="hrEditClose">Close</button></div><div class="hr-form-grid"><label>Full name<input id="heName" value="${esc(p?.full_name||'')}"></label><label>Email<input id="heEmail" value="${esc(p?.email||'')}" readonly></label><label>Phone<input id="hePhone" value="${esc(p?.phone||'')}"></label><label>Designation<input id="heDesignation" value="${esc(p?.designation||'')}"></label><label>Joining date<input id="heJoining" type="date" value="${esc(p?.joining_date||'')}"></label><label>Basic salary (PKR)<input id="heSalary" type="number" min="0" step="0.01" value="${Number(p?.base_salary||0)}"></label><label>Pay frequency<select id="heFrequency"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="daily">Daily</option></select></label><label>Payment method<select id="heMethod"><option>Cash</option><option>Bank Transfer</option><option>Cheque</option><option>Mobile Wallet</option></select></label><label>Role<select id="heRole"><option value="cashier">Cashier</option><option value="stockkeeper">Stockkeeper</option><option value="accountant">Accountant</option><option value="manager">Manager</option></select></label></div><div class="hr-access-grid"><div><h4>Branch access</h4><div id="heBranches">${branchChecksHtml(m.branch_ids||[])}</div></div><div><h4>Permissions</h4><div class="hr-check-grid" id="hePerms">${checksHtml('',Object.keys(m.permissions||{}).filter(k=>m.permissions[k]))}</div></div></div><button type="button" class="hr-primary" id="hrSaveEdit">Save employee changes</button><p id="hrEditStatus" class="hr-status"></p>`;
   $('heRole').value=m.role;$('heFrequency').value=p?.pay_frequency||'monthly';$('heMethod').value=p?.payment_method||'Cash';$('hrEditClose').onclick=()=>{box.hidden=true;editing=null};$('hrSaveEdit').onclick=async()=>{const status=$('hrEditStatus');const branches=[...box.querySelectorAll('[data-hr-branch]:checked')].map(x=>x.dataset.hrBranch);if(!branches.length){status.textContent='Select at least one branch.';return;}const salary=Number($('heSalary').value);if(!Number.isFinite(salary)||salary<0){status.textContent='Enter a valid salary.';return;}const permissions=Object.fromEntries(perms.map(([k])=>[k,!!box.querySelector(`[data-hr-perm="${k}"]`)?.checked]));const b=$('hrSaveEdit');b.disabled=true;status.textContent='Saving access and employee profile…';try{const [a,c]=await Promise.all([db.from('etihad_memberships').update({role:$('heRole').value,branch_ids:branches,permissions}).eq('org_id',ORG).eq('user_id',uid),db.from('etihad_employee_profiles').upsert({org_id:ORG,user_id:uid,employee_code:p?.employee_code||('ET-'+uid.replace(/-/g,'').slice(0,8).toUpperCase()),full_name:$('heName').value.trim(),email:p?.email||'',phone:$('hePhone').value.trim(),designation:$('heDesignation').value.trim(),joining_date:$('heJoining').value||null,base_salary:salary,pay_frequency:$('heFrequency').value,payment_method:$('heMethod').value},{onConflict:'org_id,user_id'})]);if(a.error)throw a.error;if(c.error)throw c.error;status.textContent='Employee updated successfully.';await loadWorkspace();}catch(e){status.textContent='Could not save: '+e.message;}finally{b.disabled=false;}};
@@ -6287,12 +6287,12 @@ body.etihad-dark #employees .hr-tabs button.active{background:#c49a45;color:#171
  function renderPayroll(){const owner=membership?.role==='owner';$('hrPayrollRows').innerHTML=payroll.map(x=>`<tr><td>${esc(String(x.period_month).slice(0,7))}</td><td><strong>${esc(x.employee_name)}</strong><small class="hr-sub">${esc(x.employee_code)}</small></td><td>${money(x.net_salary)}</td><td><span class="hr-pill ${x.payment_status==='paid'?'on':'off'}">${x.payment_status==='paid'?'Paid':'Unpaid'}</span></td><td><div class="hr-actions"><button data-pay-action="print" data-pay-id="${x.id}">Payslip / PDF</button>${owner&&x.payment_status!=='paid'?`<button data-pay-action="paid" data-pay-id="${x.id}">Mark paid</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="5">No payroll records yet.</td></tr>';const paid=payroll.filter(x=>x.payment_status==='paid').reduce((n,x)=>n+Number(x.net_salary||0),0),due=payroll.filter(x=>x.payment_status!=='paid').reduce((n,x)=>n+Number(x.net_salary||0),0);$('hrPayrollCount').textContent=payroll.length;$('hrPaidTotal').textContent=money(paid);$('hrDueTotal').textContent=money(due);}
  function printSlip(x){
   let logo='';try{logo=localStorage.getItem('etihad_business_logo')||'';}catch(_){}
-  const logoHtml=logo?`<img src="${logo}" alt="Etihad Prime Supplies logo" style="width:62px;height:52px;object-fit:contain">`:'<div style="width:62px;height:52px;display:grid;place-items:center;background:#172635;color:#d8b86a;font-size:22px;font-weight:900;border-radius:8px">EPS</div>';
+  const logoHtml=logo?`<img src="${logo}" alt="Ihsan Sweets & Supplies logo" style="width:62px;height:52px;object-fit:contain">`:'<div style="width:62px;height:52px;display:grid;place-items:center;background:#172635;color:#d8b86a;font-size:22px;font-weight:900;border-radius:8px">ISS</div>';
   const period=esc(String(x.period_month).slice(0,7));
   const status=String(x.payment_status||'unpaid').toUpperCase();
-  printDocument('Etihad Prime Supplies — Payslip '+x.employee_code,`<style>
+  printDocument('Ihsan Sweets & Supplies — Payslip '+x.employee_code,`<style>
   @page{size:A4;margin:16mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#1d2939!important;background:#fff!important;padding:0!important;margin:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slip{max-width:760px;margin:0 auto;border:1px solid #d8dce2;border-radius:14px;overflow:hidden}.slip-head{background:#142332;color:#fff;padding:22px 26px;display:flex;align-items:center;gap:16px;border-bottom:5px solid #c5a45a}.slip-company{font-size:20px;font-weight:900;letter-spacing:1.8px}.slip-tag{font-size:10px;color:#e2ca8f;letter-spacing:2px;margin-top:5px}.slip-title{margin-left:auto;text-align:right}.slip-title strong{display:block;font-size:20px;letter-spacing:2px}.slip-title span{font-size:11px;color:#e2ca8f}.slip-body{padding:25px 28px}.slip-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.slip-meta div{background:#f6f7f8;border:1px solid #e7e9ed;border-radius:8px;padding:11px 13px}.slip-meta small{display:block;color:#667085;font-size:10px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}.slip-meta b{font-size:13px}.slip-table{width:100%;border-collapse:collapse;margin-top:10px}.slip-table th{background:#f0ece2;color:#6f5524;text-align:left;font-size:11px;padding:12px}.slip-table td{border-bottom:1px solid #e8eaed;padding:13px 12px;font-size:12px}.slip-table td:last-child,.slip-table th:last-child{text-align:right}.slip-net{margin:20px 0 12px;background:#142332;color:#fff;border-radius:9px;padding:17px 19px;display:flex;align-items:center;justify-content:space-between}.slip-net span{font-size:13px;letter-spacing:1px}.slip-net strong{font-size:22px;color:#e6c878}.slip-status{display:inline-block;border-radius:30px;padding:6px 12px;background:${status==='PAID'?'#e5f5eb':'#fff3d9'};color:${status==='PAID'?'#17653a':'#8a5b10'};font-weight:800;font-size:10px}.slip-notes{font-size:11px;color:#667085;margin-top:18px;padding:12px;background:#f7f8fa;border-radius:7px}.slip-sign{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:52px}.slip-sign div{border-top:1px solid #89909a;padding-top:8px;font-size:10px;color:#667085;text-align:center}.slip-foot{text-align:center;border-top:1px solid #e5e7eb;margin-top:28px;padding-top:13px;color:#8a6b2e;font-size:9px;letter-spacing:1px}.slip-foot small{display:block;color:#98a2b3;margin-top:5px;letter-spacing:0}@media print{.slip{border-radius:0}}
-  </style><div class="slip"><header class="slip-head">${logoHtml}<div><div class="slip-company">${esc((window.etihadGetCompanyProfile?.().name)||'ETIHAD PRIME SUPPLIES')}</div><div class="slip-tag">${esc((window.etihadGetCompanyProfile?.().tagline)||'WHOLESALE · RETAIL · DISTRIBUTION')}</div><div class="slip-contact">${esc((window.etihadGetCompanyProfile?.().phone)||'')}${(window.etihadGetCompanyProfile?.().email)||''?' · '+esc(window.etihadGetCompanyProfile().email):''}${(window.etihadGetCompanyProfile?.().address)||''?'<br>'+esc(window.etihadGetCompanyProfile().address):''}</div></div><div class="slip-title"><strong>PAYSLIP</strong><span>CONFIDENTIAL</span></div></header><main class="slip-body"><div class="slip-meta"><div><small>Employee name</small><b>${esc(x.employee_name)}</b></div><div><small>Employee ID</small><b>${esc(x.employee_code)}</b></div><div><small>Payroll period</small><b>${period}</b></div><div><small>Payment status</small><span class="slip-status">${esc(status)}</span></div><div><small>Payment date</small><b>${esc(x.payment_date||'Not paid yet')}</b></div><div><small>Payment method</small><b>${esc(x.payment_method||'Cash')}</b></div></div><table class="slip-table"><thead><tr><th>Salary description</th><th>Amount (PKR)</th></tr></thead><tbody><tr><td>Basic salary</td><td>${money(x.base_salary)}</td></tr><tr><td>Allowances</td><td>${money(x.allowances)}</td></tr><tr><td>Deductions</td><td>− ${money(x.deductions)}</td></tr></tbody></table><div class="slip-net"><span>NET PAYABLE</span><strong>${money(x.net_salary)}</strong></div>${x.notes?`<div class="slip-notes"><b>Notes:</b> ${esc(x.notes)}</div>`:''}<div class="slip-sign"><div>Employee acknowledgement</div><div>Authorized signature</div></div><div class="slip-foot">ETIHAD PRIME SUPPLIES · CONFIDENTIAL PAYROLL DOCUMENT<small>This is a computer-generated payslip. Please retain it for your records.</small></div></main></div>`);
+  </style><div class="slip"><header class="slip-head">${logoHtml}<div><div class="slip-company">${esc((window.etihadGetCompanyProfile?.().name)||'IHSAN SWEETS & SUPPLIES')}</div><div class="slip-tag">${esc((window.etihadGetCompanyProfile?.().tagline)||'WHOLESALE · RETAIL · DISTRIBUTION')}</div><div class="slip-contact">${esc((window.etihadGetCompanyProfile?.().phone)||'')}${(window.etihadGetCompanyProfile?.().email)||''?' · '+esc(window.etihadGetCompanyProfile().email):''}${(window.etihadGetCompanyProfile?.().address)||''?'<br>'+esc(window.etihadGetCompanyProfile().address):''}</div></div><div class="slip-title"><strong>PAYSLIP</strong><span>CONFIDENTIAL</span></div></header><main class="slip-body"><div class="slip-meta"><div><small>Employee name</small><b>${esc(x.employee_name)}</b></div><div><small>Employee ID</small><b>${esc(x.employee_code)}</b></div><div><small>Payroll period</small><b>${period}</b></div><div><small>Payment status</small><span class="slip-status">${esc(status)}</span></div><div><small>Payment date</small><b>${esc(x.payment_date||'Not paid yet')}</b></div><div><small>Payment method</small><b>${esc(x.payment_method||'Cash')}</b></div></div><table class="slip-table"><thead><tr><th>Salary description</th><th>Amount (PKR)</th></tr></thead><tbody><tr><td>Basic salary</td><td>${money(x.base_salary)}</td></tr><tr><td>Allowances</td><td>${money(x.allowances)}</td></tr><tr><td>Deductions</td><td>− ${money(x.deductions)}</td></tr></tbody></table><div class="slip-net"><span>NET PAYABLE</span><strong>${money(x.net_salary)}</strong></div>${x.notes?`<div class="slip-notes"><b>Notes:</b> ${esc(x.notes)}</div>`:''}<div class="slip-sign"><div>Employee acknowledgement</div><div>Authorized signature</div></div><div class="slip-foot">IHSAN SWEETS & SUPPLIES · CONFIDENTIAL PAYROLL DOCUMENT<small>This is a computer-generated payslip. Please retain it for your records.</small></div></main></div>`);
  }
  $('hrPayrollRows').addEventListener('click',async e=>{const b=e.target.closest('[data-pay-action]');if(!b)return;const x=payroll.find(p=>p.id===b.dataset.payId);if(!x)return;if(b.dataset.payAction==='print')printSlip(x);if(b.dataset.payAction==='paid'){if(!confirm('Mark this payroll as paid?'))return;const r=await db.from('etihad_payroll').update({payment_status:'paid',payment_date:new Date().toISOString().slice(0,10)}).eq('id',x.id);if(r.error){$('hrMainStatus').textContent=r.error.message;return;}await loadWorkspace();setTab('payroll');}});
  $('hrSavePayroll').addEventListener('click',async()=>{const status=$('hrPayStatusMsg'),btn=$('hrSavePayroll'),uid=$('hrPayEmployee').value,p=profiles.find(x=>x.user_id===uid),period=$('hrPayPeriod').value;if(!p||!period){status.textContent='Select an employee and payroll period.';return;}const base=Number($('hrPayBase').value||0),allow=Number($('hrPayAllowance').value||0),ded=Number($('hrPayDeduction').value||0),net=base+allow-ded;if([base,allow,ded].some(x=>!Number.isFinite(x)||x<0)||net<0){status.textContent='Check salary, allowance and deduction amounts.';return;}const row={org_id:ORG,employee_user_id:uid,employee_code:p.employee_code,employee_name:p.full_name,period_month:period+'-01',base_salary:base,allowances:allow,deductions:ded,net_salary:net,payment_status:$('hrPayStatus').value,payment_date:$('hrPayDate').value||null,payment_method:$('hrPayMethod').value,notes:$('hrPayNotes').value.trim(),created_by:user.id};btn.disabled=true;status.textContent='Saving payroll securely…';try{const r=await db.from('etihad_payroll').insert(row).select().single();if(r.error)throw r.error;status.textContent='Payroll saved. Payslip is ready below.';printSlip(r.data);$('hrPayAllowance').value='0';$('hrPayDeduction').value='0';$('hrPayNotes').value='';await loadWorkspace();setTab('payroll');}catch(e){status.textContent=e.code==='23505'?'A payroll record already exists for this employee and period. Open the existing payslip from Payroll History.':'Could not save payroll: '+e.message;}finally{btn.disabled=false;}});
@@ -6331,7 +6331,7 @@ body.etihad-dark #employees .hr-tabs button.active{background:#c49a45;color:#171
 <style id="etihad-premium-usability-polish">
 
 /* =========================================================
-   ETIHAD PRIME SUPPLIES — PREMIUM USABILITY & RESPONSIVE POLISH
+   IHSAN SWEETS & SUPPLIES — PREMIUM USABILITY & RESPONSIVE POLISH
    Visual-only layer: preserves existing ERP logic and data.
    ========================================================= */
 :root{
@@ -6475,7 +6475,7 @@ body.etihad-blackgold .panel,body.etihad-blackgold .card,body.etihad-blackgold #
   const panel=document.createElement('div');panel.className='panel';panel.id='etihadCompanyProfile';
   panel.innerHTML=`<h3>Company Profile & Leadership</h3><p class="muted">Maintain the official company details used on invoices, employee cards and payroll documents. These settings are saved on this device.</p>
   <div class="etihad-company-grid">
-   <label>Registered / display company name<input id="ecpName" maxlength="100" placeholder="Etihad Prime Supplies"></label>
+   <label>Registered / display company name<input id="ecpName" maxlength="100" placeholder="Ihsan Sweets & Supplies"></label>
    <label>Business type / tagline<input id="ecpTagline" maxlength="140" placeholder="Wholesale · Retail · Distribution"></label>
    <label>Company phone<input id="ecpPhone" maxlength="40" placeholder="Phone / WhatsApp"></label>
    <label>Company email<input id="ecpEmail" type="email" maxlength="120" placeholder="company@example.com"></label>
@@ -6701,7 +6701,7 @@ body.etihad-blackgold .panel,body.etihad-blackgold .card,body.etihad-blackgold #
   const events=eventsFor(c),due=c.sales.reduce((n,s)=>n+saleDue(s),0),advance=advanceBalance(c);
   const rows=events.map(e=>'<tr><td>'+safe(stamp(e.date))+'</td><td>'+safe(e.type)+'</td><td>'+safe(e.ref||'—')+'</td><td>'+safe(e.detail||'—')+'</td><td style="text-align:right;color:'+(e.amount>0?'#16845b':e.amount<0?'#c0392b':'#64748b')+'">'+(e.amount>0?'+':e.amount<0?'−':'')+fmt(Math.abs(e.amount||e.display||0))+'</td></tr>').join('');
   const logo=localStorage.getItem('etihad_business_logo')||'';
-  const html='<!doctype html><html><head><meta charset="utf-8"><title>Customer Statement</title><style>body{font-family:Arial;color:#172b4d;margin:28px}header{display:flex;gap:16px;align-items:center;border-bottom:3px solid #b58a3a;padding-bottom:14px}header img{width:76px;height:60px;object-fit:contain}h1{margin:0;font-size:22px}small{color:#64748b}.summary{display:flex;gap:12px;margin:22px 0}.box{flex:1;border:1px solid #ddd;border-radius:8px;padding:12px}.box b{display:block;font-size:19px;margin-top:7px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f3f5f8}.note{margin-top:24px;color:#64748b;font-size:11px}@media print{body{margin:12mm}.no-print{display:none}.summary,tr{break-inside:avoid}}</style></head><body><header>'+(logo?'<img src="'+logo+'" alt="Logo">':'')+'<div><h1>ETIHAD PRIME SUPPLIES</h1><b>Customer Account Statement</b><br><small>Generated: '+safe(stamp(new Date().toISOString()))+'</small></div></header><h2>'+safe(c.name)+'</h2><p>Phone: '+safe(c.phone||'—')+' · Branch: '+safe(c.branchName)+'</p><div class="summary"><div class="box">Customer owes <b style="color:#c0392b">− '+fmt(due)+'</b></div><div class="box">Extra cash / advance <b style="color:#16845b">+ '+fmt(advance)+'</b></div><div class="box">Net balance <b>'+fmt(advance-due)+'</b></div></div><h3>All transactions with date and time</h3><table><thead><tr><th>Date & time</th><th>Transaction</th><th>Reference</th><th>Products / details</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">Statement includes invoices, products taken, payments received, extra cash deposits and advance amounts used.</p><p class="no-print"><button onclick="window.print()">Print / Save as PDF</button> Choose “Save as PDF” in the print window to download and share.</p><script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>';
+  const html='<!doctype html><html><head><meta charset="utf-8"><title>Customer Statement</title><style>body{font-family:Arial;color:#172b4d;margin:28px}header{display:flex;gap:16px;align-items:center;border-bottom:3px solid #b58a3a;padding-bottom:14px}header img{width:76px;height:60px;object-fit:contain}h1{margin:0;font-size:22px}small{color:#64748b}.summary{display:flex;gap:12px;margin:22px 0}.box{flex:1;border:1px solid #ddd;border-radius:8px;padding:12px}.box b{display:block;font-size:19px;margin-top:7px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f3f5f8}.note{margin-top:24px;color:#64748b;font-size:11px}@media print{body{margin:12mm}.no-print{display:none}.summary,tr{break-inside:avoid}}</style></head><body><header>'+(logo?'<img src="'+logo+'" alt="Logo">':'')+'<div><h1>IHSAN SWEETS & SUPPLIES</h1><b>Customer Account Statement</b><br><small>Generated: '+safe(stamp(new Date().toISOString()))+'</small></div></header><h2>'+safe(c.name)+'</h2><p>Phone: '+safe(c.phone||'—')+' · Branch: '+safe(c.branchName)+'</p><div class="summary"><div class="box">Customer owes <b style="color:#c0392b">− '+fmt(due)+'</b></div><div class="box">Extra cash / advance <b style="color:#16845b">+ '+fmt(advance)+'</b></div><div class="box">Net balance <b>'+fmt(advance-due)+'</b></div></div><h3>All transactions with date and time</h3><table><thead><tr><th>Date & time</th><th>Transaction</th><th>Reference</th><th>Products / details</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">Statement includes invoices, products taken, payments received, extra cash deposits and advance amounts used.</p><p class="no-print"><button onclick="window.print()">Print / Save as PDF</button> Choose “Save as PDF” in the print window to download and share.</p><script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>';
   const w=window.open('','_blank');if(!w)return alert('Please allow pop-ups for the customer PDF statement.');w.document.open();w.document.write(html);w.document.close();
  };
  const page=$('customers');
@@ -6855,7 +6855,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
 </script>
 
 <style id="etihad-mobile-app-shell-v2">
-/* Correct selectors for the real Etihad Prime Supplies markup: header, nav, main, .page */
+/* Correct selectors for the real Ihsan Sweets & Supplies markup: header, nav, main, .page */
 @media screen and (max-width:700px){
  html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
  body{font-size:14px;line-height:1.45;padding-bottom:0!important}
@@ -7031,7 +7031,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
   const events=runningEvents(sid),total=supplierTotal(sid),paid=supplierPaid(sid),due=supplierDue(sid);
   const rows=events.map(e=>'<tr><td>'+safe(stamp(e.date))+'</td><td>'+safe(e.type)+'</td><td>'+safe(e.ref)+'</td><td>'+safe(e.details)+'</td><td>'+money(e.debit)+'</td><td>'+money(e.credit)+'</td><td>'+money(e.balance)+'</td></tr>').join('');
   const logo=localStorage.getItem('etihad_business_logo')||'';
-  const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supplier Statement - '+safe(s.name)+'</title><style>body{font-family:Arial,sans-serif;color:#202b39;margin:28px}header{display:flex;gap:14px;align-items:center;border-bottom:3px solid #b58a3a;padding-bottom:14px}header img{width:72px;height:58px;object-fit:contain}h1{font-size:22px;margin:0}small{color:#667085}.summary{display:flex;gap:12px;margin:20px 0}.box{flex:1;border:1px solid #ddd;border-radius:8px;padding:12px}.box b{display:block;font-size:18px;margin-top:7px}table{width:100%;border-collapse:collapse;font-size:10px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f2f4f7}.note{margin-top:22px;color:#667085;font-size:11px}@media print{body{margin:12mm}.summary,tr{break-inside:avoid}}</style></head><body><header>'+(logo?'<img src="'+logo+'" alt="Business logo">':'')+'<div><h1>ETIHAD PRIME SUPPLIES</h1><b>Supplier Account Statement</b><br><small>Generated '+safe(stamp(new Date().toISOString()))+'</small></div></header><h2>'+safe(s.name)+'</h2><p>Phone: '+safe(s.phone||'—')+' · Address: '+safe(s.address||'—')+'</p><div class="summary"><div class="box">Total purchases<b>PKR '+money(total)+'</b></div><div class="box">Total paid<b>PKR '+money(paid)+'</b></div><div class="box">Outstanding payable<b>PKR '+money(due)+'</b></div></div><h3>Complete transaction history</h3><table><thead><tr><th>Date & time</th><th>Transaction</th><th>Reference</th><th>Details</th><th>Purchase</th><th>Paid</th><th>Balance</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">This statement lists purchase invoices, payments made at purchase, later supplier payments and the running payable balance.</p><p><button onclick="window.print()">Print / Save as PDF</button></p></body></html>';
+  const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supplier Statement - '+safe(s.name)+'</title><style>body{font-family:Arial,sans-serif;color:#202b39;margin:28px}header{display:flex;gap:14px;align-items:center;border-bottom:3px solid #b58a3a;padding-bottom:14px}header img{width:72px;height:58px;object-fit:contain}h1{font-size:22px;margin:0}small{color:#667085}.summary{display:flex;gap:12px;margin:20px 0}.box{flex:1;border:1px solid #ddd;border-radius:8px;padding:12px}.box b{display:block;font-size:18px;margin-top:7px}table{width:100%;border-collapse:collapse;font-size:10px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f2f4f7}.note{margin-top:22px;color:#667085;font-size:11px}@media print{body{margin:12mm}.summary,tr{break-inside:avoid}}</style></head><body><header>'+(logo?'<img src="'+logo+'" alt="Business logo">':'')+'<div><h1>IHSAN SWEETS & SUPPLIES</h1><b>Supplier Account Statement</b><br><small>Generated '+safe(stamp(new Date().toISOString()))+'</small></div></header><h2>'+safe(s.name)+'</h2><p>Phone: '+safe(s.phone||'—')+' · Address: '+safe(s.address||'—')+'</p><div class="summary"><div class="box">Total purchases<b>PKR '+money(total)+'</b></div><div class="box">Total paid<b>PKR '+money(paid)+'</b></div><div class="box">Outstanding payable<b>PKR '+money(due)+'</b></div></div><h3>Complete transaction history</h3><table><thead><tr><th>Date & time</th><th>Transaction</th><th>Reference</th><th>Details</th><th>Purchase</th><th>Paid</th><th>Balance</th></tr></thead><tbody>'+rows+'</tbody></table><p class="note">This statement lists purchase invoices, payments made at purchase, later supplier payments and the running payable balance.</p><p><button onclick="window.print()">Print / Save as PDF</button></p></body></html>';
   const w=window.open('','_blank');if(!w)return alert('Please allow pop-ups to print the supplier statement.');w.document.open();w.document.write(html);w.document.close();
  };
  const section=$('supplierLedgerDetails');if(section&&!section.dataset.etSupplierStatement){section.dataset.etSupplierStatement='1';section.addEventListener('click',e=>{if(e.target.closest('[data-et-supplier-statement]'))window.downloadSupplierStatement();});}
@@ -7062,7 +7062,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
  function csvCell(v){let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
  function exportCSV(){
   const d=rows(),rev=d.ss.reduce((n,s)=>n+saleTotal(s),0),cogs=d.ss.reduce((n,s)=>n+costOfSale(s),0),exp=d.ee.reduce((n,e)=>n+Number(e.amount||0),0),received=d.ss.reduce((n,s)=>n+salePaid(s),0),due=d.ss.reduce((n,s)=>n+saleDue(s),0);
-  const lines=[['ETIHAD PRIME SUPPLIES - BUSINESS REPORT'],['From',d.from||'All dates','To',d.to||'All dates','Branch',d.branchName],[],['Metric','Amount (PKR)'],['Sales revenue',rev],['Cost of goods sold',cogs],['Gross profit',rev-cogs],['Operating expenses',exp],['Net profit / loss',rev-cogs-exp],['Customer payments received',received],['Outstanding customer balance',due],[],['Date','Type','Reference','Customer / Description','Branch','Sales / Expense','Cost of goods sold','Received','Outstanding']];
+  const lines=[['IHSAN SWEETS & SUPPLIES - BUSINESS REPORT'],['From',d.from||'All dates','To',d.to||'All dates','Branch',d.branchName],[],['Metric','Amount (PKR)'],['Sales revenue',rev],['Cost of goods sold',cogs],['Gross profit',rev-cogs],['Operating expenses',exp],['Net profit / loss',rev-cogs-exp],['Customer payments received',received],['Outstanding customer balance',due],[],['Date','Type','Reference','Customer / Description','Branch','Sales / Expense','Cost of goods sold','Received','Outstanding']];
   d.transactions.forEach(x=>lines.push([x.date,x.type,x.reference,x.party,x.branch,x.amount,x.cost,x.received,x.balance]));
   const csv='\ufeff'+lines.map(row=>row.map(csvCell).join(',')).join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -7071,7 +7071,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
  function printReport(){
   const d=rows(),rev=d.ss.reduce((n,s)=>n+saleTotal(s),0),cogs=d.ss.reduce((n,s)=>n+costOfSale(s),0),exp=d.ee.reduce((n,e)=>n+Number(e.amount||0),0),received=d.ss.reduce((n,s)=>n+salePaid(s),0),due=d.ss.reduce((n,s)=>n+saleDue(s),0);
   const tr=d.transactions.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.reference)+'</td><td>'+esc(x.party)+'</td><td>'+esc(x.branch)+'</td><td>'+fmt(x.amount)+'</td><td>'+fmt(x.cost)+'</td><td>'+fmt(x.received)+'</td><td>'+fmt(x.balance)+'</td></tr>').join('');
-  const html='<!doctype html><html><head><meta charset="utf-8"><title>Etihad Prime Supplies Business Report</title><style>body{font-family:Arial,sans-serif;color:#263445;margin:24px}header{border-bottom:3px solid #bd9347;padding-bottom:12px}h1{margin:0;font-size:22px}.muted{color:#667085}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.card{border:1px solid #ddd;border-radius:8px;padding:12px}.card b{display:block;font-size:18px;margin-top:6px}table{border-collapse:collapse;width:100%;font-size:10px}th,td{padding:7px;border-bottom:1px solid #ddd;text-align:left}th{background:#f1f3f5}@media print{body{margin:12mm}button{display:none}}</style></head><body><header><h1>ETIHAD PRIME SUPPLIES</h1><b>Business Performance Report</b><p class="muted">'+esc(d.from||'All dates')+' to '+esc(d.to||'All dates')+' · '+esc(d.branchName)+'</p></header><div class="cards"><div class="card">Sales revenue<b>PKR '+fmt(rev)+'</b></div><div class="card">Cost of goods sold<b>PKR '+fmt(cogs)+'</b></div><div class="card">Gross profit<b>PKR '+fmt(rev-cogs)+'</b></div><div class="card">Expenses<b>PKR '+fmt(exp)+'</b></div><div class="card">Net profit / loss<b>PKR '+fmt(rev-cogs-exp)+'</b></div><div class="card">Customer payments received<b>PKR '+fmt(received)+'</b></div><div class="card">Customer balance due<b>PKR '+fmt(due)+'</b></div></div><h3>Transaction details</h3><table><thead><tr><th>Date</th><th>Type</th><th>Reference</th><th>Customer / Description</th><th>Branch</th><th>Sales / Expense</th><th>COGS</th><th>Received</th><th>Balance</th></tr></thead><tbody>'+tr+'</tbody></table><p class="muted">Generated '+esc(new Date().toLocaleString())+'. Historical product costs are based on saved sale item costs where available.</p><p><button onclick="window.print()">Print / Save PDF</button></p></body></html>';
+  const html='<!doctype html><html><head><meta charset="utf-8"><title>Ihsan Sweets & Supplies Business Report</title><style>body{font-family:Arial,sans-serif;color:#263445;margin:24px}header{border-bottom:3px solid #bd9347;padding-bottom:12px}h1{margin:0;font-size:22px}.muted{color:#667085}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.card{border:1px solid #ddd;border-radius:8px;padding:12px}.card b{display:block;font-size:18px;margin-top:6px}table{border-collapse:collapse;width:100%;font-size:10px}th,td{padding:7px;border-bottom:1px solid #ddd;text-align:left}th{background:#f1f3f5}@media print{body{margin:12mm}button{display:none}}</style></head><body><header><h1>IHSAN SWEETS & SUPPLIES</h1><b>Business Performance Report</b><p class="muted">'+esc(d.from||'All dates')+' to '+esc(d.to||'All dates')+' · '+esc(d.branchName)+'</p></header><div class="cards"><div class="card">Sales revenue<b>PKR '+fmt(rev)+'</b></div><div class="card">Cost of goods sold<b>PKR '+fmt(cogs)+'</b></div><div class="card">Gross profit<b>PKR '+fmt(rev-cogs)+'</b></div><div class="card">Expenses<b>PKR '+fmt(exp)+'</b></div><div class="card">Net profit / loss<b>PKR '+fmt(rev-cogs-exp)+'</b></div><div class="card">Customer payments received<b>PKR '+fmt(received)+'</b></div><div class="card">Customer balance due<b>PKR '+fmt(due)+'</b></div></div><h3>Transaction details</h3><table><thead><tr><th>Date</th><th>Type</th><th>Reference</th><th>Customer / Description</th><th>Branch</th><th>Sales / Expense</th><th>COGS</th><th>Received</th><th>Balance</th></tr></thead><tbody>'+tr+'</tbody></table><p class="muted">Generated '+esc(new Date().toLocaleString())+'. Historical product costs are based on saved sale item costs where available.</p><p><button onclick="window.print()">Print / Save PDF</button></p></body></html>';
   const w=window.open('','_blank');if(!w)return alert('Please allow pop-ups to print the business report.');w.document.open();w.document.write(html);w.document.close();
  }
  const reports=$('reports');if(!reports)return;
@@ -7091,7 +7091,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
 </script>
 
 <section id="cashregister" class="page hidden">
- <div class="sales-hero"><div><div class="sales-eyebrow">ETIHAD PRIME SUPPLIES · CASH MANAGEMENT</div><h2>Cash register & day closing</h2><p>Track recorded cash receipts, cash expenses and the expected drawer balance.</p></div><div class="sales-live"><span></span> Cash office</div></div>
+ <div class="sales-hero"><div><div class="sales-eyebrow">IHSAN SWEETS & SUPPLIES · CASH MANAGEMENT</div><h2>Cash register & day closing</h2><p>Track recorded cash receipts, cash expenses and the expected drawer balance.</p></div><div class="sales-live"><span></span> Cash office</div></div>
  <div class="panel"><div class="grid">
   <div><label>Business date</label><input type="date" id="etCashDate"></div>
   <div><label>Branch</label><select id="etCashBranch"><option value="">All branches</option></select></div>
@@ -7146,7 +7146,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
  }
  function print(){
   render();const d=window.__etihadCashClosing,summary=[['Opening cash',d.opening],['Cash sales',d.cashSales],['Staff tips received',d.tipCash],['Customer account advances',d.advanceCash],['Cash invoice collections',d.collections],['Total cash received',d.cashIn],['Cash expenses',-d.cashExpense],['Expected closing cash',d.expected],['Non-cash receipts excluded',d.nonCash],['Unclassified receipts',d.unclassified],['All expenses',d.totalExpenses]];
-  const html='<!doctype html><html><head><meta charset="utf-8"><title>Cash Closing '+safe(d.date)+'</title><style>body{font-family:Arial;margin:25px;color:#263445}h1{margin-bottom:4px;border-bottom:3px solid #b58a3a;padding-bottom:12px}table{border-collapse:collapse;width:100%;margin-top:20px}td{padding:10px;border-bottom:1px solid #ddd}td:last-child{text-align:right}.final{font-weight:bold;font-size:18px}@media print{button{display:none}}</style></head><body><h1>ETIHAD PRIME SUPPLIES</h1><b>Daily Cash Register / Closing Summary</b><p>'+safe(d.date)+' · '+safe(d.branchName)+'</p><table>'+summary.map((x,i)=>'<tr class="'+(i===7?'final':'')+'"><td>'+safe(x[0])+'</td><td>PKR '+fmt(x[1])+'</td></tr>').join('')+'</table><p>Expected closing cash is a calculated amount, not a verified physical cash count. Compare it with the actual drawer before closing.</p><button onclick="window.print()">Print / Save PDF</button></body></html>';
+  const html='<!doctype html><html><head><meta charset="utf-8"><title>Cash Closing '+safe(d.date)+'</title><style>body{font-family:Arial;margin:25px;color:#263445}h1{margin-bottom:4px;border-bottom:3px solid #b58a3a;padding-bottom:12px}table{border-collapse:collapse;width:100%;margin-top:20px}td{padding:10px;border-bottom:1px solid #ddd}td:last-child{text-align:right}.final{font-weight:bold;font-size:18px}@media print{button{display:none}}</style></head><body><h1>IHSAN SWEETS & SUPPLIES</h1><b>Daily Cash Register / Closing Summary</b><p>'+safe(d.date)+' · '+safe(d.branchName)+'</p><table>'+summary.map((x,i)=>'<tr class="'+(i===7?'final':'')+'"><td>'+safe(x[0])+'</td><td>PKR '+fmt(x[1])+'</td></tr>').join('')+'</table><p>Expected closing cash is a calculated amount, not a verified physical cash count. Compare it with the actual drawer before closing.</p><button onclick="window.print()">Print / Save PDF</button></body></html>';
   const w=window.open('','_blank');if(!w)return alert('Please allow pop-ups to print the closing report.');w.document.open();w.document.write(html);w.document.close();
  }
  $('etCashRefresh').addEventListener('click',render);$('etCashPrint').addEventListener('click',print);
@@ -7176,7 +7176,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
 </script>
 
 <section id="stockcontrol" class="page hidden">
- <div class="sales-hero"><div><div class="sales-eyebrow">ETIHAD PRIME SUPPLIES · INVENTORY CONTROL</div><h2>Stock adjustments & physical counts</h2><p>Record verified stock corrections with a reason and a traceable history.</p></div><div class="sales-live"><span></span> Inventory control</div></div>
+ <div class="sales-hero"><div><div class="sales-eyebrow">IHSAN SWEETS & SUPPLIES · INVENTORY CONTROL</div><h2>Stock adjustments & physical counts</h2><p>Record verified stock corrections with a reason and a traceable history.</p></div><div class="sales-live"><span></span> Inventory control</div></div>
  <div class="panel"><h3>Stock adjustment</h3><div class="grid">
   <div><label>Branch</label><select id="etStockBranch"></select></div><div><label>Product</label><select id="etStockProduct"></select></div>
   <div><label>Adjustment quantity (+ / −)</label><input id="etStockDelta" type="number" step="0.01" placeholder="e.g. 5 or -2"></div>
@@ -7325,7 +7325,7 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
  window.printSupplierPayment=function(pid){
   const p=(supplierPayments||[]).find(x=>x.id===pid);if(!p)return alert('Payment receipt not found.');
   const w=window.open('','_blank');if(!w)return alert('Allow pop-ups to print payment receipts.');
-  w.document.write('<!doctype html><html><head><title>'+esc(p.receiptNo)+'</title><style>body{font-family:Arial;padding:28px;max-width:650px;margin:auto}h2{text-align:center}hr{margin:20px 0}.row{padding:9px 0;border-bottom:1px solid #ddd}.amount{font-size:22px;font-weight:bold;text-align:right;margin-top:25px}@media print{button{display:none}}</style></head><body><h2>ETIHAD PRIME SUPPLIES</h2><p style="text-align:center">Supplier Payment Receipt</p><hr><div class="row"><b>Receipt:</b> '+esc(p.receiptNo)+'</div><div class="row"><b>Date:</b> '+esc(new Date(p.date).toLocaleString())+'</div><div class="row"><b>Supplier:</b> '+esc(p.supplierName||supplierName(p.supplierId))+'</div><div class="row"><b>Method:</b> '+esc(p.method)+'</div><div class="row"><b>Note:</b> '+esc(p.note||'-')+'</div><div class="amount">Paid: PKR '+money(p.amount)+'</div><p style="text-align:center;margin-top:50px">Received with thanks</p><button onclick="window.print()">Print</button></body></html>');
+  w.document.write('<!doctype html><html><head><title>'+esc(p.receiptNo)+'</title><style>body{font-family:Arial;padding:28px;max-width:650px;margin:auto}h2{text-align:center}hr{margin:20px 0}.row{padding:9px 0;border-bottom:1px solid #ddd}.amount{font-size:22px;font-weight:bold;text-align:right;margin-top:25px}@media print{button{display:none}}</style></head><body><h2>IHSAN SWEETS & SUPPLIES</h2><p style="text-align:center">Supplier Payment Receipt</p><hr><div class="row"><b>Receipt:</b> '+esc(p.receiptNo)+'</div><div class="row"><b>Date:</b> '+esc(new Date(p.date).toLocaleString())+'</div><div class="row"><b>Supplier:</b> '+esc(p.supplierName||supplierName(p.supplierId))+'</div><div class="row"><b>Method:</b> '+esc(p.method)+'</div><div class="row"><b>Note:</b> '+esc(p.note||'-')+'</div><div class="amount">Paid: PKR '+money(p.amount)+'</div><p style="text-align:center;margin-top:50px">Received with thanks</p><button onclick="window.print()">Print</button></body></html>');
   w.document.close();
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
@@ -7592,7 +7592,7 @@ body.etihad-dark input,body.etihad-dark select,body.etihad-dark textarea{backgro
  window.__etihadProfessionalNavigationV1=true;
  const map=new Map();
  nav.querySelectorAll('button[data-tab]').forEach(button=>map.set(button.dataset.tab,button));
- const brand=nav.querySelector('.et-sidebar-brand')||Object.assign(document.createElement('div'),{className:'et-sidebar-brand',innerHTML:'<span class="et-brand-mark">ET</span><span><strong>ETIHAD PRIME SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span>'});
+ const brand=nav.querySelector('.et-sidebar-brand')||Object.assign(document.createElement('div'),{className:'et-sidebar-brand',innerHTML:'<span class="et-brand-mark">ET</span><span><strong>IHSAN SWEETS & SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span>'});
  const footer=nav.querySelector('.et-sidebar-footer')||Object.assign(document.createElement('div'),{className:'et-sidebar-footer',innerHTML:'<span class="et-online-dot"></span> Company workspace'});
  const groups=[
   {title:'WORKSPACE',items:[['dashboard','Dashboard','▦']]},
@@ -7958,11 +7958,11 @@ body.etihad-blackgold input,body.etihad-blackgold select,body.etihad-blackgold t
   const list=getProducts().filter(p=>selected.has(String(p.id)));
   if(!list.length){alert('Select at least one product first.');return;}
   const includeExpiry=$('etLabelIncludeExpiry').checked;
-  const labels=list.map(p=>{const barcodeValue=p.barcode||p.sku||('ET'+String(p.id||'').replace(/[^0-9A-Z]/gi,'').toUpperCase());const expiryLine=includeExpiry?'<small class="label-expiry">Expiry: '+esc(p.expiryDate||'Not set')+'</small>':'';return '<article class="label"><b>'+esc(p.name||'Unnamed product')+'</b>'+code39Svg(barcodeValue)+'<strong>'+money(p.price)+'</strong><small class="label-brand">Etihad Prime Supplies</small>'+expiryLine+'</article>';}).join('');
+  const labels=list.map(p=>{const barcodeValue=p.barcode||p.sku||('ET'+String(p.id||'').replace(/[^0-9A-Z]/gi,'').toUpperCase());const expiryLine=includeExpiry?'<small class="label-expiry">Expiry: '+esc(p.expiryDate||'Not set')+'</small>':'';return '<article class="label"><b>'+esc(p.name||'Unnamed product')+'</b>'+code39Svg(barcodeValue)+'<strong>'+money(p.price)+'</strong><small class="label-brand">Ihsan Sweets & Supplies</small>'+expiryLine+'</article>';}).join('');
   const w=window.open('','_blank');
   if(!w){alert('Chrome blocked the print window. Allow pop-ups for this ERP site, then try again.');return;}
   w.document.open();
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Etihad Prime Supplies Product Labels</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:8mm;color:#111}.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm}.label{border:1px solid #333;padding:4mm;min-height:32mm;break-inside:avoid;page-break-inside:avoid;text-align:center;overflow-wrap:anywhere}.label b{font-size:12pt;display:block;margin-bottom:2mm}.et-code39{display:block;width:100%;height:13mm;margin:2mm auto 0}.label strong{font-size:14pt;display:block;margin-top:1.5mm}.label small{display:block;margin-top:1.5mm}.label-brand{font-weight:700;letter-spacing:.3px}.label-expiry{font-size:8pt}@page{size:A4;margin:8mm}@media print{body{margin:0}}</style></head><body><div class="sheet">'+labels+'</div></body></html>');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ihsan Sweets & Supplies Product Labels</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:8mm;color:#111}.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm}.label{border:1px solid #333;padding:4mm;min-height:32mm;break-inside:avoid;page-break-inside:avoid;text-align:center;overflow-wrap:anywhere}.label b{font-size:12pt;display:block;margin-bottom:2mm}.et-code39{display:block;width:100%;height:13mm;margin:2mm auto 0}.label strong{font-size:14pt;display:block;margin-top:1.5mm}.label small{display:block;margin-top:1.5mm}.label-brand{font-weight:700;letter-spacing:.3px}.label-expiry{font-size:8pt}@page{size:A4;margin:8mm}@media print{body{margin:0}}</style></head><body><div class="sheet">'+labels+'</div></body></html>');
   w.document.close();
   w.focus();
   w.setTimeout(function(){w.print();},500);
