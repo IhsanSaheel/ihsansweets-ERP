@@ -1082,3 +1082,6 @@ body.etihad-auth-ready #etihadMainNav .et-sidebar-footer{
  body.etihad-auth-ready #etihadMainNav .et-nav-group{margin-bottom:8px!important}
  body.etihad-auth-ready #etihadMainNav button[data-tab]{min-height:44px!important}
 }
+
+/* v7: preserve late-bound workflow navigation controls on the final sidebar. */
+body.etihad-auth-ready #etihadMainNav button[data-tab]{cursor:pointer}
