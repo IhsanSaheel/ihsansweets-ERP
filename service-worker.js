@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'etihad-prime-supplies-v104';
+const CACHE_NAME = 'etihad-prime-supplies-v105';
 // Derive the base path from the registered scope so the same PWA works on
 // GitHub Pages (/retail-wholesale-erp/) and Vercel (/) without path rewrites.
 const APP_PREFIX = new URL('./', self.registration.scope).pathname;
