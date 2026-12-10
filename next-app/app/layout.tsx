@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./pos-premium.css";
+import "./ihsan-master-theme.css";
 import { PWARegister } from "./pwa-register";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Ihsan Sweets & Supplies" },
 };
-export const viewport: Viewport = { themeColor: "#080807", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#132238", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body><PWARegister />{children}</body></html>;
