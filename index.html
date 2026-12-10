@@ -491,7 +491,7 @@ footer{color:#766b55!important}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ihsan-reference-theme.css?v=5">
+<link rel="stylesheet" href="ihsan-reference-theme.css?v=6">
 </head>
 <body>
 <style>
@@ -1698,6 +1698,99 @@ function printInvoice(sid){
 <\/script>
 
 
+
+
+<script id="etihad-complete-navigation-v1">
+(function(){
+ 'use strict';
+ if(window.__etihadCompleteNavigationV1)return;
+ window.__etihadCompleteNavigationV1=true;
+ const nav=document.getElementById('etihadMainNav');
+ if(!nav)return;
+ document.getElementById('etihadDesktopMoreMenu')?.remove();
+ document.getElementById('etihadDesktopMoreButton')?.remove();
+ const themeTools=nav.querySelector('.etihad-theme-tools');
+ const buttons=[...nav.querySelectorAll('button[data-tab]')];
+ const unique=[];
+ const seen=new Set();
+ buttons.forEach(button=>{
+  const tab=String(button.dataset.tab||'');
+  if(!tab||seen.has(tab)){button.remove();return;}
+  seen.add(tab);
+  button.hidden=false;
+  button.removeAttribute('aria-hidden');
+  button.removeAttribute('data-etihad-secondary');
+  unique.push(button);
+ });
+ const labels={
+  dashboard:['WORKSPACE','Dashboard','▦'],
+  pos:['SALES & CUSTOMERS','New Sale / POS','▣'],
+  sales:['SALES & CUSTOMERS','Sales History','▤'],
+  customers:['SALES & CUSTOMERS','Customers & Ledger','♙'],
+  returns:['SALES & CUSTOMERS','Sales Returns','↩'],
+  suppliers:['PURCHASING','Suppliers & Purchases','♧'],
+  supplierReturns:['PURCHASING','Purchase Returns','↩'],
+  products:['INVENTORY','Products & Inventory','▤'],
+  stockcontrol:['INVENTORY','Stock Control','▥'],
+  stockledger:['INVENTORY','Stock Ledger','⇄'],
+  etihadBatchLots:['INVENTORY','Batch & Expiry','◷'],
+  etihadLabelsExpiry:['INVENTORY','Barcode & Labels','▧'],
+  etihadPriceAdjustment:['INVENTORY','Price History','↕'],
+  transfers:['INVENTORY','Stock Transfers','⇄'],
+  cashregister:['FINANCE','Cash Register','▣'],
+  expenses:['FINANCE','Expenses','↗'],
+  reports:['FINANCE','Reports & Profit/Loss','▥'],
+  employees:['TEAM','Employees & Payroll','♙'],
+  branches:['COMPANY','Branches','⌂'],
+  backup:['COMPANY','Settings & Backup','⚙']
+ };
+ const order=['WORKSPACE','SALES & CUSTOMERS','INVENTORY','PURCHASING','FINANCE','TEAM','COMPANY','OTHER'];
+ const groups=new Map();
+ order.forEach(name=>groups.set(name,[]));
+ unique.forEach(button=>{
+  const tab=button.dataset.tab;
+  const meta=labels[tab]||['OTHER',button.textContent.trim()||tab,'•'];
+  const [group,label,icon]=meta;
+  if(!groups.has(group))groups.set(group,[]);
+  button.innerHTML='<span class="et-nav-icon" aria-hidden="true">'+icon+'</span><span class="et-nav-text"></span>';
+  button.querySelector('.et-nav-text').textContent=label;
+  button.setAttribute('aria-label',label);
+  button.title=label;
+  groups.get(group).push(button);
+ });
+ const brand=document.createElement('div');
+ brand.className='et-sidebar-brand';
+ brand.innerHTML='<img class="et-brand-mark et-brand-logo" src="ihsan-sweets-logo.png" alt="Ihsan Sweets & Supplies logo"><span><strong>IHSAN SWEETS & SUPPLIES</strong><small>BUSINESS MANAGEMENT</small></span>';
+ const footer=document.createElement('div');
+ footer.className='et-sidebar-footer';
+ footer.innerHTML='<span class="et-online-dot"></span> Company workspace';
+ nav.replaceChildren(brand);
+ order.forEach(group=>{
+  const items=groups.get(group)||[];
+  if(!items.length)return;
+  const wrap=document.createElement('div');
+  wrap.className='et-nav-group';
+  const heading=document.createElement('div');
+  heading.className='et-nav-label';
+  heading.textContent=group;
+  wrap.appendChild(heading);
+  items.forEach(button=>wrap.appendChild(button));
+  nav.appendChild(wrap);
+ });
+ if(themeTools)nav.appendChild(themeTools);
+ nav.appendChild(footer);
+ nav.querySelectorAll('button[data-tab]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   nav.querySelectorAll('button[data-tab]').forEach(item=>item.classList.toggle('active',item===button));
+  },true);
+ });
+ const visiblePage=[...document.querySelectorAll('.page')].find(page=>!page.classList.contains('hidden'));
+ if(visiblePage){
+  const active=nav.querySelector('button[data-tab="'+visiblePage.id+'"]');
+  active?.classList.add('active');
+ }
+})();
+</script>
 
 </body>
 </html>`;
@@ -5103,8 +5196,8 @@ if ('serviceWorker' in navigator) {
  // Add supplier purchase returns as a sub-workflow within supplier workspace.
  // Build a clean, consolidated top navigation while leaving original pages and handlers intact.
  const oldButtons=[...nav.querySelectorAll('button')];
- const navMap={dashboard:'Dashboard',pos:'POS',customers:'Customers',suppliers:'Suppliers & Purchases',products:'Inventory',branches:'Branches',transfers:'Stock Transfers',expenses:'Expenses',reports:'Reports',backup:'Settings & Backup'};
- const pageMap={dashboard:'dashboard',pos:'pos',customers:'customers',suppliers:'suppliers',products:'products',branches:'branches',transfers:'transfers',expenses:'expenses',reports:'reports',backup:'backup'};
+ const navMap={dashboard:'Dashboard',pos:'POS',sales:'Sales History',customers:'Customers',suppliers:'Suppliers & Purchases',products:'Inventory',stockcontrol:'Stock Control',transfers:'Stock Transfers',stockledger:'Stock Ledger',etihadBatchLots:'Batch & Expiry',etihadLabelsExpiry:'Barcode & Labels',etihadPriceAdjustment:'Price History',cashregister:'Cash Register',expenses:'Expenses',reports:'Reports',employees:'Employees & Payroll',branches:'Branches',backup:'Settings & Backup'};
+ const pageMap={dashboard:'dashboard',pos:'pos',sales:'sales',customers:'customers',suppliers:'suppliers',products:'products',stockcontrol:'stockcontrol',transfers:'transfers',stockledger:'stockledger',etihadBatchLots:'etihadBatchLots',etihadLabelsExpiry:'etihadLabelsExpiry',etihadPriceAdjustment:'etihadPriceAdjustment',cashregister:'cashregister',expenses:'expenses',reports:'reports',employees:'employees',branches:'branches',backup:'backup'};
  nav.id='etihadMainNav';nav.innerHTML='';
  Object.entries(navMap).forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.tab=pageMap[key];b.addEventListener('click',()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));const page=$(pageMap[key]);if(page)page.classList.remove('hidden');if(typeof window.renderAll==='function')window.renderAll();});nav.appendChild(b)});
  const theme=document.createElement('div');theme.className='etihad-theme-tools';theme.innerHTML='<button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button><button type="button" data-theme="emerald">Emerald</button>';nav.appendChild(theme);
