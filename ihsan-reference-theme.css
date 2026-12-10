@@ -340,3 +340,38 @@ body.etihad-auth-ready .et-menu-toggle{
   #etihadCloudPanel>*{width:calc(100% - 32px)!important}
   #etihadCloudPanel>h3{font-size:22px!important}
 }
+
+
+/* Consistent, visible company identity across login, sidebar and workspace header. */
+#etihadCloudPanel .etihad-login-brand{
+  grid-column:2;grid-row:1;display:block;width:190px;height:86px;object-fit:contain;
+  justify-self:center;align-self:end;margin:0 auto 12px;position:relative;z-index:2;
+  filter:drop-shadow(0 5px 12px rgba(25,20,12,.12));
+}
+#etihadCloudPanel>h3{grid-row:2!important}
+#etihadCloudPanel #etihadCloudLogin,#etihadCloudPanel #etihadCloudControls{grid-row:3!important}
+#etihadCloudPanel #etCloudStatus{grid-row:4!important}
+#etihadCloudPanel>p:not(#etCloudStatus){grid-row:5!important}
+#etihadCloudPanel #etCloudClose{grid-row:6!important}
+#etihadMainNav .et-sidebar-brand{align-items:center!important;gap:12px!important;min-height:76px!important}
+#etihadMainNav .et-sidebar-brand .et-brand-logo{
+  display:block!important;flex:0 0 64px!important;width:64px!important;height:64px!important;
+  min-width:64px!important;max-width:64px!important;min-height:64px!important;max-height:64px!important;
+  object-fit:contain!important;object-position:center!important;background:transparent!important;
+  border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;
+}
+#etihadMainNav .et-sidebar-brand strong{
+  display:block!important;font-size:11px!important;line-height:1.45!important;
+  letter-spacing:1px!important;white-space:normal!important;
+}
+#etihadMainNav .et-sidebar-brand small{display:block!important;margin-top:5px!important}
+body.etihad-auth-ready header #etihadHeaderLogo{display:block!important;opacity:1!important;visibility:visible!important}
+@media(max-width:760px){
+  #etihadCloudPanel .etihad-login-brand{grid-column:1;grid-row:1;width:154px;height:70px;margin-bottom:8px}
+  #etihadCloudPanel>h3{grid-row:2!important}
+  #etihadCloudPanel #etihadCloudLogin,#etihadCloudPanel #etihadCloudControls{grid-row:3!important}
+  #etihadCloudPanel #etCloudStatus{grid-row:4!important}
+  #etihadCloudPanel>p:not(#etCloudStatus){grid-row:5!important}
+  #etihadCloudPanel #etCloudClose{grid-row:6!important}
+  #etihadMainNav .et-sidebar-brand .et-brand-logo{width:54px!important;height:54px!important;flex-basis:54px!important;min-width:54px!important;max-width:54px!important;min-height:54px!important;max-height:54px!important}
+}
