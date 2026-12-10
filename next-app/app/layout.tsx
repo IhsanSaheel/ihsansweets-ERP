@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./pos-premium.css";
-import "./ihsan-premium.css";
 import { PWARegister } from "./pwa-register";
 
 export const metadata: Metadata = {
