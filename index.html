@@ -491,7 +491,7 @@ footer{color:#766b55!important}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ihsan-reference-theme.css?v=2">
+<link rel="stylesheet" href="ihsan-reference-theme.css?v=3">
 
 </head>
 <body>
@@ -650,37 +650,7 @@ footer{color:#766b55!important}
 
 <main>
 
-<section id="dashboard" class="page">
-<h3>Business Dashboard</h3>
-<div class="panel" style="padding:10px 14px;margin-bottom:12px">
-  <p id="dashboardLastSync" style="margin:0;color:#16845b;font-size:13px;font-weight:600">
-    Last cloud sync: Not yet synced
-  </p>
-</div>
-
-<button id="dashboardCloudButton"
-onclick="document.getElementById('etihadCloudPanel').style.display='block'"
-style="padding:10px 16px;background:#1769aa;color:white;border:0;border-radius:7px;margin-bottom:12px">
-☁ Cloud Sync
-</button>
-
-<div class="cards" id="dashboardCards"></div>
-<div class="panel">
-<h3>Recent Sales</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Total</th><th>Due</th><th>Actions</th></tr></thead>
-<tbody id="dashboardSales"></tbody>
-</table></div>
-</div>
-<div class="panel">
-<h3>Low Stock Products</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Product</th><th>Branch</th><th>Stock</th><th>Alert Level</th></tr></thead>
-<tbody id="lowStockTable"></tbody>
-</table></div>
-</div>
-</section>
-
+<section id="dashboard" class="page"><div class="ih-dashboard-head"><div class="ih-dashboard-intro"><div class="ih-eyebrow"><span></span> BUSINESS OVERVIEW</div><h1>Welcome to Ihsan Sweets &amp; Supplies</h1><p>Your business at a glance. Review sales, collections and stock health from one workspace.</p></div><div class="ih-dashboard-tools"><div class="ih-sync-status"><span class="ih-sync-indicator"></span><p id="dashboardLastSync">Last cloud sync: Not yet synced</p></div><button id="dashboardCloudButton" class="ih-secondary-action" onclick="document.getElementById('etihadCloudPanel').style.display='block'"><span>↻</span> Cloud sync</button></div></div><div class="ih-dashboard-quickactions" aria-label="Quick actions"><button class="ih-quick-primary" onclick="showTab('pos')"><span class="ih-quick-icon">＋</span><span><strong>New sale</strong><small>Create an invoice</small></span><span class="ih-quick-arrow">→</span></button><button onclick="showTab('products')"><span class="ih-quick-icon">▤</span><span><strong>Products</strong><small>Manage inventory</small></span><span class="ih-quick-arrow">→</span></button><button onclick="showTab('customers')"><span class="ih-quick-icon">♙</span><span><strong>Customers</strong><small>Accounts &amp; ledger</small></span><span class="ih-quick-arrow">→</span></button><button onclick="showTab('reports')"><span class="ih-quick-icon">▥</span><span><strong>Reports</strong><small>Business performance</small></span><span class="ih-quick-arrow">→</span></button></div><div class="ih-section-heading"><div><span class="ih-eyebrow">AT A GLANCE</span><h2>Performance overview</h2></div><span id="dashboardDateLabel" class="ih-date-label"></span></div><div class="cards ih-dashboard-kpis" id="dashboardCards"></div><div class="ih-dashboard-content-grid"><div class="panel ih-dashboard-data-panel"><div class="ih-panel-heading"><div><span class="ih-eyebrow">LATEST ACTIVITY</span><h2>Recent sales</h2><p>Your latest recorded invoices.</p></div><button class="ih-text-action" onclick="showTab('pos')">View sales <span>→</span></button></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Total</th><th>Due</th></tr></thead><tbody id="dashboardSales"></tbody></table></div></div><div class="panel ih-dashboard-data-panel ih-low-stock-panel"><div class="ih-panel-heading"><div><span class="ih-eyebrow">INVENTORY HEALTH</span><h2>Low stock alerts</h2><p>Products that need attention.</p></div><button class="ih-text-action" onclick="showTab('products')">Inventory <span>→</span></button></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Branch</th><th>Stock</th><th>Alert</th></tr></thead><tbody id="lowStockTable"></tbody></table></div></div></div></section>
 <section id="products" class="page hidden">
 <h3>Products & Inventory</h3>
 <div class="cards" id="productInventoryMetrics"></div>
@@ -793,67 +763,7 @@ style="padding:10px 16px;background:#1769aa;color:white;border:0;border-radius:7
 </div>
 </section>
 
-<section id="pos" class="page hidden">
-<div class="sales-hero">
-  <div>
-    <div class="sales-eyebrow">IHSAN SWEETS & SUPPLIES · SALES MANAGEMENT</div>
-    <h2>Sales workspace</h2>
-    <p>Manage checkout, invoices and customer collections in one place.</p>
-  </div>
-  <div class="sales-live"><span></span> Sales centre</div>
-</div>
-<div class="sales-metrics" id="salesMetrics">
-  <div class="sales-metric"><small>Total invoices</small><strong>0</strong><span>All recorded sales</span></div>
-  <div class="sales-metric"><small>Sales value</small><strong>PKR 0</strong><span>Gross invoice value</span></div>
-  <div class="sales-metric"><small>Amount received</small><strong>PKR 0</strong><span>Payments recorded</span></div>
-  <div class="sales-metric"><small>Outstanding</small><strong>PKR 0</strong><span>Customer balances</span></div>
-</div>
-<h3>Point of Sale / New Invoice</h3>
-<div class="panel">
-<div class="grid">
-<div><label>Select Branch</label><select id="saleBranch" onchange="renderSaleProductOptions()"></select></div>
-<div><label>Customer Name</label><input id="saleCustomer" placeholder="Customer name"></div>
-<div><label>Customer Phone</label><input id="salePhone" placeholder="03XXXXXXXXX" inputmode="tel"></div>
-</div>
-</div>
-<div class="panel">
-<h3>Add Products to Bill</h3>
-<div class="grid">
-<div><label>Product</label><select id="saleProduct"></select></div>
-<div><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div>
-</div>
-<button class="btn" onclick="addToCart()">Add to Bill</button>
-</div>
-<div class="panel">
-<h3>Current Bill</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr></thead>
-<tbody id="cartTable"></tbody>
-</table></div>
-<p class="total">Total: PKR <span id="cartTotal">0</span></p>
-<div class="grid">
-<div><label>Amount Received (PKR)</label><input id="salePaid" type="number" min="0" value="0" oninput="updateBalancePreview()"></div>
-<div><label>Remaining Balance (PKR)</label><input id="saleBalance" readonly value="0"></div>
-</div>
-<button class="btn green" onclick="completeSale()">Complete Sale & Save Invoice</button>
-<button class="btn red" onclick="clearCart()">Clear Bill</button>
-</div>
-<div class="panel sales-records-panel">
-<div class="sales-records-heading">
-  <div><h3>Sales records</h3><p>Review invoices, payments and outstanding balances.</p></div>
-  <div class="sales-record-count" id="salesRecordCount">0 invoices</div>
-</div>
-<div class="sales-search-row">
-  <input id="salesSearch" type="search" placeholder="Search invoice, customer or branch..." oninput="renderSales()">
-  <span>Latest invoices first</span>
-</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Branch</th><th>Total</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead>
-<tbody id="salesTable"></tbody>
-</table></div>
-</div>
-</section>
-
+<section id="pos" class="page"><div class="sales-hero ih-pos-hero"><div><div class="sales-eyebrow">IHSAN SWEETS &amp; SUPPLIES <span> / </span> SALES MANAGEMENT</div><h2>Point of Sale</h2><p>Create invoices, manage customer details and collect payments in one clear workspace.</p></div><div class="sales-live"><span></span> Sales centre</div></div><div class="sales-metrics ih-pos-metrics" id="salesMetrics"><div class="sales-metric"><small>Total invoices</small><strong>0</strong><span>All recorded sales</span></div><div class="sales-metric"><small>Sales value</small><strong>PKR 0</strong><span>Gross invoice value</span></div><div class="sales-metric"><small>Amount received</small><strong>PKR 0</strong><span>Payments recorded</span></div><div class="sales-metric"><small>Outstanding</small><strong>PKR 0</strong><span>Customer balances</span></div></div><div class="ih-pos-workspace"><div class="ih-pos-left"><section class="panel ih-pos-panel"><div class="ih-pos-panel-heading"><span class="ih-step">01</span><div><h3>Sale details</h3><p>Select the selling branch and enter customer information.</p></div></div><div class="ih-pos-customer-grid"><div><label for="saleBranch">Selling branch</label><select id="saleBranch" onchange="renderSaleProductOptions()"></select></div><div><label for="saleCustomer">Customer name</label><input id="saleCustomer" placeholder="Walk-in Customer"></div><div><label for="salePhone">Customer phone</label><input id="salePhone" placeholder="03XXXXXXXXX" inputmode="tel"></div></div></section><section class="panel ih-pos-panel ih-product-picker"><div class="ih-pos-panel-heading"><span class="ih-step">02</span><div><h3>Add products</h3><p>Search the selected branch's available stock.</p></div></div><div class="ih-product-search"><label for="saleProductSearch">Find a product</label><div class="ih-search-control"><span>⌕</span><input id="saleProductSearch" type="search" placeholder="Search product name…" oninput="renderSaleProductOptions()"></div></div><div class="ih-product-add-row"><div class="ih-product-select"><label for="saleProduct">Product &amp; selling price</label><select id="saleProduct"></select></div><div class="ih-quantity-field"><label for="saleQty">Quantity</label><input id="saleQty" type="number" min="1" step="1" value="1" inputmode="numeric"></div><button class="ih-add-to-bill" onclick="addToCart()"><span>＋</span> Add to bill</button></div></section><div class="ih-pos-hint"><span>ⓘ</span> Stock availability is checked again when you complete the sale.</div></div><section class="panel ih-pos-checkout"><div class="ih-checkout-heading"><div><span class="ih-eyebrow">INVOICE BUILDER</span><h3>Current bill</h3><p>Review items before saving the invoice.</p></div><span class="ih-cart-count" id="cartItemCount">0 items</span></div><div class="ih-cart-table-wrap"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead><tbody id="cartTable"></tbody></table></div></div><div class="ih-cart-summary"><div class="ih-cart-total-label">Invoice total</div><div class="ih-cart-total-value">PKR <strong id="cartTotal">0</strong></div></div><div class="ih-payment-box"><div class="ih-payment-title"><span class="ih-eyebrow">PAYMENT</span><strong>Collection details</strong></div><div class="ih-payment-fields"><div><label for="salePaid">Amount received (PKR)</label><input id="salePaid" type="number" min="0" step="0.01" value="0" oninput="updateBalancePreview()"></div><div><label for="saleBalance">Remaining balance (PKR)</label><input id="saleBalance" readonly value="0"></div></div><div class="ih-payment-actions"><button class="ih-complete-sale" onclick="completeSale()">Complete sale &amp; save invoice <span>→</span></button><button class="ih-clear-bill" onclick="clearCart()">Clear bill</button></div></div></section></div><div class="panel sales-records-panel ih-sales-records"><div class="sales-records-heading"><div><span class="ih-eyebrow">TRANSACTION HISTORY</span><h3>Sales records</h3><p>Review invoices, payments and outstanding balances.</p></div><div class="sales-record-count" id="salesRecordCount">0 invoices</div></div><div class="sales-search-row"><input id="salesSearch" type="search" placeholder="Search invoice, customer or branch…" oninput="renderSales()"><span>Latest invoices first</span></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Branch</th><th>Total</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead><tbody id="salesTable"></tbody></table></div></div></section>
 <section id="customers" class="page hidden">
 <h3>Customers & Payment Ledger</h3>
 <div class="cards" id="customerCards"></div>
@@ -1369,9 +1279,10 @@ function renderTransfers(){
 /* POS / SALES */
 
 function renderSaleProductOptions(){
- const bid=document.getElementById('saleBranch').value;
- const list=products.filter(p=>p.branchId===bid&&Number(p.qty)>0);
- document.getElementById('saleProduct').innerHTML=list.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${money(p.price)} (Stock: ${p.qty})</option>`).join('')||'<option value="">No available stock</option>';
+ const branch=document.getElementById('saleBranch'),select=document.getElementById('saleProduct');if(!branch||!select)return;
+ const bid=branch.value,search=(document.getElementById('saleProductSearch')?.value||'').trim().toLowerCase(),old=select.value;
+ const list=products.filter(x=>x.branchId===bid&&Number(x.qty)>0&&(!search||String(x.name||'').toLowerCase().includes(search)||String(x.sku||'').toLowerCase().includes(search)||String(x.barcode||'').toLowerCase().includes(search)));
+ select.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} — PKR ${money(x.price)} · Stock: ${x.qty}</option>`).join('')||'<option value="">No matching stock found</option>';if(list.some(x=>x.id===old))select.value=old;
 }
 function addToCart(){
  const pid=document.getElementById('saleProduct').value;
@@ -1387,10 +1298,8 @@ function addToCart(){
 }
 function cartAmount(){return cart.reduce((sum,x)=>sum+x.price*x.qty,0)}
 function renderCart(){
- document.getElementById('cartTable').innerHTML=cart.map((x,i)=>`
- <tr><td>${esc(x.name)}</td><td>${money(x.price)}</td><td>${x.qty}</td><td>${money(x.price*x.qty)}</td>
- <td><button class="btn small red" onclick="removeCartItem(${i})">Remove</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Your bill is empty.</td></tr>';
- document.getElementById('cartTotal').textContent=money(cartAmount());updateBalancePreview();
+ document.getElementById('cartTable').innerHTML=cart.map((x,i)=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${money(x.price)}</td><td>${x.qty}</td><td><strong>${money(x.price*x.qty)}</strong></td><td><button class="btn small red" aria-label="Remove ${esc(x.name)} from bill" onclick="removeCartItem(${i})">×</button></td></tr>`).join('')||'<tr><td colspan="5" class="ih-cart-empty">Your bill is empty.<small>Add products from the left to begin this invoice.</small></td></tr>';
+ document.getElementById('cartTotal').textContent=money(cartAmount());const count=document.getElementById('cartItemCount');if(count)count.textContent=cart.reduce((n,x)=>n+Number(x.qty||0),0)+' items';updateBalancePreview();
 }
 function removeCartItem(i){cart.splice(i,1);renderCart()}
 function clearCart(){
@@ -1980,32 +1889,14 @@ function clearReportFilters(){
 /* DASHBOARD */
 
 function renderDashboard(){
- const totalStock=products.reduce((n,p)=>n+Number(p.qty||0),0);
- const stockValue=products.reduce((n,p)=>n+Number(p.qty||0)*Number(p.cost||0),0);
- const revenue=sales.reduce((n,s)=>n+saleTotal(s),0);
- const outstanding=sales.reduce((n,s)=>n+saleDue(s),0);
- const received=sales.reduce((n,s)=>n+salePaid(s),0);
- const expenseTotal=expenses.reduce((n,e)=>n+Number(e.amount||0),0);
- const cogs=sales.reduce((n,s)=>n+costOfSale(s),0);
- const net=revenue-cogs-expenseTotal;
- document.getElementById('dashboardCards').innerHTML=`
- <div class="card"><small>Total Products</small><strong>${products.length}</strong></div>
- <div class="card"><small>Total Stock Units</small><strong>${totalStock}</strong></div>
- <div class="card"><small>Stock Value</small><strong>PKR ${money(stockValue)}</strong></div>
- <div class="card"><small>Total Sales</small><strong>PKR ${money(revenue)}</strong></div>
- <div class="card"><small>Total Received</small><strong>PKR ${money(received)}</strong></div>
- <div class="card"><small>Outstanding Due</small><strong>PKR ${money(outstanding)}</strong></div>
- <div class="card"><small>Total Expenses</small><strong>PKR ${money(expenseTotal)}</strong></div>
- <div class="card"><small>Estimated Net Profit</small><strong class="${net>=0?'good':'bad'}">PKR ${money(net)}</strong></div>
- <div class="card"><small>Branches</small><strong>${activeBranches().length}</strong></div>`;
- document.getElementById('dashboardSales').innerHTML=sales.slice(0,7).map(s=>`
- <tr><td>${esc(invoiceNo(s))}</td><td>${new Date(s.date||Date.now()).toLocaleDateString()}</td>
- <td>${esc(s.customerName||'Walk-in Customer')}</td><td>${money(saleTotal(s))}</td><td>${money(saleDue(s))}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No sales recorded.</td></tr>';
- const low=products.filter(p=>Number(p.qty||0)<=Number(p.alert||0));
- document.getElementById('lowStockTable').innerHTML=low.map(p=>`
- <tr><td>${esc(p.name)}</td><td>${esc(branchName(p.branchId))}</td><td class="bad">${p.qty}</td><td>${p.alert??5}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No low-stock products.</td></tr>';
+ const today=new Date(),isToday=x=>{const d=new Date(x.date||0);return d.getFullYear()===today.getFullYear()&&d.getMonth()===today.getMonth()&&d.getDate()===today.getDate()};
+ const todaySales=sales.filter(isToday),todayRevenue=todaySales.reduce((n,x)=>n+saleTotal(x),0),totalStock=products.reduce((n,x)=>n+Number(x.qty||0),0),stockValue=products.reduce((n,x)=>n+Number(x.qty||0)*Number(x.cost||0),0),revenue=sales.reduce((n,x)=>n+saleTotal(x),0),outstanding=sales.reduce((n,x)=>n+saleDue(x),0),received=sales.reduce((n,x)=>n+salePaid(x),0),low=products.filter(x=>Number(x.qty||0)<=Number(x.alert||0));
+ const cards=[{icon:'↗',tone:'gold',label:"Today's sales",value:'PKR '+money(todayRevenue),meta:todaySales.length+' invoices today'},{icon:'▤',tone:'ink',label:'Total products',value:products.length.toLocaleString(),meta:totalStock.toLocaleString()+' total stock units'},{icon:'◈',tone:'green',label:'Total received',value:'PKR '+money(received),meta:'Payments recorded'},{icon:'◷',tone:'amber',label:'Outstanding balance',value:'PKR '+money(outstanding),meta:'Customer receivables'},{icon:'▦',tone:'blue',label:'Inventory value',value:'PKR '+money(stockValue),meta:low.length+' products at low stock'},{icon:'⌂',tone:'violet',label:'Total sales',value:'PKR '+money(revenue),meta:sales.length.toLocaleString()+' invoices recorded'}];
+ document.getElementById('dashboardCards').innerHTML=cards.map(x=>`<article class="ih-kpi-card"><div class="ih-kpi-top"><span class="ih-kpi-icon ${x.tone}">${x.icon}</span><span class="ih-kpi-period">${x.label==="Today's sales"?'TODAY':'CURRENT'}</span></div><small>${x.label}</small><strong>${x.value}</strong><span class="ih-kpi-meta">${x.meta}</span></article>`).join('');
+ const dateLabel=document.getElementById('dashboardDateLabel');if(dateLabel)dateLabel.textContent=today.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('dashboardSales').innerHTML=sales.slice(0,7).map(x=>`<tr><td><span class="ih-invoice-ref">${esc(invoiceNo(x))}</span></td><td>${new Date(x.date||Date.now()).toLocaleDateString()}</td><td>${esc(x.customerName||'Walk-in Customer')}</td><td><strong>PKR ${money(saleTotal(x))}</strong></td><td><span class="${saleDue(x)>0?'bad':'good'}">PKR ${money(saleDue(x))}</span></td></tr>`).join('')||'<tr><td colspan="5" class="ih-empty-state">No sales recorded yet. Your latest invoices will appear here.</td></tr>';
+ document.getElementById('lowStockTable').innerHTML=low.slice(0,8).map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(branchName(x.branchId))}</td><td><span class="ih-stock-alert">${Number(x.qty||0)}</span></td><td>${x.alert??5}</td></tr>`).join('')||'<tr><td colspan="4" class="ih-empty-state">All products are currently above their alert levels.</td></tr>';
 }
-
 /* SUPPLIER & PURCHASE MANAGEMENT */
 
 const KEY_SUPPLIERS='mberp_suppliers';
