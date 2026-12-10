@@ -5289,10 +5289,10 @@ body.etihad-blackgold #pos .pos-product-card:hover{border-color:#d8b75c}
  qtyView.addEventListener('input',()=>{qty.value=Math.max(1,Math.floor(Number(qtyView.value)||1))});
  search.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=list.querySelector('[data-pos-product]');if(first){e.preventDefault();first.click()}}});
  // Product search can accept barcode scanner input exactly like typed SKU/barcode.
- function updateCartSummary(){const count=Array.isArray(window.cart)?window.cart.reduce((n,x)=>n+Number(x.qty||0),0):0;const items=Array.isArray(window.cart)?window.cart.length:0;$('etihadPosCartTitle').textContent=items?items+' item'+(items===1?'':'s'):'No items';$('etihadPosCartQty').textContent='Quantity: '+count;$('etihadPosGrandTotal').textContent=$('cartTotal')?.textContent||'0';}
+ function updateCartSummary(){const count=Array.isArray(window.cart)?window.cart.reduce((n,x)=>n+Number(x.qty||0),0):0;const items=Array.isArray(window.cart)?window.cart.length:0;const title=$('etihadPosCartTitle'),qtyLabel=$('etihadPosCartQty'),grand=$('etihadPosGrandTotal'),total=$('cartTotal');if(title)title.textContent=items?items+' item'+(items===1?'':'s'):'No items';if(qtyLabel)qtyLabel.textContent='Quantity: '+count;if(grand)grand.textContent=total?.textContent||'0';}
  const oldRender=window.renderCart;if(typeof oldRender==='function')window.renderCart=function(){oldRender();updateCartSummary()};
  const oldRenderAll=window.renderAll;if(typeof oldRenderAll==='function')window.renderAll=function(){oldRenderAll();drawProducts();updateCartSummary();refreshCustomerTitle()};
- function refreshCustomerTitle(){const n=name?.value.trim(),p=phone?.value.trim();$('etihadPosCustomerTitle').textContent=n?'Customer — '+n:'Customer — Walk-in';}
+ function refreshCustomerTitle(){const n=name?.value.trim(),p=phone?.value.trim(),title=$('etihadPosCustomerTitle');if(title){title.textContent=n?'Customer — '+n:'Customer — Walk-in';return;}const summary=$('etihadPosCustomerDetails')?.querySelector('summary');if(summary)summary.innerHTML='<strong>Customer — '+escape(n||'Walk-in')+'</strong><span class="muted">'+(p?'Phone on file':'Select / Add customer')+'</span>';}
  function refreshCustomerProfile(){
   const hasCustomer=!!(name?.value.trim()||phone?.value.trim());
   profileHost.hidden=!hasCustomer;
@@ -7132,13 +7132,13 @@ body.etihad-blackgold #pos .et-pos-product-price{color:#efd58f}
 (function(){
  'use strict';
  if(window.__etihadPosMethodV1)return;window.__etihadPosMethodV1=true;
- const paid=$('salePaid');if(!paid)return;
+ const paid=document.getElementById('salePaid');if(!paid)return;
  const field=document.createElement('div');field.innerHTML='<label for="etPosPaymentMethod">Payment method for amount received</label><select id="etPosPaymentMethod"><option value="Cash">Cash</option><option value="Bank Transfer">Bank Transfer</option><option value="Card">Card</option><option value="Cheque">Cheque</option><option value="Mobile Wallet">Mobile Wallet</option><option value="Other">Other</option></select>';
  paid.parentElement.parentElement.insertBefore(field,paid.parentElement);
  const original=window.completeSale;
  if(typeof original!=='function')return;
  window.completeSale=function(){
-  const before=new Set(sales.map(s=>s.id)),method=$('etPosPaymentMethod').value||'Cash';
+  const before=new Set(sales.map(s=>s.id)),method=document.getElementById('etPosPaymentMethod')?.value||'Cash';
   const result=original.apply(this,arguments);
   const created=sales.find(s=>!before.has(s.id));
   if(created){created.paymentMethod=method;saveAll();}
