@@ -1,13 +1,13 @@
 {
-  "name": "Etihad Prime Supplies",
-  "short_name": "EPS",
-  "description": "Etihad Prime Supplies General Trading and Wholesale ERP & POS",
+  "name": "Ihsan Sweets & Supplies",
+  "short_name": "Ihsan",
+  "description": "Ihsan Sweets & Supplies retail and wholesale ERP & POS",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#171612",
+  "theme_color": "#171612",
   "icons": [
     {
       "src": "icon.svg",
