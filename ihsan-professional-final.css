@@ -1,0 +1,279 @@
+/* Ihsan Sweets & Supplies — unified professional interface layer.
+   Presentation only. Existing workflows, data, permissions and calculations are untouched. */
+:root{
+  --ihp-bg:#f5f4f0;--ihp-surface:#fff;--ihp-ink:#22211e;--ihp-muted:#77746d;
+  --ihp-line:#e8e5dd;--ihp-sidebar:#171612;--ihp-sidebar-2:#100f0b;
+  --ihp-gold:#c7a35d;--ihp-gold-light:#ead7aa;--ihp-green:#247a5c;
+  --ihp-red:#b8433e;--ihp-shadow:0 8px 24px rgba(32,29,22,.055);
+}
+body.etihad-auth-ready{
+  background:var(--ihp-bg)!important;color:var(--ihp-ink)!important;
+  font-family:"DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-size:14px!important;line-height:1.5!important;
+}
+body.etihad-auth-ready *{box-sizing:border-box}
+body.etihad-auth-ready header:not(.invoice-head){
+  position:sticky!important;top:0!important;z-index:1000!important;
+  min-height:68px!important;height:auto!important;padding:9px 24px!important;
+  display:flex!important;align-items:center!important;gap:14px!important;
+  background:linear-gradient(105deg,#11100d,#211d15 72%,#332817)!important;
+  color:#fff!important;border:0!important;border-bottom:1px solid rgba(199,163,93,.48)!important;
+  box-shadow:0 5px 18px rgba(20,18,13,.12)!important;
+}
+body.etihad-auth-ready header:not(.invoice-head) h2{
+  margin:0!important;color:#f0dbaF!important;font:800 18px/1.2 "Manrope",sans-serif!important;
+  letter-spacing:-.35px!important;
+}
+body.etihad-auth-ready header:not(.invoice-head) small,
+body.etihad-auth-ready header:not(.invoice-head) #today{color:#c9c0ae!important;font-size:11px!important}
+body.etihad-auth-ready header #etihadHeaderLogo{
+  width:92px!important;min-width:92px!important;height:48px!important;max-height:48px!important;
+  object-fit:contain!important;object-position:left center!important;
+}
+body.etihad-auth-ready #etihadMainNav{
+  --et-sidebar-width:254px!important;
+  background:linear-gradient(180deg,#1b1914 0%,#11100c 100%)!important;
+  border-right:1px solid rgba(199,163,93,.24)!important;
+  box-shadow:4px 0 22px rgba(25,22,15,.08)!important;
+  scrollbar-width:thin!important;scrollbar-color:#5a4a2b transparent!important;
+}
+body.etihad-auth-ready #etihadMainNav .et-sidebar-brand{
+  padding:8px 10px 18px!important;margin:0 0 14px!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;
+}
+body.etihad-auth-ready #etihadMainNav .et-brand-mark{
+  background:linear-gradient(145deg,#f0dbaF,#bd964b)!important;color:#211b10!important;
+  border-radius:11px!important;box-shadow:0 5px 15px #0004!important;
+}
+body.etihad-auth-ready #etihadMainNav .et-sidebar-brand strong{color:#ead7aa!important;letter-spacing:1.1px!important}
+body.etihad-auth-ready #etihadMainNav .et-sidebar-brand small,
+body.etihad-auth-ready #etihadMainNav .et-nav-label{
+  color:#9d9585!important;font-size:10px!important;letter-spacing:1.2px!important;font-weight:800!important;
+}
+body.etihad-auth-ready #etihadMainNav button{
+  min-height:42px!important;margin:2px 0!important;padding:10px 12px!important;
+  border:1px solid transparent!important;border-radius:9px!important;
+  background:transparent!important;color:#d4cdbf!important;
+  font:600 12px/1.35 "DM Sans",sans-serif!important;text-align:left!important;
+  transition:background .16s ease,border-color .16s ease,color .16s ease!important;
+}
+body.etihad-auth-ready #etihadMainNav button:hover{
+  background:rgba(255,255,255,.075)!important;color:#fff!important;
+}
+body.etihad-auth-ready #etihadMainNav button.active{
+  color:#f3dfb3!important;background:linear-gradient(90deg,rgba(199,163,93,.22),rgba(199,163,93,.06))!important;
+  border-color:rgba(199,163,93,.23)!important;box-shadow:inset 3px 0 #d8b66f!important;
+}
+body.etihad-auth-ready #etihadMainNav button.active .et-nav-icon{color:#e5c985!important}
+body.etihad-auth-ready #etihadMainNav .et-sidebar-footer{
+  margin-top:auto!important;padding:14px 8px 4px!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;color:#a79e8d!important;
+}
+body.etihad-auth-ready main{
+  width:calc(100% - 254px)!important;max-width:none!important;
+  margin:0 0 0 254px!important;padding:28px 30px 42px!important;
+  min-height:calc(100vh - 68px)!important;background:var(--ihp-bg)!important;
+  color:var(--ihp-ink)!important;
+}
+body.etihad-auth-ready .page{max-width:1600px!important;margin:0 auto!important}
+body.etihad-auth-ready .page>h3,
+body.etihad-auth-ready #dashboard>h3,
+body.etihad-auth-ready #products>h3,
+body.etihad-auth-ready #pos>h3,
+body.etihad-auth-ready #sales>h3{
+  margin:0 0 20px!important;padding:0!important;color:#24221d!important;
+  font:800 25px/1.25 "Manrope",sans-serif!important;letter-spacing:-.65px!important;
+}
+body.etihad-auth-ready .page>h3:after{
+  content:"";display:block;width:42px;height:3px;margin-top:10px;border-radius:4px;
+  background:linear-gradient(90deg,#a77b27,#e1c27d);
+}
+body.etihad-auth-ready .panel,
+body.etihad-auth-ready .card{
+  background:var(--ihp-surface)!important;border:1px solid var(--ihp-line)!important;
+  border-radius:14px!important;box-shadow:var(--ihp-shadow)!important;
+}
+body.etihad-auth-ready .panel{padding:20px!important;margin:0 0 18px!important}
+body.etihad-auth-ready .card{padding:18px!important;min-height:112px!important;margin:0!important}
+body.etihad-auth-ready .cards{gap:14px!important;margin:0 0 20px!important}
+body.etihad-auth-ready .card small,
+body.etihad-auth-ready .muted{color:var(--ihp-muted)!important;font-size:11px!important}
+body.etihad-auth-ready .card strong{
+  display:block!important;margin-top:8px!important;color:#29251e!important;
+  font:800 23px/1.25 "Manrope",sans-serif!important;letter-spacing:-.45px!important;
+}
+body.etihad-auth-ready h3,
+body.etihad-auth-ready .panel h3{
+  color:#302b22!important;font:750 15px/1.35 "Manrope",sans-serif!important;
+}
+body.etihad-auth-ready label{
+  display:block!important;margin:0 0 6px!important;color:#68645b!important;
+  font:700 11px/1.35 "DM Sans",sans-serif!important;
+}
+body.etihad-auth-ready input:not([type=checkbox]):not([type=radio]),
+body.etihad-auth-ready select,
+body.etihad-auth-ready textarea{
+  width:100%!important;min-height:42px!important;padding:10px 12px!important;
+  border:1px solid #dedbd2!important;border-radius:9px!important;
+  background:#fff!important;color:#28251f!important;
+  font:500 13px/1.4 "DM Sans",sans-serif!important;box-shadow:none!important;
+}
+body.etihad-auth-ready textarea{min-height:88px!important;resize:vertical!important}
+body.etihad-auth-ready input:focus,
+body.etihad-auth-ready select:focus,
+body.etihad-auth-ready textarea:focus{
+  outline:none!important;border-color:#b9934b!important;
+  box-shadow:0 0 0 3px rgba(185,147,75,.15)!important;
+}
+body.etihad-auth-ready input::placeholder,
+body.etihad-auth-ready textarea::placeholder{color:#aaa59a!important}
+body.etihad-auth-ready .btn,
+body.etihad-auth-ready button.btn{
+  min-height:39px!important;padding:9px 14px!important;border-radius:9px!important;
+  border:1px solid #29251d!important;background:linear-gradient(135deg,#29251d,#15130f)!important;
+  color:#fff!important;font:700 11px/1.25 "DM Sans",sans-serif!important;
+  letter-spacing:.1px!important;box-shadow:0 3px 9px rgba(20,18,13,.1)!important;
+}
+body.etihad-auth-ready .btn:hover,
+body.etihad-auth-ready button.btn:hover{filter:brightness(1.12)!important;transform:translateY(-1px)!important}
+body.etihad-auth-ready .btn.green,
+body.etihad-auth-ready .green{background:#247a5c!important;border-color:#247a5c!important;color:#fff!important}
+body.etihad-auth-ready .btn.red,
+body.etihad-auth-ready .red{background:#b8433e!important;border-color:#b8433e!important;color:#fff!important}
+body.etihad-auth-ready .btn.gray,
+body.etihad-auth-ready .gray{background:#69717b!important;border-color:#69717b!important;color:#fff!important}
+body.etihad-auth-ready .btn.light,
+body.etihad-auth-ready .light{background:#f5f3ed!important;border-color:#e2ded3!important;color:#38342c!important;box-shadow:none!important}
+body.etihad-auth-ready table{
+  width:100%!important;border-collapse:separate!important;border-spacing:0!important;
+  font-size:12px!important;background:#fff!important;
+}
+body.etihad-auth-ready .table-wrap{
+  width:100%!important;max-width:100%!important;overflow:auto!important;
+  border:1px solid #e9e6de!important;border-radius:11px!important;background:#fff!important;
+}
+body.etihad-auth-ready table th{
+  padding:13px 12px!important;background:#f5f3ed!important;color:#716a5d!important;
+  border:0!important;border-bottom:1px solid #e7e2d7!important;
+  font:800 9px/1.3 "DM Sans",sans-serif!important;letter-spacing:.75px!important;
+  text-transform:uppercase!important;white-space:nowrap!important;
+}
+body.etihad-auth-ready table td{
+  padding:12px!important;color:#39362f!important;border:0!important;
+  border-bottom:1px solid #efede7!important;vertical-align:middle!important;
+}
+body.etihad-auth-ready table tbody tr:nth-child(even){background:#fcfbf8!important}
+body.etihad-auth-ready table tbody tr:hover{background:#fff9eb!important}
+body.etihad-auth-ready table tbody tr:last-child td{border-bottom:0!important}
+body.etihad-auth-ready .empty{padding:24px!important;color:#898477!important;text-align:center!important}
+body.etihad-auth-ready .total{
+  background:#f7f1e4!important;border:1px solid #e9d9b8!important;
+  border-radius:10px!important;padding:13px 15px!important;color:#76591f!important;
+}
+body.etihad-auth-ready .hidden{display:none!important}
+/* Dashboard hierarchy and financial summary tiles */
+body.etihad-auth-ready #dashboard #dashboardLastSync{
+  padding:10px 13px!important;border:1px solid #e8e3d8!important;border-radius:9px!important;
+  background:#fff!important;color:#5d715f!important;font-size:11px!important;
+}
+body.etihad-auth-ready #dashboard #dashboardCloudButton{
+  min-height:40px!important;padding:9px 15px!important;border:1px solid #d6c49d!important;
+  border-radius:9px!important;background:#f4eddf!important;color:#59451f!important;
+  font-weight:800!important;box-shadow:none!important;
+}
+body.etihad-auth-ready #dashboard #dashboardCards .card{
+  position:relative!important;overflow:hidden!important;border-top:3px solid #c4a15d!important;
+}
+body.etihad-auth-ready #dashboard #dashboardCards .card strong{font-size:25px!important}
+/* Sales and POS retain their checkout structure while using the same brand system */
+body.etihad-auth-ready #pos .sales-hero,
+body.etihad-auth-ready #pos .pos-pro-head{
+  background:linear-gradient(112deg,#171612,#302719)!important;
+  border:1px solid rgba(199,163,93,.4)!important;border-bottom:3px solid #c7a35d!important;
+  border-radius:14px!important;box-shadow:0 9px 22px rgba(25,22,15,.1)!important;
+}
+body.etihad-auth-ready #pos .sales-hero h2,
+body.etihad-auth-ready #pos .pos-pro-head h2{color:#f0dbaF!important}
+body.etihad-auth-ready #pos .sales-eyebrow{color:#e0c17e!important}
+body.etihad-auth-ready #pos .sales-metric{
+  border:1px solid #e8e4db!important;border-top:3px solid #c7a35d!important;
+  border-radius:12px!important;box-shadow:var(--ihp-shadow)!important;
+}
+body.etihad-auth-ready #pos .sales-metric strong{color:#28251f!important}
+body.etihad-auth-ready #pos .pos-pro-main,
+body.etihad-auth-ready #pos .pos-pro-side{background:#fff!important;border-color:#e8e4db!important}
+body.etihad-auth-ready #pos #etihadPosProducts button{
+  background:#fff!important;color:#2c2923!important;border:1px solid #e7e2d8!important;
+  border-radius:11px!important;box-shadow:0 3px 10px rgba(25,22,15,.045)!important;
+}
+body.etihad-auth-ready #pos #etihadPosProducts button:hover{border-color:#c7a35d!important;background:#fffaf0!important}
+body.etihad-auth-ready #pos .pos-pro-side .btn.green,
+body.etihad-auth-ready #pos .pos-pro-side button.btn:not(.light){
+  background:linear-gradient(135deg,#c7a35d,#e7d09c)!important;
+  border-color:#b9934b!important;color:#211b10!important;
+}
+body.etihad-auth-ready #sales .et-sales-actions{
+  background:linear-gradient(112deg,#171612,#302719)!important;
+  border:1px solid rgba(199,163,93,.42)!important;border-radius:14px!important;
+  box-shadow:0 9px 22px rgba(25,22,15,.1)!important;
+}
+body.etihad-auth-ready #sales .et-sales-actions b{color:#f0dbaF!important}
+body.etihad-auth-ready #sales .et-sales-action-buttons .btn{
+  background:linear-gradient(135deg,#c7a35d,#e7d09c)!important;color:#211b10!important;border-color:#b9934b!important;
+}
+body.etihad-auth-ready #sales .et-sales-tabs button.active{
+  background:#29251d!important;border-color:#c7a35d!important;color:#f0dbaF!important;
+}
+/* Keep the interface touch-friendly on phones */
+@media(max-width:760px){
+  body.etihad-auth-ready header:not(.invoice-head){
+    position:sticky!important;top:0!important;min-height:64px!important;
+    padding:9px 12px 9px 62px!important;gap:8px!important;
+  }
+  body.etihad-auth-ready header #etihadHeaderLogo{width:70px!important;min-width:70px!important;height:40px!important}
+  body.etihad-auth-ready header:not(.invoice-head) h2{font-size:16px!important}
+  body.etihad-auth-ready #etihadMainNav{
+    position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+    width:min(282px,86vw)!important;height:100dvh!important;z-index:2147482000!important;
+    transform:translateX(-105%)!important;transition:transform .22s ease!important;
+    padding:18px 12px 14px!important;overflow-y:auto!important;
+  }
+  body.etihad-auth-ready.et-sidebar-open #etihadMainNav,
+  body.etihad-auth-ready.et-sidebar-open #etihadMainNav{transform:translateX(0)!important}
+  body.etihad-auth-ready .et-menu-toggle{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    position:fixed!important;z-index:2147483000!important;top:11px!important;left:12px!important;
+    width:40px!important;height:40px!important;border-radius:10px!important;
+    background:#2a261d!important;color:#f0dbaF!important;border:1px solid rgba(199,163,93,.45)!important;
+  }
+  body.etihad-auth-ready main{
+    width:100%!important;max-width:none!important;margin:0!important;
+    padding:19px 13px 30px!important;min-height:calc(100vh - 64px)!important;
+  }
+  body.etihad-auth-ready .page>h3,
+  body.etihad-auth-ready #dashboard>h3,
+  body.etihad-auth-ready #products>h3,
+  body.etihad-auth-ready #pos>h3,
+  body.etihad-auth-ready #sales>h3{font-size:22px!important;margin-bottom:16px!important}
+  body.etihad-auth-ready .panel{padding:14px!important;margin-bottom:13px!important;border-radius:12px!important}
+  body.etihad-auth-ready .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  body.etihad-auth-ready .card{min-width:0!important;padding:13px!important;min-height:96px!important}
+  body.etihad-auth-ready .card strong{font-size:19px!important;overflow-wrap:anywhere!important}
+  body.etihad-auth-ready .table-wrap{border-radius:9px!important}
+  body.etihad-auth-ready table th{padding:11px 9px!important}
+  body.etihad-auth-ready table td{padding:10px 9px!important}
+  body.etihad-auth-ready #pos .sales-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.etihad-auth-ready #pos .pos-pro-main,
+  body.etihad-auth-ready #pos .pos-pro-side{margin-left:0!important;margin-right:0!important}
+}
+@media(max-width:390px){
+  body.etihad-auth-ready main{padding-left:10px!important;padding-right:10px!important}
+  body.etihad-auth-ready .cards{gap:7px!important}
+  body.etihad-auth-ready .card{padding:11px!important}
+  body.etihad-auth-ready .card strong{font-size:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.etihad-auth-ready *,body.etihad-auth-ready *:before,body.etihad-auth-ready *:after{
+    scroll-behavior:auto!important;transition:none!important;animation:none!important;
+  }
+}
