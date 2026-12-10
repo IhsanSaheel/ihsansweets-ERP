@@ -763,7 +763,67 @@ footer{color:#766b55!important}
 </div>
 </section>
 
-<section id="pos" class="page"><div class="sales-hero ih-pos-hero"><div><div class="sales-eyebrow">IHSAN SWEETS &amp; SUPPLIES <span> / </span> SALES MANAGEMENT</div><h2>Point of Sale</h2><p>Create invoices, manage customer details and collect payments in one clear workspace.</p></div><div class="sales-live"><span></span> Sales centre</div></div><div class="sales-metrics ih-pos-metrics" id="salesMetrics"><div class="sales-metric"><small>Total invoices</small><strong>0</strong><span>All recorded sales</span></div><div class="sales-metric"><small>Sales value</small><strong>PKR 0</strong><span>Gross invoice value</span></div><div class="sales-metric"><small>Amount received</small><strong>PKR 0</strong><span>Payments recorded</span></div><div class="sales-metric"><small>Outstanding</small><strong>PKR 0</strong><span>Customer balances</span></div></div><div class="ih-pos-workspace"><div class="ih-pos-left"><section class="panel ih-pos-panel"><div class="ih-pos-panel-heading"><span class="ih-step">01</span><div><h3>Sale details</h3><p>Select the selling branch and enter customer information.</p></div></div><div class="ih-pos-customer-grid"><div><label for="saleBranch">Selling branch</label><select id="saleBranch" onchange="renderSaleProductOptions()"></select></div><div><label for="saleCustomer">Customer name</label><input id="saleCustomer" placeholder="Walk-in Customer"></div><div><label for="salePhone">Customer phone</label><input id="salePhone" placeholder="03XXXXXXXXX" inputmode="tel"></div></div></section><section class="panel ih-pos-panel ih-product-picker"><div class="ih-pos-panel-heading"><span class="ih-step">02</span><div><h3>Add products</h3><p>Search the selected branch's available stock.</p></div></div><div class="ih-product-search"><label for="saleProductSearch">Find a product</label><div class="ih-search-control"><span>⌕</span><input id="saleProductSearch" type="search" placeholder="Search product name…" oninput="renderSaleProductOptions()"></div></div><div class="ih-product-add-row"><div class="ih-product-select"><label for="saleProduct">Product &amp; selling price</label><select id="saleProduct"></select></div><div class="ih-quantity-field"><label for="saleQty">Quantity</label><input id="saleQty" type="number" min="1" step="1" value="1" inputmode="numeric"></div><button class="ih-add-to-bill" onclick="addToCart()"><span>＋</span> Add to bill</button></div></section><div class="ih-pos-hint"><span>ⓘ</span> Stock availability is checked again when you complete the sale.</div></div><section class="panel ih-pos-checkout"><div class="ih-checkout-heading"><div><span class="ih-eyebrow">INVOICE BUILDER</span><h3>Current bill</h3><p>Review items before saving the invoice.</p></div><span class="ih-cart-count" id="cartItemCount">0 items</span></div><div class="ih-cart-table-wrap"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead><tbody id="cartTable"></tbody></table></div></div><div class="ih-cart-summary"><div class="ih-cart-total-label">Invoice total</div><div class="ih-cart-total-value">PKR <strong id="cartTotal">0</strong></div></div><div class="ih-payment-box"><div class="ih-payment-title"><span class="ih-eyebrow">PAYMENT</span><strong>Collection details</strong></div><div class="ih-payment-fields"><div><label for="salePaid">Amount received (PKR)</label><input id="salePaid" type="number" min="0" step="0.01" value="0" oninput="updateBalancePreview()"></div><div><label for="saleBalance">Remaining balance (PKR)</label><input id="saleBalance" readonly value="0"></div></div><div class="ih-payment-actions"><button class="ih-complete-sale" onclick="completeSale()">Complete sale &amp; save invoice <span>→</span></button><button class="ih-clear-bill" onclick="clearCart()">Clear bill</button></div></div></section></div><div class="panel sales-records-panel ih-sales-records"><div class="sales-records-heading"><div><span class="ih-eyebrow">TRANSACTION HISTORY</span><h3>Sales records</h3><p>Review invoices, payments and outstanding balances.</p></div><div class="sales-record-count" id="salesRecordCount">0 invoices</div></div><div class="sales-search-row"><input id="salesSearch" type="search" placeholder="Search invoice, customer or branch…" oninput="renderSales()"><span>Latest invoices first</span></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Branch</th><th>Total</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead><tbody id="salesTable"></tbody></table></div></div></section>
+<section id="pos" class="page hidden">
+<div class="sales-hero">
+  <div>
+    <div class="sales-eyebrow">IHSAN SWEETS & SUPPLIES · SALES MANAGEMENT</div>
+    <h2>Sales workspace</h2>
+    <p>Manage checkout, invoices and customer collections in one place.</p>
+  </div>
+  <div class="sales-live"><span></span> Sales centre</div>
+</div>
+<div class="sales-metrics" id="salesMetrics">
+  <div class="sales-metric"><small>Total invoices</small><strong>0</strong><span>All recorded sales</span></div>
+  <div class="sales-metric"><small>Sales value</small><strong>PKR 0</strong><span>Gross invoice value</span></div>
+  <div class="sales-metric"><small>Amount received</small><strong>PKR 0</strong><span>Payments recorded</span></div>
+  <div class="sales-metric"><small>Outstanding</small><strong>PKR 0</strong><span>Customer balances</span></div>
+</div>
+<h3>Point of Sale / New Invoice</h3>
+<div class="panel">
+<div class="grid">
+<div><label>Select Branch</label><select id="saleBranch" onchange="renderSaleProductOptions()"></select></div>
+<div><label>Customer Name</label><input id="saleCustomer" placeholder="Customer name"></div>
+<div><label>Customer Phone</label><input id="salePhone" placeholder="03XXXXXXXXX" inputmode="tel"></div>
+</div>
+</div>
+<div class="panel">
+<h3>Add Products to Bill</h3>
+<div class="grid">
+<div><label>Product</label><select id="saleProduct"></select></div>
+<div><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div>
+</div>
+<button class="btn" onclick="addToCart()">Add to Bill</button>
+</div>
+<div class="panel">
+<h3>Current Bill</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr></thead>
+<tbody id="cartTable"></tbody>
+</table></div>
+<p class="total">Total: PKR <span id="cartTotal">0</span></p>
+<div class="grid">
+<div><label>Amount Received (PKR)</label><input id="salePaid" type="number" min="0" value="0" oninput="updateBalancePreview()"></div>
+<div><label>Remaining Balance (PKR)</label><input id="saleBalance" readonly value="0"></div>
+</div>
+<button class="btn green" onclick="completeSale()">Complete Sale & Save Invoice</button>
+<button class="btn red" onclick="clearCart()">Clear Bill</button>
+</div>
+<div class="panel sales-records-panel">
+<div class="sales-records-heading">
+  <div><h3>Sales records</h3><p>Review invoices, payments and outstanding balances.</p></div>
+  <div class="sales-record-count" id="salesRecordCount">0 invoices</div>
+</div>
+<div class="sales-search-row">
+  <input id="salesSearch" type="search" placeholder="Search invoice, customer or branch..." oninput="renderSales()">
+  <span>Latest invoices first</span>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Branch</th><th>Total</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead>
+<tbody id="salesTable"></tbody>
+</table></div>
+</div>
+</section>
+
 <section id="customers" class="page hidden">
 <h3>Customers & Payment Ledger</h3>
 <div class="cards" id="customerCards"></div>
@@ -1279,10 +1339,9 @@ function renderTransfers(){
 /* POS / SALES */
 
 function renderSaleProductOptions(){
- const branch=document.getElementById('saleBranch'),select=document.getElementById('saleProduct');if(!branch||!select)return;
- const bid=branch.value,search=(document.getElementById('saleProductSearch')?.value||'').trim().toLowerCase(),old=select.value;
- const list=products.filter(x=>x.branchId===bid&&Number(x.qty)>0&&(!search||String(x.name||'').toLowerCase().includes(search)||String(x.sku||'').toLowerCase().includes(search)||String(x.barcode||'').toLowerCase().includes(search)));
- select.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} — PKR ${money(x.price)} · Stock: ${x.qty}</option>`).join('')||'<option value="">No matching stock found</option>';if(list.some(x=>x.id===old))select.value=old;
+ const bid=document.getElementById('saleBranch').value;
+ const list=products.filter(p=>p.branchId===bid&&Number(p.qty)>0);
+ document.getElementById('saleProduct').innerHTML=list.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${money(p.price)} (Stock: ${p.qty})</option>`).join('')||'<option value="">No available stock</option>';
 }
 function addToCart(){
  const pid=document.getElementById('saleProduct').value;
@@ -1298,8 +1357,10 @@ function addToCart(){
 }
 function cartAmount(){return cart.reduce((sum,x)=>sum+x.price*x.qty,0)}
 function renderCart(){
- document.getElementById('cartTable').innerHTML=cart.map((x,i)=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${money(x.price)}</td><td>${x.qty}</td><td><strong>${money(x.price*x.qty)}</strong></td><td><button class="btn small red" aria-label="Remove ${esc(x.name)} from bill" onclick="removeCartItem(${i})">×</button></td></tr>`).join('')||'<tr><td colspan="5" class="ih-cart-empty">Your bill is empty.<small>Add products from the left to begin this invoice.</small></td></tr>';
- document.getElementById('cartTotal').textContent=money(cartAmount());const count=document.getElementById('cartItemCount');if(count)count.textContent=cart.reduce((n,x)=>n+Number(x.qty||0),0)+' items';updateBalancePreview();
+ document.getElementById('cartTable').innerHTML=cart.map((x,i)=>`
+ <tr><td>${esc(x.name)}</td><td>${money(x.price)}</td><td>${x.qty}</td><td>${money(x.price*x.qty)}</td>
+ <td><button class="btn small red" onclick="removeCartItem(${i})">Remove</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Your bill is empty.</td></tr>';
+ document.getElementById('cartTotal').textContent=money(cartAmount());updateBalancePreview();
 }
 function removeCartItem(i){cart.splice(i,1);renderCart()}
 function clearCart(){
@@ -5148,12 +5209,25 @@ body.etihad-blackgold #pos .pos-product-card:hover{border-color:#d8b75c}
  const salesPanel=oldPanels.find(p=>p.querySelector('#salesTable'));
  const shell=document.createElement('div');shell.className='pos-pro';
  shell.innerHTML=`
-  <div class="pos-pro-head"><h2>Sale</h2><div class="pos-branch"></div></div>
+  <div class="pos-pro-head">
+   <div class="pos-pro-head-copy"><span class="pos-pro-eyebrow">IHSAN SWEETS &amp; SUPPLIES · CHECKOUT</span><h2>New sale</h2><p>Build an invoice and complete customer payment.</p></div>
+   <div class="pos-branch"></div>
+  </div>
   <div class="pos-pro-layout">
-   <section class="pos-pro-main"><div class="pos-search-row"><div><label for="saleQty">Qty</label><div class="pos-qty-box"><input id="etihadPosQty" type="number" min="1" value="1" aria-label="Product quantity"></div></div><div><label for="etihadPosSearch">Product</label><input id="etihadPosSearch" type="search" placeholder="Search or scan barcode…" autocomplete="off"></div></div><div id="etihadPosProducts" class="pos-product-grid"></div></section>
-   <aside class="pos-pro-side"><div><h3 id="etihadPosCartTitle">No items</h3><div class="pos-cart-sub" id="etihadPosCartQty">Quantity: 0</div></div><div class="pos-cart-table" id="etihadPosCartHost"></div>
-    <details class="pos-customer-box" id="etihadPosCustomerDetails"><summary><span id="etihadPosCustomerTitle">Customer — Walk-in</span><small class="muted">Select / Add</small></summary><div class="pos-customer-fields" id="etihadPosCustomerHost"><div id="etihadSavedCustomerHost"></div><div class="pos-customer-actions"><button type="button" class="btn small light" id="etihadNewCustomer">＋ New customer</button><button type="button" class="btn small light" id="etihadWalkIn">Walk-in</button></div><div id="etihadNewCustomerFields"></div></div></details>
-    <div class="pos-pro-total"><div class="pos-total-line"><span>Total</span><strong>PKR <span id="etihadPosGrandTotal">0</span></strong></div><div class="pos-payments" id="etihadPosPaymentHost"></div></div>
+   <section class="pos-pro-main">
+    <div class="pos-pro-section-head"><div><span class="pos-pro-step">01</span><div><h3>Choose products</h3><p>Search by product name, SKU or barcode.</p></div></div><span class="pos-pro-stock-tag">Live stock</span></div>
+    <div class="pos-search-row">
+     <div><label for="saleQty">Quantity</label><div class="pos-qty-box"><input id="etihadPosQty" type="number" min="1" value="1" aria-label="Product quantity"></div></div>
+     <div><label for="etihadPosSearch">Find a product</label><input id="etihadPosSearch" type="search" placeholder="Search or scan barcode…" autocomplete="off"></div>
+    </div>
+    <div id="etihadPosProducts" class="pos-product-grid"></div>
+    <div class="pos-pro-footnote"><span>ⓘ</span> Stock is checked again before the invoice is saved.</div>
+   </section>
+   <aside class="pos-pro-side">
+    <div class="pos-pro-side-head"><div><span class="pos-pro-step">02</span><div><h3>Current bill</h3><p id="etihadPosCartQty">Quantity: 0</p></div></div><span class="pos-pro-cart-count" id="etihadPosCartTitle">No items</span></div>
+    <div class="pos-cart-table" id="etihadPosCartHost"></div>
+    <details class="pos-customer-box" id="etihadPosCustomerDetails"><summary><span id="etihadPosCustomerTitle">Customer — Walk-in</span><small class="muted">Select / Add customer</small></summary><div class="pos-customer-fields" id="etihadPosCustomerHost"><div id="etihadSavedCustomerHost"></div><div class="pos-customer-actions"><button type="button" class="btn small light" id="etihadNewCustomer">＋ New customer</button><button type="button" class="btn small light" id="etihadWalkIn">Walk-in</button></div><div id="etihadNewCustomerFields"></div></div></details>
+    <div class="pos-pro-total"><div class="pos-pro-total-heading"><span>Payment summary</span><small>Invoice settlement</small></div><div class="pos-payments" id="etihadPosPaymentHost"></div></div>
     <div class="pos-pro-actions" id="etihadPosActionHost"></div>
    </aside>
   </div>`;
