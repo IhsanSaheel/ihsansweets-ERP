@@ -198,7 +198,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     try{
       const {data:{session},error:sessionError}=await supabase.auth.getSession();
       if(sessionError||!session?.access_token)throw new Error("Please sign in to the ERP again before viewing website orders.");
-      const response=await fetch("https://59160dac.ihsanss.pages.dev/api/erp-orders",{headers:{authorization:"Bearer "+session.access_token,accept:"application/json"},cache:"no-store"});
+      const response=await fetch("https://fa168cfb.ihsanss.pages.dev/api/erp-orders",{headers:{authorization:"Bearer "+session.access_token,accept:"application/json"},cache:"no-store"});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Website orders could not be loaded.");
       setWebsiteOrders(Array.isArray(data.orders)?data.orders:[]);
@@ -209,13 +209,13 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
   async function updateWebsiteOrder(order:any){
     const key=String(order.id),draft=websiteOrderDrafts[key]||{status:String(order.status||"New"),reason:""};
     const itemUpdates=Object.entries(websiteItemDrafts).filter(([itemKey,v])=>itemKey.startsWith(key+":")&&v.action&&v.action!=="none").map(([itemKey,v])=>({productName:itemKey.slice(key.length+1),action:v.action,reason:v.reason,alternative:v.alternative}));
-    if(draft.status==="Cancelled"&&!draft.reason.trim()){setWebsiteOrdersMessage("Please enter a reason before cancelling or rejecting this order.");return;}
+    if(["Cancelled","Rejected"].includes(draft.status)&&!draft.reason.trim()){setWebsiteOrdersMessage("Please enter a reason before cancelling or rejecting this order.");return;}
     if(itemUpdates.some(x=>x.action==="out_of_stock"&&!x.reason.trim())){setWebsiteOrdersMessage("Please enter a reason for every product marked out of stock.");return;}
     setWebsiteOrderActionBusy(key);setWebsiteOrdersMessage("");
     try{
       const {data:{session},error:sessionError}=await supabase.auth.getSession();
       if(sessionError||!session?.access_token)throw new Error("Your ERP session has expired. Please sign in again.");
-      const response=await fetch("https://59160dac.ihsanss.pages.dev/api/erp-orders",{method:"POST",headers:{authorization:"Bearer "+session.access_token,"content-type":"application/json",accept:"application/json"},body:JSON.stringify({id:Number(order.id),status:draft.status,reason:draft.reason,itemUpdates})});
+      const response=await fetch("https://fa168cfb.ihsanss.pages.dev/api/erp-orders",{method:"POST",headers:{authorization:"Bearer "+session.access_token,"content-type":"application/json",accept:"application/json"},body:JSON.stringify({id:Number(order.id),status:draft.status,reason:draft.reason,itemUpdates})});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Order update was not saved.");
       setWebsiteOrdersMessage("Order #"+order.id+" updated successfully.");
