@@ -198,7 +198,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     try{
       const {data:{session},error:sessionError}=await supabase.auth.getSession();
       if(sessionError||!session?.access_token)throw new Error("Please sign in to the ERP again before viewing website orders.");
-      const response=await fetch("https://55bb69f2.ihsanss.pages.dev/api/erp-orders",{headers:{authorization:"Bearer "+session.access_token,accept:"application/json"},cache:"no-store"});
+      const response=await fetch("https://1acd0b8a.ihsanss.pages.dev/api/erp-orders",{headers:{authorization:"Bearer "+session.access_token,accept:"application/json"},cache:"no-store"});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Website orders could not be loaded.");
       setWebsiteOrders(Array.isArray(data.orders)?data.orders:[]);
@@ -215,7 +215,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     try{
       const {data:{session},error:sessionError}=await supabase.auth.getSession();
       if(sessionError||!session?.access_token)throw new Error("Your ERP session has expired. Please sign in again.");
-      const response=await fetch("https://55bb69f2.ihsanss.pages.dev/api/erp-orders",{method:"POST",headers:{authorization:"Bearer "+session.access_token,"content-type":"application/json",accept:"application/json"},body:JSON.stringify({id:Number(order.id),status:draft.status,reason:draft.reason,itemUpdates})});
+      const response=await fetch("https://1acd0b8a.ihsanss.pages.dev/api/erp-orders",{method:"POST",headers:{authorization:"Bearer "+session.access_token,"content-type":"application/json",accept:"application/json"},body:JSON.stringify({id:Number(order.id),status:draft.status,reason:draft.reason,itemUpdates})});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Order update was not saved.");
       setWebsiteOrdersMessage("Order #"+order.id+" updated successfully.");
