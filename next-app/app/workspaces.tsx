@@ -247,7 +247,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
   }
 
   const openOrders=rows.filter(r=>r.collection==="mberp_open_orders"||r.collection==="mberp_orders").map(r=>({...r.data,id:r.data.id||r.record_id,reference:r.data.reference||r.data.number||r.data.id||r.record_id,customerName:r.data.customerName||r.data.customer||"Walk-in Customer",customerPhone:r.data.customerPhone||r.data.phone||"",branchId:r.data.branchId||""} as any)).filter((x:any)=>!["converted","cancelled"].includes(String(x.status||"").toLowerCase()));
-  const quotations=rows.filter(r=>r.collection==="mberp_quotations").map(r=>r.data).filter(x=>x.status!=="converted"&&x.status!=="cancelled");
+  const quotations=rows.filter(r=>r.collection==="mberp_quotations").map(r=>r.data).filter(x=>!["converted","cancelled","rejected","closed"].includes(String(x.status||"").toLowerCase()));
   const [draftBusy,setDraftBusy]=useState(false);
   const [draftTitle,setDraftTitle]=useState("");
   const [expandedSales,setExpandedSales]=useState<Record<string,boolean>>({});
