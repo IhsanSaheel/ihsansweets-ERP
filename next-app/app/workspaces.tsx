@@ -198,7 +198,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     try{
       const {data:{session},error:sessionError}=await supabase.auth.getSession();
       if(sessionError||!session?.access_token)throw new Error("Please sign in to the ERP again before viewing website orders.");
-      const response=await fetch("https://42fd5ea0.ihsanss.pages.dev/api/erp-orders",{headers:{authorization:"Bearer "+session.access_token,accept:"application/json"},cache:"no-store"});
+      const response=await fetch("https://22b9508b.ihsanss.pages.dev/api/erp-orders",{headers:{authorization:"Bearer "+session.access_token,accept:"application/json"},cache:"no-store"});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Website orders could not be loaded.");
       setWebsiteOrders(Array.isArray(data.orders)?data.orders:[]);
@@ -232,7 +232,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
         if(quoteError)throw new Error("Could not create the ERP quotation: "+quoteError.message);
         linkedQuote={collection:"mberp_quotations",record_id:String(quoteId),data:quoteData} as any;
       }
-      const response=await fetch("https://42fd5ea0.ihsanss.pages.dev/api/erp-orders",{method:"POST",headers:{authorization:"Bearer "+session.access_token,"content-type":"application/json",accept:"application/json"},body:JSON.stringify({id:Number(order.id),status:draft.status,reason:draft.reason,itemUpdates})});
+      const response=await fetch("https://22b9508b.ihsanss.pages.dev/api/erp-orders",{method:"POST",headers:{authorization:"Bearer "+session.access_token,"content-type":"application/json",accept:"application/json"},body:JSON.stringify({id:Number(order.id),status:draft.status,reason:draft.reason,itemUpdates})});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Order update was not saved.");
       if(linkedQuote&&["Rejected","Delivered","Cancelled"].includes(draft.status)){
