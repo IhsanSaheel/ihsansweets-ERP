@@ -838,6 +838,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     if (received.trim() !== "" && (!Number.isFinite(Number(received)) || Number(received) < 0)) { setMessage("Enter a valid payment amount of zero or more."); return; }
     if (billDiscount.trim() !== "" && (!Number.isFinite(Number(billDiscount)) || Number(billDiscount) < 0 || n(billDiscount) > billDiscountLimit + 0.001)) { setMessage("Enter a valid discount that does not exceed the remaining bill total."); return; }
     if (method === "Credit" && cashReceived > 0) { setMessage("For a credit sale, set amount received now to zero. Record any cash payment using Cash or another payment method."); return; }
+    if (total > 0 && cashReceived === 0 && !window.confirm("You are recording this sale with ZERO payment received. The full amount will remain as customer due. Continue?")) { setMessage("Sale not saved. Confirm the payment amount before trying again."); return; }
     if(customerPhone.trim()&&(customerName.trim().length<2||customerName==="Walk-in Customer")){setMessage("A customer name is required with this phone number. Save the named customer before completing the bill.");return;}
     if(!customerPhone.trim()&&customerName.trim()&&customerName!=="Walk-in Customer"){setMessage("Enter the customer's phone number as well as their name before saving a customer-linked bill.");return;}
     if(customerLookupStatus.startsWith("Searching")){setMessage("Wait for the customer phone lookup to finish before saving this bill.");return;}
