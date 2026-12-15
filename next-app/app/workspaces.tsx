@@ -221,12 +221,14 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
     if(draft.status==="Rejected"&&String(order.status)!=="Dispatched"){setWebsiteOrdersMessage("A website order can only be rejected after its quotation has been prepared and dispatched.");return;}
     if(itemUpdates.some(x=>x.action==="out_of_stock"&&!x.reason.trim())){setWebsiteOrdersMessage("Please enter a reason for every product marked out of stock.");return;}
     setWebsiteOrderActionBusy(key);setWebsiteOrdersMessage("");
+    let createdQuoteId="";
     try{
       const {data:{session},error:sessionError}=await supabase.auth.getSession();
       if(sessionError||!session?.access_token)throw new Error("Your ERP session has expired. Please sign in again.");
       let linkedQuote=rows.find(r=>r.collection==="mberp_quotations"&&String(r.data.websiteOrderId||"")===key);
       if(draft.status==="Dispatched"&&!linkedQuote){
         const rawItems=parseWebsiteOrderItems(order.items_json);
+        if(!rawItems.length||rawItems.some((it:any)=>!Number.isFinite(Number(it.qty))||Number(it.qty)<=0))throw new Error("Order items could not be validated. No quotation or status update was made.");
         const quoteId=makeId(),quoteDate=new Date().toISOString();
         const quoteBranch=branches.find(b=>String(b.id)===String(branchIds[0]))||branches[0];
         const quoteItems=rawItems.map((it:any)=>{
@@ -238,6 +240,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
         const quoteData={id:quoteId,reference:"WEB-QUO-"+String(order.id),date:quoteDate,validUntil:addPakistanDays(7),branchId:String(quoteBranch?.id||branchIds[0]||""),branchName:String(quoteBranch?.name||""),customerName:String(order.customer_name||"Website customer"),customerPhone:String(order.phone||""),title:"Website order #"+order.id,items:quoteItems,subtotal,taxId:null,taxName:"",taxRate:0,taxType:null,taxAmount:0,total:n(order.total)||subtotal,discount:0,billDiscount:0,notes:"Created from website order #"+order.id+". Dispatch quotation only; no sale or stock movement has been recorded.",status:"open",createdBy:userId,websiteOrderId:key,source:"website_order"};
         const {error:quoteError}=await supabase.from("etihad_records").insert({org_id:orgId,collection:"mberp_quotations",record_id:String(quoteId),branch_ids:quoteBranch?.id?[String(quoteBranch.id)]:branchIds,data:quoteData,updated_by:userId});
         if(quoteError)throw new Error("Could not create the ERP quotation: "+quoteError.message);
+        createdQuoteId=String(quoteId);
         linkedQuote={collection:"mberp_quotations",record_id:String(quoteId),data:quoteData} as any;
       }
       const response=await fetch("https://22b9508b.ihsanss.pages.dev/api/erp-orders",{method:"POST",headers:{authorization:"Bearer "+session.access_token,"content-type":"application/json",accept:"application/json"},body:JSON.stringify({id:Number(order.id),status:draft.status,reason:draft.reason,itemUpdates})});
@@ -252,7 +255,14 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
       if(draft.status==="Cancelled"){setWebsiteOrderToCancel(null);setWebsiteCancelReason("");}
       await loadWebsiteOrders();onSaved();
       return true;
-    }catch(error:any){setWebsiteOrdersMessage(error?.message||"Order update was not saved.");return false;}
+    }catch(error:any){
+      let detail=error?.message||"Order update was not saved.";
+      if(createdQuoteId){
+        const {error:rollbackError}=await supabase.from("etihad_records").delete().eq("org_id",orgId).eq("collection","mberp_quotations").eq("record_id",createdQuoteId);
+        if(rollbackError)detail+=" The draft quotation could not be automatically removed; please contact the owner before retrying.";
+      }
+      setWebsiteOrdersMessage(detail);return false;
+    }
     finally{setWebsiteOrderActionBusy("");}
   }
 
