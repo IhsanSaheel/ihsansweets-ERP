@@ -7263,3 +7263,69 @@ body:has(.page-content .hr-form) {
  .website-orders-panel td button{min-height:38px;font-size:11px}
  .website-orders-panel td details{font-size:11px}
 }
+
+
+/* Professional POS checkout and order desk refinements */
+.pos-workspace{gap:20px}
+.pos-heading h2{font-size:27px;letter-spacing:-.7px}
+.pos-heading p{font-size:13px;line-height:1.5}
+.pos-catalog,.pos-bill{border:1px solid #e5eaf0;border-radius:16px;box-shadow:0 5px 20px rgba(23,41,66,.045)}
+.pos-catalog-head h3,.bill-title h3{font-size:16px}
+.pos-catalog-head p,.bill-title p{font-size:11px;line-height:1.5}
+.pos-search{min-height:46px;padding:12px 14px;border-radius:10px;font-size:13px}
+.pos-products{gap:10px}
+.pos-product{min-height:116px;padding:13px;border-radius:12px;gap:7px}
+.pos-product b{font-size:12px;white-space:normal;line-height:1.35}
+.pos-product small{font-size:10px}
+.pos-product strong{font-size:12px}
+.pos-product em{font-size:10px}
+.pos-bill{padding:19px}
+.bill-items{max-height:420px}
+.bill-item{gap:10px;padding:13px 2px}
+.bill-product b{font-size:12px}
+.bill-product small{font-size:10px}
+.qty-control button{width:32px;height:32px;border-radius:8px;font-size:17px}
+.qty-control input{min-height:36px;font-size:13px}
+.bill-unit-select,.bill-price-type,.bill-unit-price,.line-total-edit{min-height:40px!important;border-radius:8px!important;font-size:12px!important}
+.bill-summary>div{font-size:12px;padding:6px 0}
+.bill-summary .bill-grand{font-size:15px}
+.bill-grand strong{font-size:23px}
+.payment-box>label,.payment-box label{font-size:12px}
+.payment-box>input,.payment-row select,.payment-box textarea{min-height:44px;font-size:13px}
+.payment-summary{font-size:10px;gap:12px;flex-wrap:wrap}
+.payment-summary b{font-size:12px}
+.checkout-btn{min-height:50px;font-size:14px;border-radius:11px}
+.website-workflow-progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:16px 0 18px}
+.website-workflow-progress>div{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;text-align:center;color:#8994a5}
+.website-workflow-progress>div>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #dfe5ed;background:#f7f9fb;color:#7b8798;font-size:11px;font-weight:800}
+.website-workflow-progress>div.is-complete>span{border-color:#c5dfd1;background:#e8f4ed;color:#18794e}
+.website-workflow-progress>div small{font-size:10px;line-height:1.25;font-weight:700}
+.website-workflow-progress>div.is-complete small{color:#315c49}
+.website-workflow-current{display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid #e3e9f0;border-radius:12px;background:#f8fafc;margin-bottom:13px}
+.website-workflow-current>span{font-size:9px;font-weight:800;letter-spacing:1px;color:#8b96a6}
+.website-workflow-current>b{font-size:15px;color:#1d3048}
+.website-workflow-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.website-workflow-section-head>b{font-size:14px;color:#20334c}
+.website-workflow-section-head>span{font-size:9px;letter-spacing:.6px;font-weight:800;padding:5px 8px;border-radius:999px}
+.website-workflow-section-head .is-linked{background:#e8f5ee;color:#18794e}
+.website-workflow-section-head .is-pending{background:#fff5df;color:#8b6423}
+.website-orders-panel .website-workflow-progress{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+@media(max-width:760px){
+ .pos-heading h2{font-size:23px}
+ .pos-catalog,.pos-bill{padding:14px;border-radius:14px}
+ .pos-search{min-height:48px;font-size:14px}
+ .pos-products{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+ .pos-product{min-height:118px;padding:12px}
+ .pos-product b{font-size:12px}
+ .pos-product small{font-size:10px}
+ .pos-product strong{font-size:12px}
+ .pos-bill{order:1}
+ .pos-catalog{order:2}
+ .bill-items{max-height:none}
+ .website-workflow-progress{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 7px}
+ .website-workflow-progress>div>span{width:32px;height:32px}
+ .website-workflow-progress>div small{font-size:10px}
+ .website-orders-panel tbody tr{padding:15px;border-radius:15px}
+ .website-orders-panel tbody td{font-size:12px}
+ .website-orders-panel tbody td:nth-child(5){font-size:17px}
+}
