@@ -251,7 +251,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
         const quoteEntry=rows.find(r=>r.collection==="mberp_quotations"&&String(r.data.id)===String(linkedQuote?.data.id));
         if(quoteEntry)await supabase.from("etihad_records").update({data:{...quoteEntry.data,status:nextStatus,websiteOrderStatus:draft.status,websiteOrderReason:draft.reason,updatedAt:new Date().toISOString()},updated_by:userId}).eq("org_id",orgId).eq("collection","mberp_quotations").eq("record_id",String(quoteEntry.data.id));
       }
-      setWebsiteOrdersMessage(draft.status==="Dispatched"?"Order #"+order.id+" dispatched and ERP quotation created. Print or share it from Quotations. No sale or stock movement has been recorded.":"Order #"+order.id+" updated successfully.");
+      setWebsiteOrdersMessage(draft.status==="QuotationSent"?"Order #"+order.id+" quotation sent and ERP quotation created. Print or share it from Quotations. No sale or stock movement has been recorded.":"Order #"+order.id+" updated successfully.");
       if(draft.status==="Cancelled"){setWebsiteOrderToCancel(null);setWebsiteCancelReason("");}
       await loadWebsiteOrders();onSaved();
       return true;
