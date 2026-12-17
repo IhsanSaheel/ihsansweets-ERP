@@ -1801,6 +1801,19 @@ function printInvoice(sid){
 <\/script>
 
   <link rel="stylesheet" href="ihsan-professional-final.css?v=1">
+
+<style id="etihad-employee-mobile-scroll-fix-v2">
+/* Use a dedicated touch-scroll region for the ERP workspace on Android. */
+@media(max-width:760px){
+  html{height:100%!important;min-height:100%!important;overflow:hidden!important}
+  body{display:flex!important;flex-direction:column!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;position:relative!important;overscroll-behavior:none!important;padding:0!important}
+  body>header{flex:0 0 auto!important;position:relative!important;top:auto!important}
+  body>main{display:block!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:16px 12px calc(130px + env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important}
+  body>main>.page{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+  #employees,#employees .hr-pane,#employees #hrAddPane{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+  #employees #hrAddPane{scroll-margin-top:12px;padding-bottom:28px!important}
+}
+</style>
 </body>
 </html>`;
 
@@ -6311,7 +6324,7 @@ body.etihad-emerald th{background:#eaf6f0;color:#426e5d}body.etihad-emerald td{c
  navBtn.addEventListener('click',()=>{nav.querySelectorAll('button[data-tab]').forEach(b=>b.classList.remove('active'));navBtn.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));page.classList.remove('hidden');loadWorkspace();});
  const roleLabel=r=>({owner:'Owner',manager:'Manager',accountant:'Accountant',cashier:'Cashier',stockkeeper:'Stockkeeper'}[r]||r);
  const branchLabel=ids=>(ids||[]).map(id=>branchRows.find(b=>b.record_id===id)?.data?.name||id.slice(0,8)).join(', ')||'No branch';
- function setTab(tab){page.querySelectorAll('[data-hrtab]').forEach(b=>b.classList.toggle('active',b.dataset.hrtab===tab));['team','add','payroll'].forEach(x=>$( 'hr'+x[0].toUpperCase()+x.slice(1)+'Pane').hidden=x!==tab);if(tab==='add'){requestAnimationFrame(()=>{const pane=$('hrAddPane');if(pane&&!pane.hidden)pane.scrollIntoView({behavior:'smooth',block:'start'});});}}
+ function setTab(tab){page.querySelectorAll('[data-hrtab]').forEach(b=>b.classList.toggle('active',b.dataset.hrtab===tab));['team','add','payroll'].forEach(x=>$( 'hr'+x[0].toUpperCase()+x.slice(1)+'Pane').hidden=x!==tab);if(tab==='add'){requestAnimationFrame(()=>{const pane=$('hrAddPane'),scroller=document.querySelector('main');if(pane&&!pane.hidden&&scroller){const top=pane.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-12;scroller.scrollTo({top:Math.max(0,top),behavior:'smooth'});}});}}
  $('hrTabs').addEventListener('click',e=>{const b=e.target.closest('[data-hrtab]');if(b)setTab(b.dataset.hrtab)});
  function checksHtml(kind,selected=[]){return perms.map(([k,l])=>`<label><input type="checkbox" data-hr-perm="${k}" ${selected.includes(k)?'checked':''}>${l}</label>`).join('')}
  function branchChecksHtml(selected=[]){return branchRows.map(b=>`<label><input type="checkbox" data-hr-branch="${esc(b.record_id)}" ${selected.includes(b.record_id)?'checked':''}>${esc(b.data?.name||b.record_id)}</label>`).join('')||'<p>No branches found. Create a branch first.</p>'}
