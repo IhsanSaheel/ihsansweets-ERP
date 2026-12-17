@@ -564,7 +564,8 @@ function OutstandingWorkspace({rows}:{rows:RecordRow[]}) {
     return {...s,_due:due,_paid:paid,_events:events,_legacy:legacy};
   }).filter(s=>s._due>0.009);
   const grouped=new Map<string,any[]>();
-  for(const s of invoiceRows){const name=String(s.customerName||"Walk-in Customer").trim()||"Walk-in Customer";const key=String(s.customerId||"")+"|"+name.toLowerCase();grouped.set(key,[...(grouped.get(key)||[]),s]);}
+  const customerBalanceKey=(sale:any)=>{if(sale.customerId)return "id:"+String(sale.customerId);let phone=String(sale.customerPhone||"").replace(/\D/g,"");if(phone.startsWith("00"))phone=phone.slice(2);if(phone.startsWith("0")&&phone.length>=10&&phone.length<=11)phone="92"+phone.slice(1);return phone?"phone:"+phone:"unlinked-sale:"+String(sale.id||"unknown");};
+  for(const s of invoiceRows){const key=customerBalanceKey(s);grouped.set(key,[...(grouped.get(key)||[]),s]);}
   const customers=[...grouped.entries()].map(([key,list])=>({key,name:String(list[0].customerName||"Walk-in Customer"),phone:String(list[0].customerPhone||list[0].phone||""),invoices:list.sort((a,b)=>new Date(a.date||0).getTime()-new Date(b.date||0).getTime()),balance:list.reduce((n,s)=>n+s._due,0)})).filter(c=>(c.name+" "+c.phone+" "+c.invoices.map(s=>s.invoiceNo||"").join(" ")).toLowerCase().includes(search.toLowerCase())).sort((a,b)=>b.balance-a.balance);
   const total=invoiceRows.reduce((n,s)=>n+s._due,0);
   const invoiceCount=invoiceRows.length;
