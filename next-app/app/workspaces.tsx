@@ -131,12 +131,13 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
   const [customerModalOpen,setCustomerModalOpen]=useState(false);
   const [customerName, setCustomerName] = useState("Walk-in Customer");
   const [customerPhone, setCustomerPhone] = useState("");
+  const [customerId,setCustomerId]=useState("");
   const normalizeCustomerPhone=(value:any)=>{let digits=String(value||"").replace(/\D/g,"");if(digits.startsWith("00"))digits=digits.slice(2);if(digits.startsWith("0")&&digits.length>=10&&digits.length<=11)digits="92"+digits.slice(1);return digits;};
   const [remoteCustomerLedger,setRemoteCustomerLedger]=useState<any>(null);
   const [customerLookupStatus,setCustomerLookupStatus]=useState("");
   const [websiteOrderToBill,setWebsiteOrderToBill]=useState<any>(null);
   const normalizeCustomerName=(value:any)=>String(value||"").trim().replace(/\\s+/g," ").toLocaleLowerCase();
-  const remoteCustomerMatches=!!remoteCustomerLedger&&normalizeCustomerPhone(remoteCustomerLedger.phoneNormalized||remoteCustomerLedger.profile?.phone)===normalizeCustomerPhone(customerPhone)&&(!websiteOrderToBill||normalizeCustomerName(remoteCustomerLedger.profile?.name)===normalizeCustomerName(customerName));
+  const remoteCustomerMatches=!!remoteCustomerLedger&&((customerId&&String(remoteCustomerLedger.customerId||remoteCustomerLedger.profile?.id||"")===String(customerId))||(!customerId&&!!customerPhone&&normalizeCustomerPhone(remoteCustomerLedger.phoneNormalized||remoteCustomerLedger.profile?.phone)===normalizeCustomerPhone(customerPhone)))&&(!websiteOrderToBill||normalizeCustomerName(remoteCustomerLedger.profile?.name)===normalizeCustomerName(customerName));
   useEffect(()=>{
     const phone=customerPhone.trim(),normalized=normalizeCustomerPhone(phone);
     if(!phone||normalized.length<7||normalized.length>15){setRemoteCustomerLedger(null);setCustomerLookupStatus("");return;}
@@ -150,10 +151,12 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
         if(error){setRemoteCustomerLedger(null);setCustomerLookupStatus("Customer lookup could not be confirmed: "+error.message);return;}
         if(data?.found&&data.profile){
           setRemoteCustomerLedger(data);
+          setCustomerId(String(data.profile.id||""));
           if(!websiteOrderToBill)setCustomerName(String(data.profile.name||""));
           setCustomerLookupStatus(websiteOrderToBill&&normalizeCustomerName(data.profile.name)!==normalizeCustomerName(customerName)?"This phone belongs to a different saved customer. The website order name will be preserved; their balances will not be used.":"Existing customer found · previous bills, points and balances are shared across branches.");
         }else{
           setRemoteCustomerLedger(null);
+          setCustomerId("");
           setCustomerLookupStatus("New customer number · enter the customer's name to save this customer and bill.");
         }
       }catch(error:any){if(active){setRemoteCustomerLedger(null);setCustomerLookupStatus("Customer lookup failed: "+(error?.message||"Check your connection."));}}
@@ -368,7 +371,7 @@ td small{display:block;font-size:7px;color:#444}
   const taxRate=selectedTax?Math.max(0,Math.min(100,n(selectedTax.rate))):0;
   const taxAmount=selectedTax?(selectedTax.type==="inclusive"?subtotal*taxRate/(100+taxRate):subtotal*taxRate/100):0;
   const baseTotal=selectedTax&&selectedTax.type!=="inclusive"?subtotal+taxAmount:subtotal;
-  const loyaltyCustomerSales=customerPhone.trim()?(remoteCustomerMatches?(remoteCustomerLedger.sales||[]):sales.filter(s=>normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(customerPhone)&&(!websiteOrderToBill||normalizeCustomerName(s.customerName)===normalizeCustomerName(customerName))&&String(s.status||"").toLowerCase()!=="cancelled")):[];
+  const loyaltyCustomerSales=(customerId||customerPhone.trim())?(remoteCustomerMatches?(remoteCustomerLedger.sales||[]):sales.filter(s=>(customerId?String(s.customerId||"")===String(customerId):normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(customerPhone))&&(!websiteOrderToBill||normalizeCustomerName(s.customerName)===normalizeCustomerName(customerName))&&String(s.status||"").toLowerCase()!=="cancelled")):[];
   const customerLoyaltyPoints=remoteCustomerMatches?Math.max(0,n(remoteCustomerLedger.loyaltyPoints)):Math.max(0,loyaltyCustomerSales.reduce((sum:number,s:any)=>{const original=Math.max(0,n(s.loyaltyEligibleTotal)||n(s.total));const ratio=original>0?Math.min(1,Math.max(0,n(s.total)/original)):1;return sum+Math.floor(n(s.loyaltyPointsEarned)*ratio)-Math.floor(n(s.loyaltyPointsRedeemed)*ratio);},0));
   const redeemRatePoints=Math.max(1,n(loyaltyConfig.redeemPoints)||1000),redeemRateValue=Math.max(0,n(loyaltyConfig.redeemValue)||1);
   const requestedRedeem=Math.max(0,Math.floor(n(loyaltyRedeemPoints)));
@@ -382,8 +385,8 @@ td small{display:block;font-size:7px;color:#444}
   const saleSubtotal=subtotal*finalPriceFactor;
   const saleTaxAmount=taxAmount*finalPriceFactor;
   const loyaltyPointsEarned=customerPhone.trim()&&customerName!=="Walk-in Customer"&&loyaltyConfig.enabled!==false&&n(loyaltyConfig.earnAmount)>0?Math.floor(total/Math.max(0.01,n(loyaltyConfig.earnAmount))*Math.max(0,n(loyaltyConfig.earnPoints))):0;
-  const customerOutstanding = customerPhone.trim() ? (remoteCustomerMatches?n(remoteCustomerLedger.grossOutstanding):sales.filter(s=>normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(customerPhone)&&(!websiteOrderToBill||normalizeCustomerName(s.customerName)===normalizeCustomerName(customerName))&&String(s.status||"").toLowerCase()!=="cancelled").reduce((sum,s)=>sum+n(s.balance),0)) : 0;
-  const customerAdvanceBalance = customerPhone.trim() ? (remoteCustomerMatches?n(remoteCustomerLedger.grossAdvance):customerCredits.filter(r=>normalizeCustomerPhone(r.data.customerPhone)===normalizeCustomerPhone(customerPhone)&&(!websiteOrderToBill||normalizeCustomerName(r.data.customerName)===normalizeCustomerName(customerName))).reduce((sum,r)=>sum+n(r.data.balance),0)) : 0;
+  const customerOutstanding = (customerId||customerPhone.trim()) ? (remoteCustomerMatches?n(remoteCustomerLedger.grossOutstanding):sales.filter(s=>(customerId?String(s.customerId||"")===String(customerId):normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(customerPhone))&&(!websiteOrderToBill||normalizeCustomerName(s.customerName)===normalizeCustomerName(customerName))&&String(s.status||"").toLowerCase()!=="cancelled").reduce((sum,s)=>sum+n(s.balance),0)) : 0;
+  const customerAdvanceBalance = (customerId||customerPhone.trim()) ? (remoteCustomerMatches?n(remoteCustomerLedger.grossAdvance):customerCredits.filter(r=>(customerId?String(r.data.customerId||"")===String(customerId):normalizeCustomerPhone(r.data.customerPhone)===normalizeCustomerPhone(customerPhone))&&(!websiteOrderToBill||normalizeCustomerName(r.data.customerName)===normalizeCustomerName(customerName))).reduce((sum,r)=>sum+n(r.data.balance),0)) : 0;
   const availableAdvance = Math.max(0, customerAdvanceBalance - customerOutstanding);
   const advanceUsed = useAdvance ? Math.min(total, availableAdvance) : 0;
   const cashReceived = received === "" ? (method === "Credit" ? 0 : Math.max(0, total - advanceUsed)) : Math.max(0, n(received));
@@ -491,21 +494,17 @@ td small{display:block;font-size:7px;color:#444}
   // Match the Customer & Ledger directory: customer name is the stable grouping key.
   // A phone change must not create a second POS suggestion for the same customer.
   const customerNameKey=(value:any)=>String(value||"").normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase();
-  const customerDirectory=new Map<string,{name:string;phone:string;updatedAt:string}>();
-  sales.filter(s=>s.customerName&&s.customerName!=="Walk-in Customer").forEach(s=>{
-    const key=customerNameKey(s.customerName);
-    if(!key)return;
-    const prior=customerDirectory.get(key);
-    if(!prior)customerDirectory.set(key,{name:String(s.customerName),phone:String(s.customerPhone||""),updatedAt:String(s.date||"")});
-    else if(!prior.phone&&s.customerPhone)customerDirectory.set(key,{...prior,phone:String(s.customerPhone)});
-  });
-  savedCustomers.filter(c=>c.active!==false).sort((a,b)=>String(a.updatedAt||a.createdAt||"").localeCompare(String(b.updatedAt||b.createdAt||""))).forEach(c=>{
-    const key=customerNameKey(c.name);
-    if(!key)return;
-    const prior=customerDirectory.get(key)||{name:String(c.name||""),phone:"",updatedAt:""};
-    customerDirectory.set(key,{name:String(c.name||prior.name),phone:String(c.phone||prior.phone),updatedAt:String(c.updatedAt||c.createdAt||prior.updatedAt)});
-  });
-  const customers=Array.from(customerDirectory.values()).filter(c=>(c.name+" "+c.phone).toLocaleLowerCase().includes(customerSearch.toLocaleLowerCase())).slice(0,6);
+  const customerDirectory=new Map<string,{id:string;name:string;phone:string;updatedAt:string}>();
+   sales.filter(s=>s.customerName&&s.customerName!=="Walk-in Customer").forEach(s=>{
+     const linked=savedCustomers.find(c=>(s.customerId&&String(c.id)===String(s.customerId))||(normalizeCustomerPhone(s.customerPhone)&&normalizeCustomerPhone(c.phone)===normalizeCustomerPhone(s.customerPhone)));
+     const key=linked?"id:"+String(linked.id):s.customerId?"id:"+String(s.customerId):normalizeCustomerPhone(s.customerPhone)?"phone:"+normalizeCustomerPhone(s.customerPhone):"legacy-sale:"+String(s.id||"unlinked");
+     if(!customerDirectory.has(key))customerDirectory.set(key,{id:String(linked?.id||s.customerId||""),name:String(linked?.name||s.customerName),phone:String(linked?.phone||s.customerPhone||""),updatedAt:String(s.date||"")});
+   });
+   savedCustomers.filter(c=>c.active!==false).sort((a,b)=>String(a.updatedAt||a.createdAt||"").localeCompare(String(b.updatedAt||b.createdAt||""))).forEach(c=>{
+     const key="id:"+String(c.id);
+     customerDirectory.set(key,{id:String(c.id||""),name:String(c.name||""),phone:String(c.phone||""),updatedAt:String(c.updatedAt||c.createdAt||"")});
+   });
+   const customers=Array.from(customerDirectory.values()).filter(c=>(c.name+" "+c.phone).toLocaleLowerCase().includes(customerSearch.toLocaleLowerCase())).slice(0,10);
   const localPendingSales:Record<string,any>[]=pendingSales.filter(p=>!sales.some(s=>String(s.id)===String(p.id))).map(p=>({...p.sale,isOfflinePending:true,offlineQueueStatus:p.status,offlineLastError:p.lastError}));
   const recent = [...sales,...localPendingSales].sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime()).slice(0,100);
   const historySales=recent.filter(s=>{const query=searchText(historySearch);const matchesQuery=!query||[s.invoiceNo,s.customerName,s.customerPhone,s.branchName].some(v=>searchText(v).includes(query));const status=String(s.status||"").toLowerCase();const matchesStatus=historyStatus==="all"||(historyStatus==="cancelled"&&status==="cancelled")||(historyStatus==="pending"&&!!s.isOfflinePending)||(historyStatus==="balance"&&n(s.balance)>0&&status!=="cancelled");return matchesQuery&&matchesStatus;});
@@ -833,13 +832,13 @@ td small{display:block;font-size:7px;color:#444}
   async function savePOSCustomerProfile() {
     const name=customerName.trim(),phone=customerPhone.trim();
     if(name.length<2){setMessage("Enter a customer name with at least 2 characters.");return;}
-    if(normalizeCustomerPhone(phone).length<7){setMessage("Enter a valid customer phone number.");return;}
-    const existing=savedCustomers.find((c:any)=>normalizeCustomerPhone(c.phone)===normalizeCustomerPhone(phone))||savedCustomers.filter((c:any)=>String(c.name||"").trim().replace(/\\s+/g," ").toLowerCase()===name.replace(/\\s+/g," ").toLowerCase()).sort((a:any,b:any)=>String(b.updatedAt||b.createdAt||"").localeCompare(String(a.updatedAt||a.createdAt||"")))[0];
+    if(phone&&normalizeCustomerPhone(phone).length<7){setMessage("Enter a valid customer phone number, or leave it blank.");return;}
+    const existing=customerId?savedCustomers.find((c:any)=>String(c.id)===String(customerId)):phone?savedCustomers.find((c:any)=>normalizeCustomerPhone(c.phone)===normalizeCustomerPhone(phone)):undefined;
     const id=String(existing?.id||makeId()),now=new Date().toISOString();
     const data={...(existing||{}),id,name,phone,email:String(existing?.email||""),address:String(existing?.address||""),active:existing?.active!==false,createdAt:existing?.createdAt||now,updatedAt:now};
     const {error}=await supabase.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customers",record_id:id,branch_ids:[],data,updated_by:userId},{onConflict:"org_id,collection,record_id"});
     if(error){setMessage("Customer was not saved: "+error.message);return;}
-    setCustomerName(name);setCustomerPhone(phone);setCustomerSearch("");setUseAdvance(true);setCustomerModalOpen(false);setMessage("Customer profile saved and selected for this bill.");onSaved();
+    setCustomerId(id);setCustomerName(name);setCustomerPhone(phone);setRemoteCustomerLedger(null);setCustomerLookupStatus("");setCustomerSearch("");setUseAdvance(true);setCustomerModalOpen(false);setMessage("Customer profile saved and selected for this bill.");onSaved();
   }
 
   async function saveMobileCustomer() {
