@@ -77,7 +77,7 @@ begin
               select 1 from public.etihad_records c
               where c.org_id=p_org_id and c.collection='mberp_customer_account_credits'
                 and c.record_id=a.data->>'sourceCreditId'
-                and (coalesce(v_sale.data->>'customerId','')<>'' and c.data->>'customerId'=v_sale.data->>'customerId') or (coalesce(v_sale.data->>'customerId','')='' and c.data->>'customerPhone'=v_sale.data->>'customerPhone'
+                and case when coalesce(v_sale.data->>'customerId','')<>'' then c.data->>'customerId'=v_sale.data->>'customerId' else c.data->>'customerPhone'=v_sale.data->>'customerPhone' end
             )
           )
       )
