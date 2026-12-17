@@ -7507,3 +7507,69 @@ body:has(.page-content .hr-form) {
    flex:1;min-width:0;min-height:48px;padding:10px 8px;font-size:12px;
  }
 }
+
+
+/* POS product-first checkout hierarchy */
+.page-content .pos-workspace .pos-wizard-layout{
+  display:block!important;
+}
+.page-content .pos-workspace .pos-wizard-layout>.pos-catalog{
+  margin-bottom:14px!important;
+}
+.page-content .pos-workspace .pos-wizard-layout>.pos-wizard-progress{
+  margin:0 0 12px!important;
+}
+.page-content .pos-workspace .pos-wizard-heading h2{
+  font-size:22px!important;
+}
+.page-content .pos-workspace .pos-step-action{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:14px!important;
+  flex-wrap:wrap!important;
+  margin:0 0 18px!important;
+  padding:14px 16px!important;
+  border:1px solid #e7e0d3!important;
+  border-radius:12px!important;
+  background:linear-gradient(110deg,#fffdf8,#f8f4e9)!important;
+}
+.page-content .pos-workspace .pos-step-action>.primary-btn{
+  min-height:46px!important;
+  padding:12px 20px!important;
+  border:1px solid #9c7426!important;
+  border-radius:9px!important;
+  background:linear-gradient(115deg,#b88a2e,#d8b66b)!important;
+  color:#211b11!important;
+  font-size:13px!important;
+  font-weight:850!important;
+  box-shadow:0 4px 12px #8b68251c!important;
+}
+.page-content .pos-workspace .pos-step-action>.primary-btn:disabled{
+  opacity:.48!important;
+  cursor:not-allowed!important;
+  box-shadow:none!important;
+}
+.page-content .pos-workspace .pos-step-action>small{
+  color:#766c58!important;
+  font-size:11px!important;
+  font-weight:650!important;
+}
+@media(max-width:640px){
+  .page-content .pos-workspace .pos-heading{
+    padding:17px 15px!important;
+    gap:13px!important;
+    align-items:stretch!important;
+  }
+  .page-content .pos-workspace .pos-heading h2{font-size:24px!important}
+  .page-content .pos-workspace .pos-tabs{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .page-content .pos-workspace .pos-tabs button{padding:10px 7px!important;font-size:10px!important}
+  .page-content .pos-workspace .pos-wizard-progress{gap:5px!important}
+  .page-content .pos-workspace .pos-wizard-progress>div{padding:8px 5px!important;gap:5px!important}
+  .page-content .pos-workspace .pos-wizard-progress>div>span{flex-basis:22px!important;height:22px!important}
+  .page-content .pos-workspace .pos-wizard-progress>div b{font-size:9px!important}
+  .page-content .pos-workspace .pos-wizard-progress>div small{font-size:8px!important}
+  .page-content .pos-workspace .pos-step-action{align-items:stretch!important;flex-direction:column!important;gap:8px!important}
+  .page-content .pos-workspace .pos-step-action>.primary-btn{width:100%!important}
+  .page-content .pos-workspace .pos-step-action>small{text-align:center!important}
+}
