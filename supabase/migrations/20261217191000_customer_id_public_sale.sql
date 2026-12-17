@@ -99,7 +99,7 @@ begin
  end if;
  if v_customer_norm<>'' then
    if length(v_customer_norm)<7 or length(v_customer_norm)>15 then
-     v_customer_phone:=''; v_customer_norm:='';
+     raise exception 'Enter a valid customer phone number or leave it blank';
    end if;
    if length(v_customer_name)<2 or lower(v_customer_name) in ('walk-in customer','walk in customer') then
      v_customer_name:='Walk-in Customer'; v_customer_phone:=''; v_customer_norm:='';
