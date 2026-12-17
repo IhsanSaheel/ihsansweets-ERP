@@ -433,7 +433,7 @@ export function PaymentWorkspace({orgId,userId,role,branchIds,rows,onSaved}:Prop
  const sales=allSales.filter((s:any)=>invoiceBalance(s)>0.009);
  const payments=rows.filter(r=>r.collection==="mberp_payments").map(r=>r.data).filter(p=>p.type!=="staff_tip"&&(role==="owner"||branchIds.includes(String(p.branchId||""))));
  const normalizedPhone=(value:any)=>{let digits=String(value||"").replace(/\D/g,"");if(digits.startsWith("00"))digits=digits.slice(2);if(digits.startsWith("0")&&digits.length>=10&&digits.length<=11)digits="92"+digits.slice(1);return digits;};
- const customerRecords=rows.filter(r=>r.collection==="mberp_customers").map(r=>({...r.data,id:r.data?.id||r.record_id}));
+ const customerRecords:any[]=rows.filter(r=>r.collection==="mberp_customers").map(r=>({...r.data,id:r.data?.id||r.record_id}));
  const profileForPhone=(phone:any)=>{const normalized=normalizedPhone(phone);return normalized?customerRecords.find(c=>normalizedPhone(c.phone)===normalized):undefined;};
  const customerKeyForSale=(s:any)=>{if(s.customerId)return "id:"+String(s.customerId);const profile=profileForPhone(s.customerPhone);if(profile)return "id:"+String(profile.id);const phone=normalizedPhone(s.customerPhone);return phone?"phone:"+phone:"legacy-sale:"+String(s.id||"unlinked");};
  const customerKeyForPayment=(p:any)=>{if(p.customerId)return "id:"+String(p.customerId);const linkedSale=allSales.find(s=>String(s.id)===String(p.saleId||""));if(linkedSale)return customerKeyForSale(linkedSale);const profile=profileForPhone(p.customerPhone);if(profile)return "id:"+String(profile.id);const phone=normalizedPhone(p.customerPhone);return phone?"phone:"+phone:"legacy-payment:"+String(p.id||"unlinked");};
