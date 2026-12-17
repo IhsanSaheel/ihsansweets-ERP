@@ -199,7 +199,7 @@ begin
  if lower(coalesce(v_sale.data->>'status','')) in ('cancelled','returned') then raise exception 'Cancelled or fully returned invoices cannot receive payments'; end if;
  v_phone:=private.normalize_customer_phone(v_sale.data->>'customerPhone');
  if v_phone<>'' and v_phone<>private.normalize_customer_phone(p_customer_phone) then raise exception 'The selected invoice does not belong to this customer'; end if;
- if v_phone='' and coalesce(v_sale.data->>'customerId','')='' then raise exception 'This invoice has no linked customer account'; end if;
+
  v_invoice_branch:=coalesce(v_sale.data->>'branchId',v_sale.branch_ids[1]);
  v_balance:=coalesce(nullif(v_sale.data->>'balance','')::numeric,0); v_paid:=coalesce(nullif(v_sale.data->>'paid','')::numeric,0); v_total:=coalesce(nullif(v_sale.data->>'total','')::numeric,0);
  select coalesce(sum(case when data ? 'balanceApplied' and nullif(data->>'balanceApplied','') is not null then greatest(0,coalesce(nullif(data->>'balanceApplied','')::numeric,0))
@@ -222,6 +222,7 @@ begin
 end; $function$
 
 
+REVOKE ALL ON FUNCTION private.attach_customer_account_identity() FROM PUBLIC,anon,authenticated;
 REVOKE ALL ON FUNCTION public.etihad_collect_customer_payment(uuid,text,numeric,text,text,text,text,text) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.etihad_collect_customer_payment(uuid,text,numeric,text,text,text,text,text) TO authenticated;
 
