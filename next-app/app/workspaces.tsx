@@ -855,7 +855,7 @@ td small{display:block;font-size:7px;color:#444}
     setMobileCustomerSaveBusy(true);
     const {error}=await supabase.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customers",record_id:id,branch_ids:[],data,updated_by:userId},{onConflict:"org_id,collection,record_id"});
     setMobileCustomerSaveBusy(false);if(error){setMessage("Customer was not saved: "+error.message);return;}
-    setCustomerName(data.name);setCustomerPhone(data.phone);setMobileSelectedCustomer(data);setMobileCustomerDraft({...data,phone:phoneDigits});setMessage("Customer profile saved.");onSaved();
+    setCustomerId(id);setCustomerName(data.name);setCustomerPhone(data.phone);setMobileSelectedCustomer(data);setMobileCustomerDraft({...data,phone:phoneDigits});setMessage("Customer profile saved.");onSaved();
   }
   async function saveMobileItem() {
     const draft=mobileNewItem||{};if(String(draft.name||"").trim().length<2){setMessage("Enter a product name.");return;}
