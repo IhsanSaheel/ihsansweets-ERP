@@ -857,3 +857,120 @@
   .pos-workspace .pos-wizard-layout .pos-search-results > .pos-product strong{font-size:10px!important}
   .pos-workspace .pos-wizard-layout .pos-search-results > .pos-product em{font-size:8px!important}
 }
+
+
+/* POS product catalogue: compact multi-column product tiles on phones and tablets.
+   Keep each product independently tappable without stretching into a full-width row. */
+.pos-workspace .pos-wizard-layout .pos-search-results{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding:3px!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:center!important;
+  align-content:start!important;
+  column-gap:5px!important;
+  row-gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:112px!important;
+  height:auto!important;
+  padding:9px!important;
+  box-sizing:border-box!important;
+  border:1px solid #e7dfd0!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  text-align:left!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  box-shadow:0 2px 7px #33230b0a!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product > .product-initial{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:27px!important;
+  height:27px!important;
+  min-width:27px!important;
+  min-height:27px!important;
+  border-radius:8px!important;
+  font-size:12px!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product > strong{
+  grid-column:2!important;
+  grid-row:1!important;
+  justify-self:end!important;
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:9px!important;
+  line-height:1.2!important;
+  text-align:right!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product > b{
+  grid-column:1 / -1!important;
+  grid-row:2!important;
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-height:2.5em!important;
+  overflow:hidden!important;
+  font-size:11px!important;
+  line-height:1.25!important;
+  overflow-wrap:anywhere!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product > small{
+  grid-column:1!important;
+  grid-row:3!important;
+  display:block!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  font-size:8px!important;
+  line-height:1.2!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product > em{
+  grid-column:2!important;
+  grid-row:3!important;
+  justify-self:end!important;
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:8px!important;
+  line-height:1.2!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product:disabled{
+  opacity:.58!important;
+  background:#f7f6f2!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product:not(:disabled):active{
+  transform:scale(.985)!important;
+  border-color:#b88a2e!important;
+}
+@media(min-width:700px){
+  .pos-workspace .pos-wizard-layout .pos-search-results{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:360px){
+  .pos-workspace .pos-wizard-layout .pos-search-results{gap:6px!important;padding:2px!important}
+  .pos-workspace .pos-wizard-layout .pos-search-results > .pos-product{
+    min-height:108px!important;padding:7px!important;column-gap:3px!important
+  }
+  .pos-workspace .pos-wizard-layout .pos-search-results > .pos-product > b{font-size:10px!important}
+  .pos-workspace .pos-wizard-layout .pos-search-results > .pos-product > strong{font-size:8px!important}
+}
