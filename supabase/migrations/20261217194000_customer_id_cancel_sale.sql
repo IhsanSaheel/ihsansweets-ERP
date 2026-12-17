@@ -85,7 +85,7 @@ begin
      or not exists(select 1 from public.etihad_records c
       where c.org_id=p_org_id and c.collection='mberp_customer_account_credits'
        and c.record_id=a.data->>'sourceCreditId'
-       and case when coalesce(v_sale.data->>'customerId','')<>'' then c.data->>'customerId'=v_sale.data->>'customerId' else c.data->>'customerPhone'=v_sale.data->>'customerPhone' end))) then
+       and (c.data->>'sourceSaleId'=p_sale_id or case when coalesce(v_sale.data->>'customerId','')<>'' then c.data->>'customerId'=v_sale.data->>'customerId' when coalesce(v_sale.data->>'customerPhone','')<>'' then c.data->>'customerPhone'=v_sale.data->>'customerPhone' else false end)))) then
    raise exception 'A customer advance source record is missing or belongs to another customer.';
   end if;
   select coalesce(sum(coalesce(nullif(data->>'amount','')::numeric,0)),0),
