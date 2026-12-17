@@ -150,8 +150,11 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
         if(!active)return;
         if(error){setRemoteCustomerLedger(null);setCustomerLookupStatus("Customer lookup could not be confirmed: "+error.message);return;}
         if(data?.found&&data.profile){
-          setRemoteCustomerLedger(data);
-          setCustomerId(String(data.profile.id||""));
+          const resolvedId=String(data.profile.id||"");
+          setCustomerId(resolvedId);
+          const {data:accountData,error:accountError}=resolvedId?await supabase.rpc("etihad_customer_account_lookup",{p_org_id:orgId,p_customer_id:resolvedId}):{data:null,error:null};
+          if(!active)return;
+          setRemoteCustomerLedger(!accountError&&accountData?.found?accountData:data);
           if(!websiteOrderToBill)setCustomerName(String(data.profile.name||""));
           setCustomerLookupStatus(websiteOrderToBill&&normalizeCustomerName(data.profile.name)!==normalizeCustomerName(customerName)?"This phone belongs to a different saved customer. The website order name will be preserved; their balances will not be used.":"Existing customer found · previous bills, points and balances are shared across branches.");
         }else{
@@ -162,7 +165,7 @@ export function POSWorkspace({ orgId, userId, cashier, role, branchIds, rows, on
       }catch(error:any){if(active){setRemoteCustomerLedger(null);setCustomerLookupStatus("Customer lookup failed: "+(error?.message||"Check your connection."));}}
     },350);
     return ()=>{active=false;window.clearTimeout(timer);};
-  },[customerPhone,orgId,supabase,websiteOrderToBill,customerName]);
+  },[customerPhone,customerId,orgId,supabase,websiteOrderToBill,customerName]);
   const [branchId, setBranchId] = useState(branches.find(b => products.some(p => String(p.branchId) === String(b.id) && n(p.qty) > 0))?.id || branches.find(b => products.some(p => String(p.branchId) === String(b.id)))?.id || branches[0]?.id || "");
   const [received, setReceived] = useState("");
   const [billDiscount, setBillDiscount] = useState("0");
@@ -384,7 +387,7 @@ td small{display:block;font-size:7px;color:#444}
   const finalPriceFactor=baseTotal>0?total/baseTotal:1;
   const saleSubtotal=subtotal*finalPriceFactor;
   const saleTaxAmount=taxAmount*finalPriceFactor;
-  const loyaltyPointsEarned=customerPhone.trim()&&customerName!=="Walk-in Customer"&&loyaltyConfig.enabled!==false&&n(loyaltyConfig.earnAmount)>0?Math.floor(total/Math.max(0.01,n(loyaltyConfig.earnAmount))*Math.max(0,n(loyaltyConfig.earnPoints))):0;
+  const loyaltyPointsEarned=(customerId||customerPhone.trim())&&customerName!=="Walk-in Customer"&&loyaltyConfig.enabled!==false&&n(loyaltyConfig.earnAmount)>0?Math.floor(total/Math.max(0.01,n(loyaltyConfig.earnAmount))*Math.max(0,n(loyaltyConfig.earnPoints))):0;
   const customerOutstanding = (customerId||customerPhone.trim()) ? (remoteCustomerMatches?n(remoteCustomerLedger.grossOutstanding):sales.filter(s=>(customerId?String(s.customerId||"")===String(customerId):normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(customerPhone))&&(!websiteOrderToBill||normalizeCustomerName(s.customerName)===normalizeCustomerName(customerName))&&String(s.status||"").toLowerCase()!=="cancelled").reduce((sum,s)=>sum+n(s.balance),0)) : 0;
   const customerAdvanceBalance = (customerId||customerPhone.trim()) ? (remoteCustomerMatches?n(remoteCustomerLedger.grossAdvance):customerCredits.filter(r=>(customerId?String(r.data.customerId||"")===String(customerId):normalizeCustomerPhone(r.data.customerPhone)===normalizeCustomerPhone(customerPhone))&&(!websiteOrderToBill||normalizeCustomerName(r.data.customerName)===normalizeCustomerName(customerName))).reduce((sum,r)=>sum+n(r.data.balance),0)) : 0;
   const availableAdvance = Math.max(0, customerAdvanceBalance - customerOutstanding);
