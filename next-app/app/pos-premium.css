@@ -774,3 +774,20 @@
 .pos-completed-action-buttons .primary-btn{background:#b88a2e!important;border:1px solid #9c7426!important;color:#211b11!important}
 .pos-completed-action-buttons .primary-btn:disabled{opacity:.55!important}
 @media(max-width:520px){.pos-completed-actions{align-items:stretch;flex-direction:column}.pos-completed-action-buttons{display:grid;grid-template-columns:1fr 1fr}.pos-completed-action-buttons button{width:100%;padding:9px 7px;font-size:11px}}
+
+
+/* Compact, professional POS search results */
+.pos-search-results{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;max-height:390px;overflow-y:auto;overflow-x:hidden;padding:2px 3px 4px;scrollbar-width:thin}
+.pos-search-results .pos-product{display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:11px;row-gap:3px;min-height:66px;padding:9px 12px;text-align:left;border:1px solid #ece7dc;border-radius:10px;background:#fff;box-shadow:none}
+.pos-search-results .pos-product:hover{transform:none;border-color:#c9a45f;background:#fffdf8;box-shadow:0 3px 10px #9b783014}
+.pos-search-results .product-initial{grid-column:1;grid-row:1 / span 2;width:36px;height:36px}
+.pos-search-results .pos-product b{grid-column:2;grid-row:1;min-height:0;font-size:12px;line-height:1.25}
+.pos-search-results .pos-product small{grid-column:2;grid-row:2;font-size:9px}
+.pos-search-results .pos-product strong{grid-column:3;grid-row:1;font-size:11px;margin:0;text-align:right;white-space:nowrap}
+.pos-search-results .pos-product em{grid-column:3;grid-row:2;font-size:9px;text-align:right}
+.pos-search-results .pos-product:disabled{opacity:.58;background:#f8f7f4}
+.pos-search-more{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 2px 2px;padding:9px 11px;border:1px solid #eee8dc;border-radius:9px;background:#faf8f3}
+.pos-search-more span{font-size:10px;color:#817867}
+.pos-search-more button{border:0;background:transparent;color:#795b25;font-size:11px;font-weight:800;padding:5px 2px}
+.pos-search-more button:hover{text-decoration:underline}
+@media(max-width:600px){.pos-search-results{max-height:360px;gap:6px}.pos-search-results .pos-product{grid-template-columns:34px minmax(0,1fr) auto;column-gap:8px;min-height:64px;padding:8px}.pos-search-results .product-initial{width:32px;height:32px}.pos-search-results .pos-product b{font-size:11px}.pos-search-results .pos-product strong{font-size:10px}.pos-search-results .pos-product small{font-size:8px}.pos-search-more{padding:8px 9px}}
