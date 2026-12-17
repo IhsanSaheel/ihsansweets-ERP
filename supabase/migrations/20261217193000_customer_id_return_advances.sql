@@ -57,7 +57,7 @@ begin
  if v_apply+v_cash_refund>v_credit+0.01 then raise exception 'Balance adjustment plus cash refund cannot exceed the return credit'; end if;
  v_advance:=greatest(0,v_credit-v_apply-v_cash_refund);
  if v_advance>0 and ((coalesce(v_sale.data->>'customerId','')='' and coalesce(v_sale.data->>'customerPhone','')='') or coalesce(v_sale.data->>'customerName','') in ('','Walk-in Customer')) then
-  raise exception 'A saved customer with a phone number is required to retain a return as customer advance';
+  raise exception 'A saved customer account is required to retain a return as customer advance';
  end if;
  v_new_total:=greatest(0,v_total-v_credit); v_new_paid:=v_paid-(v_credit-v_apply);
  if v_new_paid< -0.01 or v_new_paid>v_new_total+0.01 then raise exception 'Selected return allocation would make invoice payment totals invalid'; end if;
