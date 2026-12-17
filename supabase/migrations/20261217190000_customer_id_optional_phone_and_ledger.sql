@@ -271,7 +271,7 @@ begin
  select coalesce(jsonb_agg(p.data order by coalesce(nullif(p.data->>'date','')::timestamptz,p.updated_at) desc nulls last),'[]'::jsonb) into v_payments
  from public.etihad_records p where p.org_id=p_org_id and p.collection='mberp_payments'
  and (p.data->>'customerId'=v_customer_id or p.data->>'saleId' in
-  (select r.record_id from public.etihad_records r where r.org_id=p_org_id and r.collection='mberp_sales' and private.normalize_customer_phone(r.data->>'customerPhone')=v_customer_id))
+  (select r.record_id from public.etihad_records r where r.org_id=p_org_id and r.collection='mberp_sales' and r.data->>'customerId'=v_customer_id))
  and coalesce(p.data->>'type','')<>'staff_tip';
  select coalesce(jsonb_agg(c.data order by coalesce(nullif(c.data->>'date','')::timestamptz,c.updated_at) desc nulls last),'[]'::jsonb),
   coalesce(sum(greatest(0,coalesce(nullif(c.data->>'balance','')::numeric,0))),0)
