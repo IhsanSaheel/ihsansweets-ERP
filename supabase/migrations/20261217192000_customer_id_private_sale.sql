@@ -308,7 +308,7 @@ begin
 
   if coalesce(p_customer_advance,0) > 0 then
     if (v_customer_phone = '' and v_customer_id = '') or v_customer_name = 'Walk-in Customer' then
-      raise exception 'A named customer with a phone number is required to save an account advance';
+      raise exception 'A saved customer account is required to save an account advance';
     end if;
     v_payment_id := pg_catalog.gen_random_uuid()::text;
     insert into public.etihad_records(org_id,collection,record_id,branch_ids,data,updated_by)
