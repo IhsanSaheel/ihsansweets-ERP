@@ -791,3 +791,69 @@
 .pos-search-more button{border:0;background:transparent;color:#795b25;font-size:11px;font-weight:800;padding:5px 2px}
 .pos-search-more button:hover{text-decoration:underline}
 @media(max-width:600px){.pos-search-results{max-height:360px;gap:6px}.pos-search-results .pos-product{grid-template-columns:34px minmax(0,1fr) auto;column-gap:8px;min-height:64px;padding:8px}.pos-search-results .product-initial{width:32px;height:32px}.pos-search-results .pos-product b{font-size:11px}.pos-search-results .pos-product strong{font-size:10px}.pos-search-results .pos-product small{font-size:8px}.pos-search-more{padding:8px 9px}}
+
+
+/* POS Step 1: keep the product picker within the full available viewport width. */
+.pos-workspace .pos-wizard-layout{
+  display:block!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.pos-workspace .pos-wizard-layout > .pos-catalog{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search,
+.pos-workspace .pos-wizard-layout .pos-category-bar,
+.pos-workspace .pos-wizard-layout .pos-search-results,
+.pos-workspace .pos-wizard-layout .pos-search-more{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  overflow-x:hidden!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product{
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr) minmax(70px,auto)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product > *{
+  min-width:0!important;
+}
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product strong,
+.pos-workspace .pos-wizard-layout .pos-search-results > .pos-product em{
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+.pos-workspace .pos-wizard-layout .pos-category-bar{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;
+}
+.pos-workspace .pos-wizard-layout .pos-category-bar > *{flex:0 0 auto!important}
+@media(max-width:600px){
+  .pos-workspace .pos-wizard-layout .pos-search-results > .pos-product{
+    grid-template-columns:30px minmax(0,1fr) minmax(62px,auto)!important;
+    column-gap:7px!important;
+    padding:8px!important;
+  }
+  .pos-workspace .pos-wizard-layout .pos-search-results > .pos-product strong{font-size:10px!important}
+  .pos-workspace .pos-wizard-layout .pos-search-results > .pos-product em{font-size:8px!important}
+}
