@@ -432,7 +432,7 @@ export function PaymentWorkspace({orgId,userId,role,branchIds,rows,onSaved}:Prop
  const invoiceBalance=(s:any)=>{if(s.serverBalance!==undefined)return Math.max(0,num(s.serverBalance));const stored=num(s.balance),total=num(s.total),paid=num(s.paid),applied=returnAppliedBySale.get(String(s.id||""))||0;return Math.abs(total-paid-applied-stored)>0.01?Math.max(0,total-paid-applied):Math.max(0,stored);};
  const sales=allSales.filter((s:any)=>invoiceBalance(s)>0.009);
  const payments=rows.filter(r=>r.collection==="mberp_payments").map(r=>r.data).filter(p=>p.type!=="staff_tip"&&(role==="owner"||branchIds.includes(String(p.branchId||""))));
-  const collectionBranches=rows.filter(r=>r.collection==="mberp_branches").map(r=>({...r.data,id:r.record_id||r.data?.id})).filter(b=>b.active!==false&&(role==="owner"||!branchIds.length||branchIds.includes(String(b.id))));
+  const collectionBranches=rows.filter(r=>r.collection==="mberp_branches").map(r=>({...r.data,id:r.record_id||r.data?.id})).filter((b:any)=>b.active!==false&&(role==="owner"||!branchIds.length||branchIds.includes(String(b.id))));
  const normalizedPhone=(value:any)=>{let digits=String(value||"").replace(/\D/g,"");if(digits.startsWith("00"))digits=digits.slice(2);if(digits.startsWith("0")&&digits.length>=10&&digits.length<=11)digits="92"+digits.slice(1);return digits;};
  const customerRecords:any[]=rows.filter(r=>r.collection==="mberp_customers").map(r=>({...r.data,id:r.data?.id||r.record_id}));
  const profileForPhone=(phone:any)=>{const normalized=normalizedPhone(phone);return normalized?customerRecords.find(c=>normalizedPhone(c.phone)===normalized):undefined;};
