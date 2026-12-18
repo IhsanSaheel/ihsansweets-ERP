@@ -451,7 +451,7 @@ export function PaymentWorkspace({orgId,userId,role,branchIds,rows,onSaved}:Prop
  const remoteLedgerMatches=!!remoteLedger&&String(remoteLedger.customerId||remoteLedger.profile?.id||"")===String(selectedCustomerId);
  const customerSales=(remoteLedgerMatches?(remoteLedger.sales||[]):sales.filter(s=>customerKeyForSale(s)===selectedCustomer)).filter((s:any)=>invoiceBalance(s)>0.009);
  const [saleId,setSaleId]=useState(sales.find(s=>customerKeyForSale(s)===(customers[0]?.key||""))?.id||"");
-const [collectingBranchId,setCollectingBranchId]=useState(String(collectionBranches[0]?.id||branchIds[0]||""));
+const [collectingBranchId,setCollectingBranchId]=useState(String(branchIds[0]||""));
  const [amount,setAmount]=useState("");const [method,setMethod]=useState("Cash");const [note,setNote]=useState("");
  const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const pendingPayment=useRef<{id:string;key:string}|null>(null);
  const sale=customerSales.find((s:any)=>String(s.id)===String(saleId));
