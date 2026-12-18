@@ -23,8 +23,18 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
   const customerNameKey=(value:any)=>String(value||"").trim().replace(/\s+/g," ").toLocaleLowerCase();
   const activeCustomerRecords=customerRecords.filter(c=>c.active!==false);
   const customerMap=new Map<string,any>();
-  sales.filter(s=>s.customerName&&s.customerName!=="Walk-in Customer").forEach(s=>{const key="name:"+customerNameKey(s.customerName);if(!customerMap.has(key))customerMap.set(key,{name:s.customerName,phone:s.customerPhone||"",key,id:"",address:"",email:"",photoUrl:""});});
-  activeCustomerRecords.sort((a,b)=>String(a.updatedAt||a.createdAt||"").localeCompare(String(b.updatedAt||b.createdAt||""))).forEach(c=>{const key="name:"+customerNameKey(c.name);const prior=customerMap.get(key)||{};customerMap.set(key,{...prior,...c,name:c.name||prior.name,phone:c.phone||prior.phone,key,id:c.id||prior.id||"",address:c.address||prior.address||"",email:c.email||prior.email||"",photoUrl:c.photoUrl||prior.photoUrl||""});});
+  const phoneKey=(value:any)=>normalizeCustomerPhone(value);
+  sales.filter(s=>s.customerName&&s.customerName!=="Walk-in Customer").forEach(s=>{
+   const linkedProfile=customerRecords.find(c=>(s.customerId&&String(c.id)===String(s.customerId))||(phoneKey(s.customerPhone)&&phoneKey(c.phone)===phoneKey(s.customerPhone)));
+   const key=linkedProfile?"id:"+String(linkedProfile.id):s.customerId?"id:"+String(s.customerId):phoneKey(s.customerPhone)?"phone:"+phoneKey(s.customerPhone):"legacy-sale:"+String(s.id||"unlinked");
+   const prior=customerMap.get(key)||{};
+   customerMap.set(key,{...prior,...(linkedProfile||{}),name:linkedProfile?.name||s.customerName,phone:linkedProfile?.phone||s.customerPhone||"",key,id:linkedProfile?.id||s.customerId||"",address:linkedProfile?.address||"",email:linkedProfile?.email||"",photoUrl:linkedProfile?.photoUrl||""});
+  });
+  activeCustomerRecords.sort((a,b)=>String(a.updatedAt||a.createdAt||"").localeCompare(String(b.updatedAt||b.createdAt||""))).forEach(c=>{
+   const key="id:"+String(c.id);
+   const prior=customerMap.get(key)||{};
+   customerMap.set(key,{...prior,...c,name:c.name||prior.name,phone:c.phone||"",key,id:c.id||"",address:c.address||"",email:c.email||"",photoUrl:c.photoUrl||""});
+  });
   const customers=Array.from(customerMap.values());
  const [search,setSearch]=useState("");const [customer,setCustomer]=useState<any>(null);const [account,setAccount]=useState<any>(null);const [remoteAccountLedger,setRemoteAccountLedger]=useState<any>(null);const [limit,setLimit]=useState("0");const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const [editingCustomer,setEditingCustomer]=useState<any>(null);const [customerName,setCustomerName]=useState("");const [customerPhone,setCustomerPhone]=useState("");const [customerAddress,setCustomerAddress]=useState("");const [customerEmail,setCustomerEmail]=useState("");const [customerPhoto,setCustomerPhoto]=useState("");const [customerNotes,setCustomerNotes]=useState("");
  const [period,setPeriod]=useState("all");const [fromDate,setFromDate]=useState("");const [toDate,setToDate]=useState("");const [activeSection,setActiveSection]=useState("customers");const customerPageOpen=activeSection==="add"||activeSection==="account";
@@ -38,10 +48,10 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
   try{
    const phone=String(c?.phone||"").trim();
    const normalizedPhone=phone.replace(/\D/g,"");
-   const normalizedName=String(c?.name||"").trim().toLowerCase();
    const existingProfile=customerRecords.find((profile:any)=>{
+    if(c?.id&&String(profile.id)===String(c.id))return true;
     const profilePhone=String(profile.phone||"").trim().replace(/\D/g,"");
-    return (normalizedPhone&&profilePhone===normalizedPhone)||(!normalizedPhone&&String(profile.name||"").trim().toLowerCase()===normalizedName);
+    return !!normalizedPhone&&profilePhone===normalizedPhone;
    });
    const customerId=String(c?.id||existingProfile?.id||id());
    const profileData={...(existingProfile||{}),id:customerId,name:String(c?.name||existingProfile?.name||"Customer"),phone:phone||String(existingProfile?.phone||""),address:String(c?.address||existingProfile?.address||""),email:String(c?.email||existingProfile?.email||""),photoUrl:String(c?.photoUrl||existingProfile?.photoUrl||""),notes:String(existingProfile?.notes||""),active:true,createdAt:existingProfile?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
@@ -92,15 +102,14 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
   if(busy)return;
   const name=customerName.trim(),phone=customerPhone.trim(),email=customerEmail.trim();
   if(name.length<2||name.length>120){setMessage("Enter a customer name between 2 and 120 characters.");return;}
-  if(!phone){setMessage("Customer phone number is required.");return;}
   const digits=phone.replace(/\D/g,"");
-  if(digits.length<7||digits.length>15){setMessage("Enter a valid phone number with 7 to 15 digits.");return;}
+  if(phone&&(digits.length<7||digits.length>15)){setMessage("Enter a valid phone number with 7 to 15 digits, or leave it blank.");return;}
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMessage("Enter a valid email address or leave it blank.");return;}
   let normalizedPhone=digits.startsWith("00")?digits.slice(2):digits;
   if(normalizedPhone.startsWith("0")&&normalizedPhone.length>=10&&normalizedPhone.length<=11)normalizedPhone="92"+normalizedPhone.slice(1);
   const normalizeExisting=(value:any)=>{let d=String(value||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0")&&d.length>=10&&d.length<=11)d="92"+d.slice(1);return d;};
   // Check every saved profile, not the name-grouped directory. Older duplicate profiles can be hidden in the directory while the database still enforces phone uniqueness.
-  const phoneOwner=customerRecords.find(c=>normalizeExisting(c.phone)===normalizedPhone&&String(c.id||"")!==String(editingCustomer?.id||""));
+  const phoneOwner=normalizedPhone?customerRecords.find(c=>normalizeExisting(c.phone)===normalizedPhone&&String(c.id||"")!==String(editingCustomer?.id||"")):undefined;
   const sameCustomerOwner=phoneOwner&&customerNameKey(phoneOwner.name)===customerNameKey(name);
   if(phoneOwner&&!sameCustomerOwner){setMessage("This number is already assigned to a different customer profile ("+String(phoneOwner.name||"Unnamed customer")+"). Open that customer profile and verify the number before reassigning it.");return;}
   // If an older duplicate profile for this same customer already owns the number, update that exact row.
@@ -133,9 +142,10 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
  }
   async function deleteCustomerProfile(c:any){
    if(!canEdit||!c?.id||busy)return;
-   const linkedSales=sales.some(s=>normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(c.phone)||customerNameKey(s.customerName)===customerNameKey(c.name));
-   const linkedPayments=payments.some(p=>normalizeCustomerPhone(p.customerPhone)===normalizeCustomerPhone(c.phone)||customerNameKey(p.customerName)===customerNameKey(c.name));
-   const linkedCredits=credits.some(x=>normalizeCustomerPhone(x.customerPhone)===normalizeCustomerPhone(c.phone)||customerNameKey(x.customerName)===customerNameKey(c.name));
+   const linkedSaleIds=new Set(sales.filter(s=>String(s.customerId||"")===String(c.id)||(!s.customerId&&c.phone&&normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(c.phone))).map(s=>String(s.id||"")));
+   const linkedSales=linkedSaleIds.size>0;
+   const linkedPayments=payments.some(p=>String(p.customerId||"")===String(c.id)||linkedSaleIds.has(String(p.saleId||""))||(!p.saleId&&c.phone&&normalizeCustomerPhone(p.customerPhone)===normalizeCustomerPhone(c.phone)));
+   const linkedCredits=credits.some(x=>String(x.customerId||"")===String(c.id)||(!!c.phone&&normalizeCustomerPhone(x.customerPhone)===normalizeCustomerPhone(c.phone)));
    if(linkedSales||linkedPayments||linkedCredits){setMessage("This customer has linked sales, payments or account history. The profile cannot be deleted because it would affect account records. You can safely update the phone number instead; historical invoices remain unchanged.");return;}
    if(!window.confirm("Permanently delete the customer profile for "+String(c.name||"this customer")+"? This cannot be undone."))return;
    setBusy(true);const {error}=await db.from("etihad_records").delete().eq("org_id",orgId).eq("collection","mberp_customers").eq("record_id",String(c.id));setBusy(false);
@@ -145,15 +155,53 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
  function readCustomerPhoto(file?:File){if(!file)return;if(file.size>1024*1024){setMessage("Customer photo must be 1 MB or smaller.");return;}const reader=new FileReader();reader.onload=()=>setCustomerPhoto(String(reader.result||""));reader.onerror=()=>setMessage("Could not read the selected customer photo.");reader.readAsDataURL(file);}
  const dateKey=(v:any)=>{if(!v)return "";const raw=String(v);if(raw.length===10&&raw[4]==="-"&&raw[7]==="-")return raw;const d=new Date(v);return Number.isNaN(d.getTime())?"":pakistanDate(d);};const formatCustomerHistoryDate=(v:any)=>{if(!v)return "—";const raw=String(v);if(/^\d{4}-\d{2}-\d{2}$/.test(raw)){const d=new Date(raw+"T12:00:00Z");return Number.isNaN(d.getTime())?"—":d.toLocaleDateString("en-PK",{timeZone:"Asia/Karachi"});}const d=new Date(v);return Number.isNaN(d.getTime())?raw:d.toLocaleString("en-PK",{timeZone:"Asia/Karachi"});};
  const inRange=(v:any)=>{const d=dateKey(v);if(!d)return false;const now=new Date();const today=dateKey(now);if(period==="today")return d===today;if(period==="week"){const first=new Date(now);first.setDate(now.getDate()-6);return d>=dateKey(first)&&d<=today;}if(period==="month")return d.slice(0,7)===today.slice(0,7);if(period==="custom")return (!fromDate||d>=fromDate)&&(!toDate||d<=toDate);return true;};
- const remoteLedgerMatches=(c:any)=>!!remoteAccountLedger&&normalizeCustomerPhone(remoteAccountLedger.phoneNormalized||remoteAccountLedger.profile?.phone)===normalizeCustomerPhone(c?.phone);
- const customerSales=(c:any)=>remoteLedgerMatches(c)?(remoteAccountLedger.sales||[]):sales.filter(s=>normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(c.phone)||customerNameKey(s.customerName)===customerNameKey(c.name));
- const customerPayments=(c:any)=>remoteLedgerMatches(c)?(remoteAccountLedger.payments||[]):payments.filter(p=>normalizeCustomerPhone(p.customerPhone)===normalizeCustomerPhone(c.phone)||customerNameKey(p.customerName)===customerNameKey(c.name));
- async function openCustomerAccount(c:any){setAccount(c);setRemoteAccountLedger(null);setPeriod("all");setFromDate("");setToDate("");setActiveSection("account");const phone=String(c?.phone||"").trim();if(!phone)return;setBusy(true);setMessage("Loading complete company-wide customer history…");try{const {data,error}=await db.rpc("etihad_customer_lookup",{p_org_id:orgId,p_customer_phone:phone});if(error)throw error;if(data?.found){setRemoteAccountLedger(data);setMessage("Customer history loaded across all branches.");}else{setRemoteAccountLedger(null);setMessage("No saved customer or invoice history was found for this phone number.");}}catch(error:any){setMessage("Could not load company-wide customer history: "+(error?.message||"Please refresh and try again."));}finally{setBusy(false);}}
- const list=customers.filter(c=>(c.name+" "+c.phone).toLowerCase().includes(search.toLowerCase())).map(c=>{const inv=customerSales(c);const paid=customerPayments(c).reduce((a:number,p:any)=>a+(p.type==="sales_return_refund"?-num(p.amount):num(p.amount)),0);const grossOutstanding=inv.reduce((a:number,s:any)=>a+num(s.balance),0);const grossAdvance=credits.filter((x:any)=>x.key===c.key||x.customerPhone===c.phone).reduce((a:number,x:any)=>a+num(x.balance??0),0);const outstanding=Math.max(0,grossOutstanding-grossAdvance);const advance=Math.max(0,grossAdvance-grossOutstanding);return {...c,invoices:inv.length,sales:inv.reduce((a:number,s:any)=>a+num(s.total),0),outstanding,paid,advance,loyaltyPoints:Math.max(0,inv.reduce((sum:number,s:any)=>{const original=Math.max(0,num(s.loyaltyEligibleTotal)||num(s.total));const ratio=original>0?Math.min(1,Math.max(0,num(s.total)/original)):1;return sum+Math.floor(num(s.loyaltyPointsEarned)*ratio)-Math.floor(num(s.loyaltyPointsRedeemed)*ratio);},0)),limit:limits.find(x=>x.key===c.key)?.limit??0};});
+ const remoteLedgerMatches=(c:any)=>!!remoteAccountLedger&&String(remoteAccountLedger.customerId||remoteAccountLedger.profile?.id||"")===String(c?.id||"");
+ const customerSales=(c:any)=>{
+  if(remoteLedgerMatches(c))return remoteAccountLedger.sales||[];
+  const customerId=String(c?.id||"").trim();
+  const customerPhone=normalizeCustomerPhone(c?.phone);
+  const legacySaleId=String(c?.key||"").startsWith("legacy-sale:")?String(c.key).slice("legacy-sale:".length):"";
+  return sales.filter((s:any)=>{
+   const saleCustomerId=String(s?.customerId||"").trim();
+   if(customerId&&saleCustomerId)return saleCustomerId===customerId;
+   if(customerId&&!saleCustomerId&&customerPhone){
+    const salePhone=normalizeCustomerPhone(s?.customerPhone);
+    return !!salePhone&&salePhone===customerPhone;
+   }
+   return !customerId&&!!legacySaleId&&String(s?.id||"")===legacySaleId;
+  });
+ };
+ const customerPayments=(c:any)=>{
+  if(remoteLedgerMatches(c))return remoteAccountLedger.payments||[];
+  const customerId=String(c?.id||"").trim();
+  const customerPhone=normalizeCustomerPhone(c?.phone);
+  const ownSales=customerSales(c);
+  const ownSaleIds=new Set(ownSales.map((s:any)=>String(s?.id||"")).filter(Boolean));
+  return payments.filter((p:any)=>{
+   const paymentCustomerId=String(p?.customerId||"").trim();
+   if(customerId&&paymentCustomerId)return paymentCustomerId===customerId;
+   if(String(p?.saleId||"").trim()&&ownSaleIds.has(String(p.saleId)))return true;
+   if(!paymentCustomerId&&!p?.saleId&&customerPhone){
+    const paymentPhone=normalizeCustomerPhone(p?.customerPhone);
+    return !!paymentPhone&&paymentPhone===customerPhone;
+   }
+   return false;
+  });
+ };
+ const customerCredits=(c:any)=>credits.filter((x:any)=>{
+  const customerId=String(c?.id||"").trim();
+  const creditCustomerId=String(x?.customerId||"").trim();
+  if(customerId&&creditCustomerId)return customerId===creditCustomerId;
+  const customerPhone=normalizeCustomerPhone(c?.phone);
+  const creditPhone=normalizeCustomerPhone(x?.customerPhone);
+  return !creditCustomerId&&!!customerPhone&&!!creditPhone&&customerPhone===creditPhone;
+ });
+ async function openCustomerAccount(c:any){setAccount(c);setRemoteAccountLedger(null);setPeriod("all");setFromDate("");setToDate("");setActiveSection("account");if(!c?.id&&!c?.phone)return;setBusy(true);setMessage("Loading complete company-wide customer history…");try{const {data,error}=c?.id?await db.rpc("etihad_customer_account_lookup",{p_org_id:orgId,p_customer_id:String(c.id)}):await db.rpc("etihad_customer_lookup",{p_org_id:orgId,p_customer_phone:String(c.phone)});if(error)throw error;if(data?.found){setRemoteAccountLedger(data);setMessage("Customer history loaded across all branches.");}else{setRemoteAccountLedger(null);setMessage("No saved customer or invoice history was found for this customer.");}}catch(error:any){setMessage("Could not load company-wide customer history: "+(error?.message||"Please refresh and try again."));}finally{setBusy(false);}}
+ const list=customers.filter(c=>(c.name+" "+c.phone).toLowerCase().includes(search.toLowerCase())).map(c=>{const inv=customerSales(c);const paid=customerPayments(c).reduce((a:number,p:any)=>a+(p.type==="sales_return_refund"?-num(p.amount):num(p.amount)),0);const grossOutstanding=inv.reduce((a:number,s:any)=>a+num(s.balance),0);const grossAdvance=customerCredits(c).reduce((a:number,x:any)=>a+num(x.balance??0),0);const outstanding=Math.max(0,grossOutstanding-grossAdvance);const advance=Math.max(0,grossAdvance-grossOutstanding);return {...c,invoices:inv.length,sales:inv.reduce((a:number,s:any)=>a+num(s.total),0),outstanding,paid,advance,loyaltyPoints:Math.max(0,inv.reduce((sum:number,s:any)=>{const original=Math.max(0,num(s.loyaltyEligibleTotal)||num(s.total));const ratio=original>0?Math.min(1,Math.max(0,num(s.total)/original)):1;return sum+Math.floor(num(s.loyaltyPointsEarned)*ratio)-Math.floor(num(s.loyaltyPointsRedeemed)*ratio);},0)),limit:limits.find(x=>x.key===c.key)?.limit??0};});
  const selectedAccount=account?(remoteLedgerMatches(account)?{...account,invoices:remoteAccountLedger.invoiceCount||0,sales:remoteAccountLedger.lifetimeSales||0,outstanding:remoteAccountLedger.outstanding||0,advance:remoteAccountLedger.advance||0,loyaltyPoints:remoteAccountLedger.loyaltyPoints||0}:(list.find(c=>c.key===account.key)||account)):null;
  const accountSales=account?customerSales(account).filter((s:any)=>inRange(s.date||s.createdAt)): [];
  const accountPayments=account?customerPayments(account).filter((p:any)=>inRange(p.date||p.createdAt)): [];
- const accountCredits=account?(remoteLedgerMatches(account)?(remoteAccountLedger.credits||[]).filter((x:any)=>inRange(x.date||x.createdAt)):credits.filter(x=>(x.key===account.key||normalizeCustomerPhone(x.customerPhone)===normalizeCustomerPhone(account.phone))&&inRange(x.date||x.createdAt))):[];
+ const accountCredits=account?(remoteLedgerMatches(account)?(remoteAccountLedger.credits||[]).filter((x:any)=>inRange(x.date||x.createdAt)):customerCredits(account).filter(x=>inRange(x.date||x.createdAt))):[];
  const events=[...accountSales.map((s:any)=>({kind:"sale",date:s.date||s.createdAt,ref:s.invoiceNo||s.id,data:s})),...accountPayments.map((p:any)=>({kind:"payment",date:p.date||p.createdAt,ref:p.receiptNo||p.invoiceNo||p.id,data:p})),...accountCredits.map((x:any)=>({kind:"advance",date:x.date||x.createdAt,ref:x.id||x.key,data:x}))].sort((a:any,b:any)=>String(a.date).localeCompare(String(b.date)));
  async function saveLoyaltySettings(){if(!Number.isFinite(num(earnAmount))||num(earnAmount)<=0||!Number.isFinite(num(earnPoints))||num(earnPoints)<0||!Number.isFinite(num(redeemPoints))||num(redeemPoints)<=0||!Number.isFinite(num(redeemValue))||num(redeemValue)<=0){setMessage("Enter valid positive earning and redemption ratios.");return;}setBusy(true);const data={enabled:loyaltyEnabled,earnAmount:num(earnAmount),earnPoints:num(earnPoints),redeemPoints:num(redeemPoints),redeemValue:num(redeemValue),updatedAt:new Date().toISOString()};const {error}=await db.from("etihad_records").upsert({org_id:orgId,collection:"mberp_loyalty_settings",record_id:"default",branch_ids:[],updated_by:userId,data},{onConflict:"org_id,collection,record_id"});setMessage(error?"Loyalty settings not saved: "+error.message:"Loyalty earning and redemption settings saved.");setBusy(false);if(!error)onSaved();}
  async function saveLimit(){if(!customer)return;setBusy(true);const key=customer.key;const {error}=await db.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customer_credit_limits",record_id:key,branch_ids:[],updated_by:userId,data:{key,limit:num(limit),customerName:customer.name,customerPhone:customer.phone}},{onConflict:"org_id,collection,record_id"});setMessage(error?"Credit limit not saved: "+error.message:"Customer credit limit saved.");setBusy(false);if(!error){setCustomer(null);onSaved();}}
