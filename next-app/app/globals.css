@@ -7619,3 +7619,107 @@ body:has(.page-content .hr-form) {
   .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(4),
   .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(4){width:24%!important}
 }
+
+
+/* Premium finish for Reports & Analytics invoice drilldown (scoped; no data or logic changes). */
+.page-content .reports-workspace #report-drilldown{
+  border:1px solid #e4e8ee;border-radius:16px;
+  box-shadow:0 8px 24px rgba(25,40,60,.055);overflow:hidden;
+}
+.page-content .reports-workspace #report-drilldown>.panel-head{
+  padding:2px 2px 15px;border-bottom:1px solid #edf0f4;align-items:center;
+}
+.page-content .reports-workspace #report-drilldown>.panel-head h3{
+  color:#1c2d43;font-size:15px;letter-spacing:-.2px;
+}
+.page-content .reports-workspace #report-drilldown>.panel-head p{
+  color:#7c8797;font-size:11px;line-height:1.5;
+}
+.page-content .reports-workspace #report-drilldown .invoice-detail-table-wrap{
+  border:1px solid #e7ebf0;border-radius:12px;background:#fff;
+  box-shadow:0 2px 8px rgba(25,40,60,.025);
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table thead th{
+  background:#f6f7f9!important;color:#667386!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.75px!important;
+  border-bottom:1px solid #e6eaf0!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr{
+  transition:background .15s ease;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr:hover{
+  background:#fbfaf7!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr td{
+  color:#405067!important;font-size:11px!important;
+  border-bottom:1px solid #eef1f4!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table .text-action{
+  color:#87632e;font-size:11px;font-weight:800;
+  padding:7px 9px;border:1px solid #eee6d8;border-radius:8px;
+  background:#fbf8f2;white-space:nowrap;
+}
+.page-content .reports-workspace #report-drilldown td[colspan="6"]{
+  background:#fafbfc!important;border-bottom:1px solid #e9edf2!important;
+}
+.page-content .reports-workspace #report-drilldown .invoice-product-detail-table-wrap{
+  border:1px solid #e5e9ef;border-radius:11px;background:#fff;
+  box-shadow:0 3px 10px rgba(25,40,60,.035);
+}
+.page-content .reports-workspace #report-drilldown table.invoice-product-detail-table{
+  border-collapse:separate!important;border-spacing:0!important;
+  border-radius:11px;overflow:hidden;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-product-detail-table thead th{
+  background:#f4f6f8!important;color:#657286!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.65px!important;
+  border-bottom:1px solid #e8ecf1!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-product-detail-table tbody td{
+  color:#34445a!important;font-size:11px!important;
+  border-bottom:1px solid #eff2f5!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-product-detail-table tbody tr:last-child td{
+  border-bottom:0!important;
+}
+.page-content .reports-workspace #report-drilldown> .panel-head .outline-btn{
+  min-height:38px;border-radius:9px;font-weight:700;
+}
+.page-content .reports-workspace #report-drilldown button.text-action:last-child{
+  margin-top:8px;padding:9px 12px;border-radius:8px;
+  background:#f8f3e9;color:#84612e;font-size:11px;font-weight:800;
+}
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown{
+    padding:14px 12px;border-radius:14px;
+  }
+  .page-content .reports-workspace #report-drilldown>.panel-head{
+    gap:9px;padding-bottom:12px;
+  }
+  .page-content .reports-workspace #report-drilldown>.panel-head h3{font-size:14px}
+  .page-content .reports-workspace #report-drilldown>.panel-head p{font-size:10px}
+  .page-content .reports-workspace #report-drilldown .invoice-detail-table-wrap{
+    margin-top:12px;border-radius:10px;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table th{
+    font-size:8px!important;letter-spacing:.35px!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table td{
+    font-size:10px!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"]{
+    padding:10px 7px!important;background:#f8f9fb!important;
+  }
+  .page-content .reports-workspace #report-drilldown .invoice-product-detail-table-wrap{
+    border-radius:9px;margin:7px 0!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-product-detail-table th{
+    font-size:8px!important;letter-spacing:.25px!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-product-detail-table td{
+    font-size:10px!important;
+  }
+  .page-content .reports-workspace #report-drilldown button.text-action:last-child{
+    min-height:38px;margin-top:8px;
+  }
+}
