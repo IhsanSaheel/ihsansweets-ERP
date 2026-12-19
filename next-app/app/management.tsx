@@ -253,6 +253,9 @@ export function ReportsWorkspace({rows}:{rows:Row[]}){
  const [branch,setBranch]=useState("all");
  const [expandedSales,setExpandedSales]=useState<Record<string,boolean>>({});
  const [selectedDrill,setSelectedDrill]=useState<{key:string;label:string}|null>(null);
+ const [,setInvoiceSearch]=useState("");
+ const [,setInvoiceStatus]=useState("all");
+ const [,setInvoicePage]=useState(1);
  const sales=rows.filter(r=>r.collection==="mberp_sales").map(r=>r.data);
  const payments=rows.filter(r=>r.collection==="mberp_payments").map(r=>r.data);
  const returns=rows.filter(r=>r.collection==="mberp_sales_returns").map(r=>r.data);
