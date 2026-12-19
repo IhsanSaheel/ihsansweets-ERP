@@ -7906,3 +7906,66 @@ body:has(.page-content .hr-form) {
 .reports-analytics-redesign .reports-daily-chart button small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
 @media(max-width:700px){.reports-analytics-redesign .reports-daily-chart{height:108px;gap:5px;padding-inline:3px}.reports-analytics-redesign .reports-daily-chart button small{font-size:8px}}
 @media print{.reports-analytics-redesign .reports-daily-chart{break-inside:avoid}}
+
+
+/* Premium mobile reporting pass: calm hierarchy, restrained separators, and a compact register. */
+.reports-analytics-redesign{color:#172536}
+.reports-analytics-redesign .panel{border-color:#e6ebf1!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(15,35,60,.035)!important}
+.reports-analytics-redesign .panel-head{padding:17px 18px}
+.reports-analytics-redesign .panel-head h3,.reports-analytics-redesign .reports-financial-grid h3{font-size:15px;font-weight:750;letter-spacing:-.2px}
+.reports-analytics-redesign .reports-daily-chart{background:#fbfcfe;border-bottom:1px solid #e8edf3}
+.reports-analytics-redesign .reports-daily-chart button span{background:#c49a45;border-radius:6px 6px 2px 2px}
+.reports-analytics-redesign .reports-daily-chart button:hover span{background:#9d762e}
+.reports-analytics-redesign .reports-mobile-daily{padding:4px 12px 12px}
+.reports-analytics-redesign .reports-daily-card{border-color:#e8edf2;box-shadow:none}
+.reports-analytics-redesign .reports-daily-card summary{min-height:56px}
+.reports-analytics-redesign .reports-daily-summary-money{color:#263b56}
+.reports-analytics-redesign .reports-invoice-card,.reports-analytics-redesign .reports-register-card{border:1px solid #e7ecf2;box-shadow:none}
+.reports-analytics-redesign .reports-invoice-card-actions button,.reports-analytics-redesign .reports-register-card-actions button{min-height:34px}
+.reports-analytics-redesign .reports-financial-lines>div{border-bottom:1px solid #edf1f5}
+.reports-analytics-redesign .reports-register-disclosure{margin-top:14px;overflow:hidden}
+.reports-analytics-redesign .reports-register-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;list-style:none;cursor:pointer}
+.reports-analytics-redesign .reports-register-summary::-webkit-details-marker{display:none}
+.reports-analytics-redesign .reports-register-summary>span:first-child{display:flex;min-width:0;flex-direction:column;gap:4px}
+.reports-analytics-redesign .reports-register-summary strong{color:#1e3047;font-size:14px}
+.reports-analytics-redesign .reports-register-summary small{color:#7a8798;font-size:11px}
+.reports-analytics-redesign .reports-register-toggle{flex-shrink:0;color:#8b6a2e;font-size:11px;font-weight:750}
+.reports-analytics-redesign .reports-register-disclosure[open] .reports-register-toggle b{display:inline-block;transform:rotate(45deg)}
+.reports-analytics-redesign .reports-register-content{padding:0 14px 14px;border-top:1px solid #edf1f5}
+.reports-analytics-redesign .reports-register-desktop{padding-top:12px}
+.reports-analytics-redesign .reports-register-desktop table{min-width:820px;border-collapse:separate;border-spacing:0}
+.reports-analytics-redesign .reports-register-desktop th{background:#f7f9fb;border-bottom:1px solid #e7edf3}
+.reports-analytics-redesign .reports-register-desktop td{border-bottom:1px solid #edf1f5}
+.reports-analytics-redesign .reports-register-mobile{display:none}
+.reports-analytics-redesign .reports-register-note{margin:10px 2px 0;color:#7b8797;font-size:10px;line-height:1.5}
+.reports-analytics-redesign .reports-register-card{margin:9px 0;padding:12px;border-radius:11px;background:#fff}
+.reports-analytics-redesign .reports-register-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.reports-analytics-redesign .reports-register-card>strong{display:block;overflow:hidden;color:#25364a;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .reports-register-card>small{display:block;margin-top:4px;color:#8591a1;font-size:10px}
+.reports-analytics-redesign .reports-register-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:11px;padding:10px 8px;border-radius:9px;background:#f7f9fb}
+.reports-analytics-redesign .reports-register-values span{display:flex;min-width:0;flex-direction:column;gap:4px;color:#778496;font-size:9px}
+.reports-analytics-redesign .reports-register-values b{overflow:hidden;color:#26374c;font-size:11px;font-variant-numeric:tabular-nums;text-overflow:clip;white-space:nowrap}
+.reports-analytics-redesign .reports-register-card-actions{display:flex;justify-content:space-between;gap:12px;margin-top:9px;padding-top:8px;border-top:1px solid #edf1f5}
+.reports-analytics-redesign .reports-register-card-actions button{font-size:11px}
+@media(max-width:700px){
+ .reports-analytics-redesign .reports-page-header h1{font-size:23px;letter-spacing:-.55px}
+ .reports-analytics-redesign .reports-page-header p{font-size:12px}
+ .reports-analytics-redesign .reports-filter-panel{box-shadow:none!important}
+ .reports-analytics-redesign .metric-card{min-height:91px;padding:12px 11px}
+ .reports-analytics-redesign .metric-card>strong{font-size:clamp(14px,3.9vw,18px)}
+ .reports-analytics-redesign .reports-register-content{padding:0 10px 10px}
+ .reports-analytics-redesign .reports-register-desktop{display:none}
+ .reports-analytics-redesign .reports-register-mobile{display:block;padding:3px 0 0}
+ .reports-analytics-redesign .reports-register-summary{padding:14px}
+ .reports-analytics-redesign .reports-invoice-card{margin:8px 0}
+}
+@media(max-width:360px){
+ .reports-analytics-redesign .reports-register-values{gap:4px;padding:9px 6px}
+ .reports-analytics-redesign .reports-register-values b{font-size:10px}
+}
+@media print{
+ .reports-analytics-redesign .reports-register-disclosure:not([open]){display:none}
+ .reports-analytics-redesign .reports-register-summary{display:none}
+ .reports-analytics-redesign .reports-register-mobile{display:none!important}
+ .reports-analytics-redesign .reports-register-desktop{display:block!important}
+}
