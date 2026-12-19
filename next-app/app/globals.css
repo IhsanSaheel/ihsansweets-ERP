@@ -7507,3 +7507,37 @@ body:has(.page-content .hr-form) {
    flex:1;min-width:0;min-height:48px;padding:10px 8px;font-size:12px;
  }
 }
+
+
+/* Keep Reports & Analytics invoice detail tables as real tables on narrow phones.
+   Other report tables retain the existing mobile card layout. */
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown .invoice-detail-table-wrap{
+    display:block!important;width:100%!important;max-width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    border:1px solid #e4eaf1!important;border-radius:10px!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table{
+    display:table!important;width:max-content!important;min-width:680px!important;
+    max-width:none!important;table-layout:auto!important;border-collapse:collapse!important;
+    border-spacing:0!important;background:#fff!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table thead{display:table-header-group!important}
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody{display:table-row-group!important;width:auto!important}
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr{
+    display:table-row!important;width:auto!important;min-width:0!important;padding:0!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table th,
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table td{
+    display:table-cell!important;width:auto!important;min-width:0!important;max-width:none!important;
+    padding:10px 12px!important;border:0!important;border-bottom:1px solid #e4eaf1!important;
+    color:#34445a!important;font-size:12px!important;line-height:1.4!important;text-align:left!important;
+    white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;vertical-align:middle!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table th{
+    background:#f2f4f7!important;color:#172943!important;font-weight:700!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table td::before{content:none!important;display:none!important}
+}
