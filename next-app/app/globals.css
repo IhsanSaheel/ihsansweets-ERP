@@ -7575,3 +7575,47 @@ body:has(.page-content .hr-form) {
     background:#f2f4f7!important;color:#172943!important;font-weight:700!important;
   }
 }
+
+
+/* Mobile: keep the invoice drilldown and its expanded product rows inside the phone viewport. */
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown .invoice-detail-table-wrap{
+    overflow-x:auto!important;overflow-y:visible!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table th,
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table td{
+    white-space:normal!important;overflow-wrap:anywhere!important;
+    padding:7px 5px!important;font-size:10px!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"]{
+    width:100%!important;max-width:100%!important;overflow:visible!important;
+    padding:8px 6px!important;white-space:normal!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] .invoice-product-detail-table-wrap{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+    margin:8px 0!important;padding:0!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table{
+    display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th,
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td{
+    display:table-cell!important;min-width:0!important;max-width:none!important;
+    padding:9px 5px!important;font-size:10px!important;line-height:1.35!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(1),
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(1){width:40%!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(2),
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(2){width:12%!important;text-align:center!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(3),
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(3){width:24%!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(4),
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(4){width:24%!important}
+}
