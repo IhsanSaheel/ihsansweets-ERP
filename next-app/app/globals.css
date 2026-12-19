@@ -7895,3 +7895,14 @@ body:has(.page-content .hr-form) {
 .reports-analytics-redesign .reports-pagination button:disabled{opacity:.4}
 @media(max-width:700px){.reports-analytics-redesign .reports-analytics-tabs{width:100%}.reports-analytics-redesign .reports-analytics-tabs button{flex:1}.reports-analytics-redesign .reports-register-desktop{display:none}.reports-analytics-redesign .reports-register-mobile{display:block}.reports-analytics-redesign .reports-pagination{padding:12px}.reports-analytics-redesign .reports-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.reports-analytics-redesign .reports-analytics-tabs,.reports-analytics-redesign .reports-pagination{display:none!important}.reports-analytics-redesign .reports-register-mobile{display:none!important}.reports-analytics-redesign .reports-register-desktop{display:block!important}.reports-analytics-redesign .reports-register-desktop table{min-width:0!important}}
+
+
+.reports-analytics-redesign .reports-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.reports-analytics-redesign .reports-filter-heading h3{margin:0}
+.reports-analytics-redesign .reports-daily-chart{display:flex;align-items:flex-end;gap:10px;height:132px;padding:12px 10px 4px;margin-bottom:14px;border-bottom:1px solid #e8edf2;background:linear-gradient(180deg,#fff,#f8fafc);border-radius:10px 10px 0 0}
+.reports-analytics-redesign .reports-daily-chart button{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1;min-width:0;height:100%;flex-direction:column;border:0;background:transparent;padding:0;color:#64748b}
+.reports-analytics-redesign .reports-daily-chart button span{display:block;width:min(100%,34px);min-height:5px;border-radius:5px 5px 2px 2px;background:#3974d6}
+.reports-analytics-redesign .reports-daily-chart button:hover span{background:#1d4ed8}
+.reports-analytics-redesign .reports-daily-chart button small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+@media(max-width:700px){.reports-analytics-redesign .reports-daily-chart{height:108px;gap:5px;padding-inline:3px}.reports-analytics-redesign .reports-daily-chart button small{font-size:8px}}
+@media print{.reports-analytics-redesign .reports-daily-chart{break-inside:avoid}}
