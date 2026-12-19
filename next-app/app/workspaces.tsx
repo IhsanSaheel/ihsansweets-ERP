@@ -562,19 +562,11 @@ td small{display:block;font-size:7px;color:#444}
           if (!active) continue; // Retry previously failed invoices after sync fixes; keep them queued until cloud confirms success.
           const originalArgs = item.rpcArgs as Record<string, any>;
           const originalSale = (originalArgs?.p_sale || item.sale || {}) as Record<string, any>;
-          const enteredName = String(originalSale.customerName || "").trim();
-          const enteredPhone = String(originalSale.customerPhone || "").trim();
-          const phoneDigits = enteredPhone.replace(/\D/g, "");
-          const isNamedCustomer = enteredName.length >= 2 && !["walk-in customer", "walk in customer"].includes(enteredName.toLowerCase());
-          const hasValidPhone = phoneDigits.length >= 7 && phoneDigits.length <= 15;
-          // Ordinary offline invoices must not be blocked by incomplete optional customer details.
-          // Preserve a supplied name; only attach a phone when it is valid and belongs to a named customer.
-          const saleForSync = {
-            ...originalSale,
-            customerName: isNamedCustomer ? enteredName : "Walk-in Customer",
-            customerPhone: isNamedCustomer && hasValidPhone ? enteredPhone : ""
-          };
-          const syncArgs = { ...originalArgs, p_sale: saleForSync };
+          // Retry the exact sale payload that was saved on this device.
+          // The server's idempotency check compares the original sale JSON with
+          // the existing cloud record. Rewriting customer name/phone here makes
+          // a legitimate retry look like a different or unauthorised sale.
+          const syncArgs = originalArgs;
           const { data, error } = await supabase.rpc("etihad_create_sale", syncArgs);
           if (error || !data?.success) {
             const detail = error?.message || "The server could not confirm this sale.";
