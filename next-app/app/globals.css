@@ -7723,3 +7723,15 @@ body:has(.page-content .hr-form) {
     min-height:38px;margin-top:8px;
   }
 }
+
+
+/* Keep invoice references intact in the mobile Reports & Analytics drilldown. */
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table .invoice-id{
+    display:inline-block!important;
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    word-break:keep-all!important;
+    max-width:none!important;
+  }
+}
