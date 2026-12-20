@@ -8054,3 +8054,68 @@ body:has(.page-content .hr-form) {
 .reports-analytics-redesign .reports-pagination button{min-width:72px}
 @media(max-width:700px){.reports-analytics-redesign .reports-register-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px;gap:8px}.reports-analytics-redesign .reports-register-tools>span{grid-column:1/-1;padding:0}.reports-analytics-redesign .reports-pagination{align-items:flex-start;flex-direction:column}.reports-analytics-redesign .reports-pagination>div{width:100%}.reports-analytics-redesign .reports-pagination button{flex:1;min-height:38px}}
 @media print{.reports-analytics-redesign .reports-register-tools{display:none!important}}
+
+
+/* Ihsansweets unified UI foundation — shared Android + desktop polish. */
+:root{
+  --ui-brand:#172943;
+  --ui-brand-strong:#102137;
+  --ui-accent:#c6a35c;
+  --ui-accent-soft:#f7f1e5;
+  --ui-surface:#ffffff;
+  --ui-canvas:#f4f7fb;
+  --ui-border:#e4eaf1;
+  --ui-text:#25364d;
+  --ui-muted:#718096;
+  --ui-radius:14px;
+  --ui-shadow:0 5px 18px rgba(23,41,67,.055);
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{color:var(--ui-text);background:var(--ui-canvas)}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(198,163,92,.55)!important;outline-offset:2px
+}
+.app-shell{background:var(--ui-canvas)}
+.sidebar{background:linear-gradient(180deg,#172943 0%,#112238 100%);border-right:1px solid #102137}
+.nav-item{min-height:44px;border-radius:11px;transition:background .16s ease,color .16s ease,transform .16s ease}
+.nav-item:active{transform:scale(.985)}
+.nav-item.active{background:linear-gradient(90deg,rgba(232,199,125,.2),rgba(232,199,125,.075));box-shadow:inset 3px 0 #e8c77d;color:#ffe4ae}
+.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--ui-border);box-shadow:0 2px 12px rgba(22,41,67,.035);backdrop-filter:blur(12px)}
+.page-content{width:100%;min-width:0}
+.page-content :where(.panel,.data-panel,.loading-panel,.dashboard-range-toolbar,.metric-card){
+  border-color:var(--ui-border);border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)
+}
+.page-content :where(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  max-width:100%;border-color:#dce4ed;border-radius:10px
+}
+.page-content :where(input,select,textarea):focus{
+  border-color:var(--ui-accent);box-shadow:0 0 0 3px rgba(198,163,92,.13)
+}
+.page-content :where(.primary-btn,.outline-btn,.danger-btn){min-height:42px;border-radius:10px}
+.page-content :where(.panel-head h3,.data-toolbar h3){letter-spacing:-.25px}
+.page-content .table-wrap{border-radius:11px}
+.page-content table th{color:#718096;font-size:10px;letter-spacing:.55px}
+.page-content table td{vertical-align:middle}
+.page-content :where(.metric-card,.panel,.data-panel){min-width:0}
+@media(max-width:760px){
+  .topbar{min-height:58px;height:auto;padding:8px 12px;gap:8px}
+  .top-actions{gap:7px;min-width:0}
+  .top-date{display:none}
+  .page-content{padding:18px 14px 28px}
+  .welcome-row{align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .welcome-row h1{font-size:clamp(21px,5.5vw,27px);line-height:1.2}
+  .welcome-row p{line-height:1.5}
+  .page-content :where(.primary-btn,.outline-btn,.danger-btn){min-height:44px}
+  .page-content :where(input,select,textarea){min-height:42px;font-size:16px}
+  .nav-item{min-height:48px}
+  .page-content .panel{padding:14px}
+}
+@media(max-width:380px){
+  .page-content{padding-left:11px;padding-right:11px}
+  .topbar{padding-left:9px;padding-right:9px}
+  .live-pill{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
