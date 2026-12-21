@@ -897,7 +897,6 @@ td small{display:block;font-size:7px;color:#444}
     if(!sale||settlementBusy)return;
     const amount=Number(settlementAmount),balance=n(sale.balance);
     if(!Number.isFinite(amount)||amount<=0||amount>balance+0.001){setMessage("Enter an amount greater than zero and no more than the outstanding balance.");return;}
-    if(!String(sale.customerPhone||"").trim()){setMessage("This invoice has no customer phone number. Update the customer record before collecting a linked payment.");return;}
     const collectingBranch=String(branchId||sale.branchId||"");
     if(!collectingBranch){setMessage("Select the branch that is receiving this payment.");return;}
     setSettlementBusy(true);setMessage("");
@@ -945,9 +944,8 @@ td small{display:block;font-size:7px;color:#444}
     if (method === "Credit" && cashReceived > 0) { setMessage("For a credit sale, set amount received now to zero. Record any cash payment using Cash or another payment method."); return; }
     if (total > 0 && cashReceived === 0 && !window.confirm("You are recording this sale with ZERO payment received. The full amount will remain as customer due. Continue?")) { setMessage("Sale not saved. Confirm the payment amount before trying again."); return; }
     if(customerPhone.trim()&&(customerName.trim().length<2||customerName==="Walk-in Customer")){setMessage("A customer name is required with this phone number. Save the named customer before completing the bill.");return;}
-    if(!customerPhone.trim()&&customerName.trim()&&customerName!=="Walk-in Customer"){setMessage("Enter the customer's phone number as well as their name before saving a customer-linked bill.");return;}
     if(customerLookupStatus.startsWith("Searching")){setMessage("Wait for the customer phone lookup to finish before saving this bill.");return;}
-    if (method === "Credit" && (!customerName.trim() || customerName === "Walk-in Customer" || !customerPhone.trim())) { setMessage("Credit sales require a named customer and phone number so the outstanding balance can be tracked."); return; }
+    if (method === "Credit" && (!customerName.trim() || customerName === "Walk-in Customer")) { setMessage("Credit sales require a named customer so the outstanding balance can be tracked."); return; }
     if (over > 0 && resolution === "advance" && (!customerPhone.trim() || customerName === "Walk-in Customer")) { setMessage("Select a saved customer or enter a customer name and phone to keep an advance."); return; }
     if (advanceUsed > 0 && (!customerPhone.trim() || customerName === "Walk-in Customer")) { setMessage("Select a saved customer before applying an account advance."); return; }
     if (cart.some(x => String(x.product.branchId) !== String(branchId))) {
