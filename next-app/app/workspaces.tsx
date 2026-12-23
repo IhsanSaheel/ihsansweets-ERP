@@ -833,10 +833,10 @@ td small{display:block;font-size:7px;color:#444}
   async function savePOSCustomerProfile() {
     const name=customerName.trim(),phone=customerPhone.trim();
     if(name.length<2){setMessage("Enter a customer name with at least 2 characters.");return;}
-    if(normalizeCustomerPhone(phone).length<7){setMessage("Enter a valid customer phone number.");return;}
-    const existing=savedCustomers.find((c:any)=>normalizeCustomerPhone(c.phone)===normalizeCustomerPhone(phone))||savedCustomers.filter((c:any)=>String(c.name||"").trim().replace(/\\s+/g," ").toLowerCase()===name.replace(/\\s+/g," ").toLowerCase()).sort((a:any,b:any)=>String(b.updatedAt||b.createdAt||"").localeCompare(String(a.updatedAt||a.createdAt||"")))[0];
+    if(phone&&normalizeCustomerPhone(phone).length<7){setMessage("Enter a valid customer phone number, or leave it blank.");return;}
+    const existing=(phone?savedCustomers.find((c:any)=>normalizeCustomerPhone(c.phone)===normalizeCustomerPhone(phone)):null)||savedCustomers.filter((c:any)=>String(c.name||"").trim().replace(/\\s+/g," ").toLowerCase()===name.replace(/\\s+/g," ").toLowerCase()).sort((a:any,b:any)=>String(b.updatedAt||b.createdAt||"").localeCompare(String(a.updatedAt||a.createdAt||"")))[0];
     const id=String(existing?.id||makeId()),now=new Date().toISOString();
-    const data={...(existing||{}),id,name,phone,email:String(existing?.email||""),address:String(existing?.address||""),active:existing?.active!==false,createdAt:existing?.createdAt||now,updatedAt:now};
+    const data={...(existing||{}),id,name,phone:phone||String(existing?.phone||""),email:String(existing?.email||""),address:String(existing?.address||""),active:existing?.active!==false,createdAt:existing?.createdAt||now,updatedAt:now};
     const {error}=await supabase.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customers",record_id:id,branch_ids:[],data,updated_by:userId},{onConflict:"org_id,collection,record_id"});
     if(error){setMessage("Customer was not saved: "+error.message);return;}
     setCustomerName(name);setCustomerPhone(phone);setCustomerSearch("");setUseAdvance(true);setCustomerModalOpen(false);setMessage("Customer profile saved and selected for this bill.");onSaved();
@@ -845,10 +845,10 @@ td small{display:block;font-size:7px;color:#444}
   async function saveMobileCustomer() {
     const draft=mobileCustomerDraft||{},name=String(draft.name||"").trim(),localPhone=String(draft.phone||"").trim();
     if(name.length<2){setMessage("Enter a customer name with at least 2 characters.");return;}
-    if(localPhone.replace(/\D/g,"").length<7){setMessage("Enter a valid customer telephone number.");return;}
+    if(localPhone&&localPhone.replace(/\D/g,"").length<7){setMessage("Enter a valid customer telephone number, or leave it blank.");return;}
     const prefixDigits=String(mobileCustomerPrefix||"+92").replace(/\D/g,"");let phoneDigits=localPhone.replace(/\D/g,"");
     if(prefixDigits==="92"&&phoneDigits.startsWith("0"))phoneDigits=phoneDigits.slice(1);
-    const phone="+"+prefixDigits+phoneDigits,id=String(mobileSelectedCustomer?.id||makeId()),now=new Date().toISOString();
+    const phone=phoneDigits?"+"+prefixDigits+phoneDigits:"",id=String(mobileSelectedCustomer?.id||makeId()),now=new Date().toISOString();
     const data={...(mobileSelectedCustomer||{}),...draft,id,name,phone,email:String(draft.email||"").trim(),idNumber:String(draft.idNumber||"").trim(),taxId:String(draft.taxId||"").trim(),observation:String(draft.observation||"").trim(),address:String(draft.address||"").trim(),active:mobileSelectedCustomer?.active!==false,createdAt:mobileSelectedCustomer?.createdAt||now,updatedAt:now};
     setMobileCustomerSaveBusy(true);
     const {error}=await supabase.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customers",record_id:id,branch_ids:[],data,updated_by:userId},{onConflict:"org_id,collection,record_id"});
@@ -1138,7 +1138,7 @@ td small{display:block;font-size:7px;color:#444}
             {customerPhone.trim()&&loyaltyConfig.enabled!==false&&<div className="purchase-totals"><span>Loyalty balance <b>{customerLoyaltyPoints.toLocaleString()} points</b></span><span>Points earned on this sale <b>{loyaltyPointsEarned.toLocaleString()}</b></span></div>}
             {customerPhone.trim()&&customerLoyaltyPoints>0&&loyaltyConfig.enabled!==false&&<label>Redeem loyalty points (max {Math.min(customerLoyaltyPoints,Math.floor(baseTotal*redeemRatePoints/Math.max(0.01,redeemRateValue))).toLocaleString()})<input type="number" min="0" step="1" max={customerLoyaltyPoints} value={loyaltyRedeemPoints} onChange={e=>setLoyaltyRedeemPoints(e.target.value)}/><small>Discount: {cash(loyaltyDiscount)} · {redeemRatePoints.toLocaleString()} points = {cash(redeemRateValue)}</small></label>}
           </div>
-          <div className="pos-customer-modal-actions"><button type="button" className="outline-btn" onClick={()=>{setCustomerName("Walk-in Customer");setCustomerPhone("");setCustomerSearch("");setUseAdvance(false);setLoyaltyRedeemPoints("0");setCustomerModalOpen(false);}}>Use Walk-in Customer</button><button type="button" className="outline-btn" disabled={!!editingSale||customerName.trim().length<2||normalizeCustomerPhone(customerPhone).length<7} onClick={savePOSCustomerProfile}>Save customer</button><button type="button" className="primary-btn" onClick={()=>{setCustomerSearch("");setCustomerModalOpen(false);}}>Use selected customer</button></div>
+          <div className="pos-customer-modal-actions"><button type="button" className="outline-btn" onClick={()=>{setCustomerName("Walk-in Customer");setCustomerPhone("");setCustomerSearch("");setUseAdvance(false);setLoyaltyRedeemPoints("0");setCustomerModalOpen(false);}}>Use Walk-in Customer</button><button type="button" className="outline-btn" disabled={!!editingSale||customerName.trim().length<2||(customerPhone.trim()!==""&&normalizeCustomerPhone(customerPhone).length<7)} onClick={savePOSCustomerProfile}>Save customer</button><button type="button" className="primary-btn" onClick={()=>{setCustomerSearch("");setCustomerModalOpen(false);}}>Use selected customer</button></div>
         </section>
       </div>}
  
