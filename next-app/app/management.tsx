@@ -151,10 +151,12 @@ export function PeopleWorkspace({orgId,userId,role,rows,onRefresh}:Props){
    const employeeId=String(p.user_id||p.employee_code||"");if(!employeeId){w.close();setNotice("This employee has no permanent ID.");return;}
    const qr=await QRCode.toDataURL("EMPLOYEE:"+String(p.employee_code||employeeId)+"|"+employeeId,{width:320,margin:1,errorCorrectionLevel:"H"});
    const savedLogoUrl=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||"").trim();
-   const businessLogoUrl=savedLogoUrl||(orgName.trim().toLowerCase()==="ihsan sweets & supplies"?"/ihsan-sweets-logo.png?v=20261204-png-brand":"");
-   const logo=businessLogoUrl.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]||ch));
    const safe=(v:any)=>String(v??"—").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-   const businessName=safe(orgName);
+   const brandSettings=rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data||{};
+   const tenantName=String(brandSettings.businessName||brandSettings.companyName||brandSettings.name||"Business").trim();
+   const businessLogoUrl=savedLogoUrl||(tenantName.toLowerCase()==="ihsan sweets & supplies"?"/ihsan-sweets-logo.png?v=20261204-png-brand":"");
+   const logo=businessLogoUrl.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]||ch));
+   const businessName=safe(tenantName);
    const name=safe(p.full_name||"Employee"),code=safe(p.employee_code||"—"),phone=safe(p.phone||"—"),email=safe(p.email||"—"),designation=safe(p.designation||"Staff");
    const branchNames=(Array.isArray(membership?.branch_ids)?membership.branch_ids:[]).map((id:any)=>branches.find((b:any)=>String(b.id)===String(id))?.name).filter(Boolean);
    const branch=safe(branchNames.length?branchNames.join(", "):"Not assigned");
