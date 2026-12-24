@@ -140,7 +140,7 @@ export default function Home() {
       const requestedBusiness = String(currentUser?.user_metadata?.business_name || "").trim();
       if(requestedBusiness) {
         const {data:newOrgId,error:createOrgError}=await supabase.rpc("etihad_create_organization",{p_name:requestedBusiness});
-        if(!createOrgError && newOrgId) { await loadBusiness(userId); return; }
+        if(!createOrgError && newOrgId) { window.location.reload(); return; }
         setError(createOrgError?.message || "We could not finish setting up your business. Please contact support.");
       } else {
         setError("This account is not linked to a business yet. Register your business or ask your business owner for an invitation.");
