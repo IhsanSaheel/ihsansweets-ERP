@@ -99,6 +99,13 @@ create policy "Platform admins can manage subscriptions"
   using (exists (select 1 from public.etihad_platform_admins a where a.user_id = (select auth.uid())))
   with check (exists (select 1 from public.etihad_platform_admins a where a.user_id = (select auth.uid())));
 
+-- Public starter plan gives newly approved businesses a 14-day trial.
+insert into public.etihad_subscription_plans
+  (code, name, description, billing_interval, price, currency, trial_days, is_public, is_active)
+values
+  ('starter-trial', 'Starter Trial', '14-day trial for newly approved businesses.', 'monthly', 0, 'PKR', 14, true, true)
+on conflict (code) do nothing;
+
 -- Private grandfathered plan keeps the original Ihsan workspace active.
 insert into public.etihad_subscription_plans
   (code, name, description, billing_interval, price, currency, trial_days, is_public, is_active)
