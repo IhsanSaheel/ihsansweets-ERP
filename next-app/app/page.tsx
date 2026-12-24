@@ -85,7 +85,7 @@ export default function Home() {
 
   useEffect(()=>{const timer=window.setInterval(()=>setClockTime(new Date()),1000);return ()=>window.clearInterval(timer);},[]);
 
-  const loadBusiness = useCallback(async (userId:string, forceOffline=false) => {
+  const loadBusiness = useCallback(async (userId:string, forceOffline=false, requestedBusinessName="") => {
     setLoading(true); setError("");
     const restoreOfflineSnapshot = async (offlineFallback=true) => {
       try {
@@ -136,8 +136,7 @@ export default function Home() {
     }
     if(!memberships?.length) {
       // Provision a new tenant only after a verified user signs in.
-      const {data:{user:currentUser}} = await supabase.auth.getUser();
-      const requestedBusiness = String(currentUser?.user_metadata?.business_name || "").trim();
+      const requestedBusiness = String(requestedBusinessName || "").trim();
       if(requestedBusiness) {
         const {data:newOrgId,error:createOrgError}=await supabase.rpc("etihad_create_organization",{p_name:requestedBusiness});
         if(!createOrgError && newOrgId) { window.location.reload(); return; }
@@ -316,7 +315,7 @@ export default function Home() {
           localStorage.setItem(OFFLINE_LAST_USER_KEY,next.user.id);
           localStorage.setItem(OFFLINE_LAST_EMAIL_KEY,next.user.email || "");
           setOfflineUserId("");
-          void loadBusiness(next.user.id);
+          void loadBusiness(next.user.id,false,String(next.user.user_metadata?.business_name||""));
         } else {
           // Supabase may have no restorable session offline (or the browser may
           // report itself online while the auth service is unreachable). Only
