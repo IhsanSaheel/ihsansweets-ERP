@@ -608,6 +608,7 @@ export function BranchWorkspace({orgId,userId,role,rows,onSaved}:Props){
   let timeoutId:number|undefined;
   setBusy(true);
   setMessage("Saving branch and confirming the cloud record…");
+  timeoutId=window.setTimeout(()=>controller.abort(),20000);
   try{
    let result:any;
    if(editingBranchId){
