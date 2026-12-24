@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
 
-type PublicCardProfile = { profile_name: string; profile_phone: string; profile_id: string };
+type PublicCardProfile = { profile_name: string; profile_id: string };
 
 export default function ScannedProfilePage() {
   const params = useParams<{ type: string; id: string }>();
@@ -63,10 +63,7 @@ export default function ScannedProfilePage() {
             <div style={{fontSize:11,letterSpacing:1.3,color:"#9a783e",fontWeight:700}}>{label}</div>
             <div style={{fontSize:13,color:"#697586",marginTop:5,overflowWrap:"anywhere"}}>{profile.profile_id}</div>
             <h2 style={{fontSize:24,margin:"18px 0 20px",overflowWrap:"anywhere"}}>{profile.profile_name || (isCustomer ? "Customer" : "Supplier")}</h2>
-            <div style={{display:"grid",gap:14}}>
-              <div><div style={{fontSize:11,color:"#8b744b",fontWeight:700}}>PHONE NUMBER</div><div style={{marginTop:4,fontSize:18,fontWeight:600}}>{profile.profile_phone || "—"}</div></div>
-            </div>
-            <div style={{marginTop:24,paddingTop:14,borderTop:"1px solid #eceff3",fontSize:12,color:"#697586"}}>Only the name, ID and phone number printed on this card are shown. No sign-in is required.</div>
+            <div style={{marginTop:24,paddingTop:14,borderTop:"1px solid #eceff3",fontSize:12,color:"#697586"}}>For privacy, this public QR page displays only the name and ID. Contact details are not shared.</div>
           </>}
         </div>
       </section>

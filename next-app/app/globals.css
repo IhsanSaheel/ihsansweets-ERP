@@ -61,7 +61,7 @@
 .customer-advance{color:#21845d!important;font-weight:800!important}
 .statement-actions{display:flex;gap:8px;align-items:center}
 .statement-actions .primary-btn{margin:0}
-.statement-filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.statement-filters{display:flex;align-items: flex-end;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
 .statement-filters label{display:flex;flex-direction:column;gap:6px;min-width:150px;font-size:9px;font-weight:700;color:#68768a}
 .statement-filters input,.statement-filters select{border:1px solid #dfe4eb;border-radius:7px;background:#fff;padding:9px 10px;font-size:10px;color:#2d3c53}
 .statement-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0;padding:12px;background:#f7f8fa;border:1px solid #edf0f3;border-radius:9px}
@@ -778,7 +778,7 @@ html,body,.app-shell,.main-area,.page-content{color:#29271f!important}
 .supplier-return-empty p{font-size:11px;color:#6a655b;margin:5px 0 0;line-height:1.5}
 .supplier-return-history{margin-top:16px;min-width:0}
 .supplier-return-history-count{white-space:nowrap;background:#f8f2e8;color:#8c7959;border-radius:20px;padding:8px 11px;font-size:10px;font-weight:700}
-.supplier-return-history-filters{align-items:end;margin-top:16px}
+.supplier-return-history-filters{align-items: flex-end;margin-top:16px}
 .supplier-return-history-filters .outline-btn{min-height:42px;justify-content:center}
 .supplier-return-history-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
 .supplier-return-history-totals>div{padding:11px 13px;background:#f7f6f2;border:1px solid #e5e0d5;border-radius:9px;min-width:0}
@@ -1182,7 +1182,7 @@ table td,table th{border-color:#eee9df}
 
 
 /* Product catalogue: compact, responsive filtering controls */
-.catalogue-toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:16px 0 18px;padding:14px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:var(--surface,#fff)}
+.catalogue-toolbar{display:flex;align-items: flex-end;gap:12px;flex-wrap:wrap;margin:16px 0 18px;padding:14px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:var(--surface,#fff)}
 .catalogue-toolbar>label{display:flex;flex-direction:column;gap:6px;min-width:150px;color:var(--muted,#64748b);font-size:12px;font-weight:650}
 .catalogue-toolbar .product-search{flex:1;min-width:min(100%,260px)}
 .catalogue-toolbar input,.catalogue-toolbar select{min-height:42px;width:100%;border:1px solid var(--line,#dbe1e8);border-radius:9px;padding:9px 11px;background:var(--surface,#fff);color:var(--text,#172033);font:inherit}
@@ -7505,5 +7505,1010 @@ body:has(.page-content .hr-form) {
  }
  .page-content .pos-workspace .pos-wizard-actions button{
    flex:1;min-width:0;min-height:48px;padding:10px 8px;font-size:12px;
+ }
+}
+
+
+/* Keep Reports & Analytics invoice detail tables as real tables on narrow phones.
+   Other report tables retain the existing mobile card layout. */
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown .invoice-detail-table-wrap{
+    display:block!important;width:100%!important;max-width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    border:1px solid #e4eaf1!important;border-radius:10px!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table{
+    display:table!important;width:max-content!important;min-width:680px!important;
+    max-width:none!important;table-layout:auto!important;border-collapse:collapse!important;
+    border-spacing:0!important;background:#fff!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table thead{display:table-header-group!important}
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody{display:table-row-group!important;width:auto!important}
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr{
+    display:table-row!important;width:auto!important;min-width:0!important;padding:0!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table th,
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table td{
+    display:table-cell!important;width:auto!important;min-width:0!important;max-width:none!important;
+    padding:10px 12px!important;border:0!important;border-bottom:1px solid #e4eaf1!important;
+    color:#34445a!important;font-size:12px!important;line-height:1.4!important;text-align:left!important;
+    white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;vertical-align:middle!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table th{
+    background:#f2f4f7!important;color:#172943!important;font-weight:700!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table td::before{content:none!important;display:none!important}
+}
+
+ 
+/* Expanded invoice product lines: override the generic mobile table-card rules.
+   This applies only to the nested product table opened with the invoice + button. */
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] .invoice-product-detail-table-wrap{
+    display:block!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+    padding:0!important;margin:10px 0!important;background:#fff!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table{
+    display:table!important;width:max-content!important;min-width:520px!important;
+    max-width:none!important;table-layout:auto!important;border-collapse:collapse!important;
+    border-spacing:0!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table thead{display:table-header-group!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table tbody{display:table-row-group!important;width:auto!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table tbody tr{
+    display:table-row!important;width:auto!important;min-width:0!important;padding:0!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th,
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td{
+    display:table-cell!important;width:auto!important;min-width:0!important;max-width:none!important;
+    padding:11px 13px!important;border:0!important;border-bottom:1px solid #e4eaf1!important;
+    color:#34445a!important;font-size:12px!important;line-height:1.4!important;text-align:left!important;
+    white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;vertical-align:middle!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td::before{content:none!important;display:none!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th{
+    background:#f2f4f7!important;color:#172943!important;font-weight:700!important;
+  }
+}
+
+
+/* Mobile: keep the invoice drilldown and its expanded product rows inside the phone viewport. */
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown .invoice-detail-table-wrap{
+    overflow-x:auto!important;overflow-y:visible!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table th,
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table td{
+    white-space:normal!important;overflow-wrap:anywhere!important;
+    padding:7px 5px!important;font-size:10px!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"]{
+    width:100%!important;max-width:100%!important;overflow:visible!important;
+    padding:8px 6px!important;white-space:normal!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] .invoice-product-detail-table-wrap{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+    margin:8px 0!important;padding:0!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table{
+    display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th,
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td{
+    display:table-cell!important;min-width:0!important;max-width:none!important;
+    padding:9px 5px!important;font-size:10px!important;line-height:1.35!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(1),
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(1){width:40%!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(2),
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(2){width:12%!important;text-align:center!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(3),
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(3){width:24%!important}
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table th:nth-child(4),
+  .page-content .reports-workspace #report-drilldown td[colspan="6"] table.invoice-product-detail-table td:nth-child(4){width:24%!important}
+}
+
+
+/* Premium finish for Reports & Analytics invoice drilldown (scoped; no data or logic changes). */
+.page-content .reports-workspace #report-drilldown{
+  border:1px solid #e4e8ee;border-radius:16px;
+  box-shadow:0 8px 24px rgba(25,40,60,.055);overflow:hidden;
+}
+.page-content .reports-workspace #report-drilldown>.panel-head{
+  padding:2px 2px 15px;border-bottom:1px solid #edf0f4;align-items:center;
+}
+.page-content .reports-workspace #report-drilldown>.panel-head h3{
+  color:#1c2d43;font-size:15px;letter-spacing:-.2px;
+}
+.page-content .reports-workspace #report-drilldown>.panel-head p{
+  color:#7c8797;font-size:11px;line-height:1.5;
+}
+.page-content .reports-workspace #report-drilldown .invoice-detail-table-wrap{
+  border:1px solid #e7ebf0;border-radius:12px;background:#fff;
+  box-shadow:0 2px 8px rgba(25,40,60,.025);
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table thead th{
+  background:#f6f7f9!important;color:#667386!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.75px!important;
+  border-bottom:1px solid #e6eaf0!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr{
+  transition:background .15s ease;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr:hover{
+  background:#fbfaf7!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr td{
+  color:#405067!important;font-size:11px!important;
+  border-bottom:1px solid #eef1f4!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-detail-table .text-action{
+  color:#87632e;font-size:11px;font-weight:800;
+  padding:7px 9px;border:1px solid #eee6d8;border-radius:8px;
+  background:#fbf8f2;white-space:nowrap;
+}
+.page-content .reports-workspace #report-drilldown td[colspan="6"]{
+  background:#fafbfc!important;border-bottom:1px solid #e9edf2!important;
+}
+.page-content .reports-workspace #report-drilldown .invoice-product-detail-table-wrap{
+  border:1px solid #e5e9ef;border-radius:11px;background:#fff;
+  box-shadow:0 3px 10px rgba(25,40,60,.035);
+}
+.page-content .reports-workspace #report-drilldown table.invoice-product-detail-table{
+  border-collapse:separate!important;border-spacing:0!important;
+  border-radius:11px;overflow:hidden;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-product-detail-table thead th{
+  background:#f4f6f8!important;color:#657286!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.65px!important;
+  border-bottom:1px solid #e8ecf1!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-product-detail-table tbody td{
+  color:#34445a!important;font-size:11px!important;
+  border-bottom:1px solid #eff2f5!important;
+}
+.page-content .reports-workspace #report-drilldown table.invoice-product-detail-table tbody tr:last-child td{
+  border-bottom:0!important;
+}
+.page-content .reports-workspace #report-drilldown> .panel-head .outline-btn{
+  min-height:38px;border-radius:9px;font-weight:700;
+}
+.page-content .reports-workspace #report-drilldown button.text-action:last-child{
+  margin-top:8px;padding:9px 12px;border-radius:8px;
+  background:#f8f3e9;color:#84612e;font-size:11px;font-weight:800;
+}
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown{
+    padding:14px 12px;border-radius:14px;
+  }
+  .page-content .reports-workspace #report-drilldown>.panel-head{
+    gap:9px;padding-bottom:12px;
+  }
+  .page-content .reports-workspace #report-drilldown>.panel-head h3{font-size:14px}
+  .page-content .reports-workspace #report-drilldown>.panel-head p{font-size:10px}
+  .page-content .reports-workspace #report-drilldown .invoice-detail-table-wrap{
+    margin-top:12px;border-radius:10px;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table th{
+    font-size:8px!important;letter-spacing:.35px!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table td{
+    font-size:10px!important;
+  }
+  .page-content .reports-workspace #report-drilldown td[colspan="6"]{
+    padding:10px 7px!important;background:#f8f9fb!important;
+  }
+  .page-content .reports-workspace #report-drilldown .invoice-product-detail-table-wrap{
+    border-radius:9px;margin:7px 0!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-product-detail-table th{
+    font-size:8px!important;letter-spacing:.25px!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-product-detail-table td{
+    font-size:10px!important;
+  }
+  .page-content .reports-workspace #report-drilldown button.text-action:last-child{
+    min-height:38px;margin-top:8px;
+  }
+}
+
+
+/* Keep invoice references intact in the mobile Reports & Analytics drilldown. */
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table .invoice-id{
+    display:inline-block!important;
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    word-break:keep-all!important;
+    max-width:none!important;
+  }
+}
+
+
+/* The invoice reference is rendered inside a text-action button, not .invoice-id. Keep the whole control on one line on mobile. */
+@media(max-width:760px){
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr > td:first-child{
+    white-space:nowrap!important;
+    min-width:max-content!important;
+  }
+  .page-content .reports-workspace #report-drilldown table.invoice-detail-table tbody tr > td:first-child > button.text-action{
+    display:inline-flex!important;
+    align-items:center!important;
+    flex-wrap:nowrap!important;
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    width:max-content!important;
+    max-width:none!important;
+  }
+}
+
+
+/* Reports & Analytics responsive layout refresh. Presentation only; report calculations and records are unchanged. */
+.reports-analytics-redesign{min-width:0;max-width:100%;overflow-x:clip;color:#182536}
+.reports-analytics-redesign *{min-width:0}
+.reports-analytics-redesign .reports-page-header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 20px}
+.reports-analytics-redesign .reports-heading-copy{min-width:0}
+.reports-analytics-redesign .reports-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:9px;color:#718096;font-size:11px}
+.reports-analytics-redesign .reports-breadcrumb strong{color:#334155;font-weight:700}
+.reports-analytics-redesign .reports-page-header h1{margin:0;color:#17243a;font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.7px}
+.reports-analytics-redesign .reports-page-header p{margin:6px 0 0;color:#718096;font-size:13px;line-height:1.5}
+.reports-analytics-redesign .reports-header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+.reports-analytics-redesign .reports-branch-pill{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:1px solid #dce3eb;border-radius:999px;background:#fff;color:#64748b;font-size:11px;font-weight:700}
+.reports-analytics-redesign .reports-branch-pill select{max-width:170px;border:0;background:transparent;color:#24364b;font-size:12px;font-weight:700;outline-offset:3px}
+.reports-analytics-redesign .reports-header-actions button{min-height:40px;border-radius:9px}
+.reports-analytics-redesign .reports-filter-panel{padding:17px 18px;border:1px solid #e1e7ef;border-radius:14px;box-shadow:0 2px 8px rgba(20,36,55,.025)}
+.reports-analytics-redesign .reports-filter-panel h3{margin:0 0 13px;font-size:14px;color:#26364a}
+.reports-analytics-redesign .reports-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.reports-analytics-redesign .reports-filter-grid label{display:flex;flex-direction:column;gap:6px;min-width:0;color:#526176;font-size:12px;font-weight:650}
+.reports-analytics-redesign .reports-filter-grid input,.reports-analytics-redesign .reports-filter-grid select{width:100%;min-width:0;min-height:43px;border:1px solid #d8e0e9;border-radius:9px;background:#fff;padding:0 11px;color:#25364b;font-size:13px}
+.reports-analytics-redesign .reports-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.reports-analytics-redesign .metric-card{min-width:0;padding:16px;border:1px solid #e1e7ef;border-radius:13px;background:#fff;box-shadow:0 2px 8px rgba(20,36,55,.025)}
+.reports-analytics-redesign .metric-card>span{display:block;overflow:hidden;color:#64748b;font-size:12px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .metric-card>strong{display:block;margin-top:9px;overflow:hidden;color:#17243a;font-size:clamp(17px,1.7vw,23px);font-weight:750;line-height:1.2;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap;text-overflow:clip}
+.reports-analytics-redesign .metric-card>small{display:block;margin-top:7px;overflow:hidden;color:#8793a3;font-size:10px;line-height:1.45;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .metric-card:nth-child(6)>strong{color:#a16207}
+.reports-analytics-redesign .panel.data-panel,.reports-analytics-redesign .reports-financial-grid>.panel{min-width:0;border:1px solid #e1e7ef;border-radius:14px;box-shadow:0 2px 9px rgba(20,36,55,.025)}
+.reports-analytics-redesign .panel-head{gap:12px;flex-wrap:wrap}
+.reports-analytics-redesign .panel-head h3,.reports-analytics-redesign .reports-financial-grid h3{color:#1f3045;font-size:15px}
+.reports-analytics-redesign .table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.reports-analytics-redesign .table-wrap table{width:100%;min-width:680px;border-collapse:separate;border-spacing:0;table-layout:auto}
+.reports-analytics-redesign .table-wrap th{background:#f7f9fb;color:#64748b;font-size:10px;letter-spacing:.45px;white-space:nowrap}
+.reports-analytics-redesign .table-wrap td{color:#34445a;font-size:12px;vertical-align:middle}
+.reports-analytics-redesign .reports-money-cell,.reports-analytics-redesign .invoice-detail-table td:nth-child(n+4){white-space:nowrap;font-variant-numeric:tabular-nums}
+.reports-analytics-redesign .reports-desktop-daily table{min-width:590px;table-layout:fixed}
+.reports-analytics-redesign .reports-desktop-daily th:first-child{width:34%}
+.reports-analytics-redesign .reports-desktop-daily th:nth-child(2){width:14%}
+.reports-analytics-redesign .reports-desktop-daily th:nth-child(n+3){width:26%}
+.reports-analytics-redesign .reports-mobile-daily{display:none}
+.reports-analytics-redesign .reports-invoice-panel{overflow:hidden;padding:0}
+.reports-analytics-redesign .reports-invoice-panel>.panel-head{padding:18px 19px;border-bottom:1px solid #e8edf2}
+.reports-analytics-redesign .reports-invoice-desktop{display:block;padding:14px 16px 16px}
+.reports-analytics-redesign .reports-invoice-desktop .invoice-detail-table-wrap{border:1px solid #e5eaf0;border-radius:10px}
+.reports-analytics-redesign .reports-invoice-desktop table.invoice-detail-table{min-width:1050px;table-layout:fixed}
+.reports-analytics-redesign .invoice-detail-table th:nth-child(1){width:18%}
+.reports-analytics-redesign .invoice-detail-table th:nth-child(2){width:18%}
+.reports-analytics-redesign .invoice-detail-table th:nth-child(3){width:17%}
+.reports-analytics-redesign .invoice-detail-table th:nth-child(4),.reports-analytics-redesign .invoice-detail-table th:nth-child(5),.reports-analytics-redesign .invoice-detail-table th:nth-child(6){width:12%}
+.reports-analytics-redesign .invoice-detail-table th:nth-child(7){width:11%}
+.reports-analytics-redesign .invoice-detail-table td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .reports-invoice-id{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .reports-cell-truncate{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .reports-date-cell{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .reports-print-link{white-space:nowrap}
+.reports-analytics-redesign .reports-invoice-mobile{display:none}
+.reports-analytics-redesign .reports-financial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.reports-analytics-redesign .reports-financial-lines>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1f5}
+.reports-analytics-redesign .reports-financial-lines>div:last-child{border-bottom:0}
+.reports-analytics-redesign .reports-financial-lines>div>span{min-width:0;overflow:hidden;color:#64748b;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .reports-financial-lines>div>b{flex-shrink:0;max-width:58%;overflow:hidden;color:#24364b;font-size:12px;text-align:right;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.reports-analytics-redesign .reports-financial-lines .report-final{margin-top:2px;padding-top:14px;border-top:1px solid #dfe6ee}
+.reports-analytics-redesign .reports-financial-lines .report-final b{color:#1d4ed8}
+@media(max-width:900px){.reports-analytics-redesign .reports-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reports-analytics-redesign .reports-page-header{align-items:flex-start;flex-direction:column}.reports-analytics-redesign .reports-header-actions{justify-content:flex-start}}
+@media(max-width:700px){
+ .reports-analytics-redesign .reports-page-header{gap:13px;margin-bottom:15px}
+ .reports-analytics-redesign .reports-breadcrumb{font-size:10px;gap:5px}
+ .reports-analytics-redesign .reports-header-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .reports-analytics-redesign .reports-branch-pill{grid-column:1/-1;justify-content:space-between;width:100%;border-radius:10px;min-height:42px}
+ .reports-analytics-redesign .reports-branch-pill select{flex:1;text-align:right;max-width:none}
+ .reports-analytics-redesign .reports-header-actions button{width:100%;padding:8px 9px;font-size:12px}
+ .reports-analytics-redesign .reports-filter-panel{padding:14px;border-radius:12px}
+ .reports-analytics-redesign .reports-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .reports-analytics-redesign .reports-filter-grid label:last-child{grid-column:1/-1}
+ .reports-analytics-redesign .reports-filter-grid input,.reports-analytics-redesign .reports-filter-grid select{min-height:42px;font-size:12px}
+ .reports-analytics-redesign .reports-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0 16px}
+ .reports-analytics-redesign .metric-card{padding:12px;border-radius:11px}
+ .reports-analytics-redesign .metric-card>span{font-size:10px}
+ .reports-analytics-redesign .metric-card>strong{font-size:clamp(15px,4.1vw,19px);letter-spacing:-.5px}
+ .reports-analytics-redesign .metric-card>small{font-size:9px}
+ .reports-analytics-redesign .reports-desktop-daily{display:none}
+ .reports-analytics-redesign .reports-mobile-daily{display:block;padding:8px 12px 12px}
+ .reports-analytics-redesign .reports-daily-card{margin:7px 0;border:1px solid #e4eaf1;border-radius:11px;background:#fff;overflow:hidden}
+ .reports-analytics-redesign .reports-daily-card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding:11px 12px;list-style:none;cursor:pointer}
+ .reports-analytics-redesign .reports-daily-card summary::-webkit-details-marker{display:none}
+ .reports-analytics-redesign .reports-daily-card summary strong{display:block;color:#26364a;font-size:12px}
+ .reports-analytics-redesign .reports-daily-card summary small{display:block;margin-top:4px;color:#8290a1;font-size:10px}
+ .reports-analytics-redesign .reports-daily-summary-money{flex-shrink:0;color:#1d4ed8;font-size:12px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .reports-analytics-redesign .reports-daily-card-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;border-top:1px solid #edf1f5;background:#f8fafc}
+ .reports-analytics-redesign .reports-daily-card-details>div span{display:block;color:#718096;font-size:10px}
+ .reports-analytics-redesign .reports-daily-card-details>div b{display:block;margin-top:4px;color:#26364a;font-size:12px;font-variant-numeric:tabular-nums}
+ .reports-analytics-redesign .reports-daily-card-details button{grid-column:1/-1;justify-self:start}
+ .reports-analytics-redesign .reports-invoice-desktop{display:none}
+ .reports-analytics-redesign .reports-invoice-mobile{display:block;padding:5px 11px 12px}
+ .reports-analytics-redesign .reports-invoice-card{margin:9px 0;padding:13px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;box-shadow:0 2px 6px rgba(20,36,55,.025)}
+ .reports-analytics-redesign .reports-invoice-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+ .reports-analytics-redesign .reports-invoice-identity{display:flex;min-width:0;flex:1;flex-direction:column;align-items:flex-start;gap:6px}
+ .reports-analytics-redesign .reports-invoice-badge{display:inline-block;max-width:100%;overflow:hidden;padding:5px 7px;border:1px solid #dbeafe;border-radius:6px;background:#eff6ff;color:#1d4ed8;font-size:10px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+ .reports-analytics-redesign .reports-invoice-customer{max-width:100%;overflow:hidden;color:#26364a;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+ .reports-analytics-redesign .reports-invoice-date{color:#8290a1;font-size:10px;line-height:1.4}
+ .reports-analytics-redesign .reports-invoice-controls{display:flex;flex-shrink:0;flex-direction:column;align-items:flex-end;gap:7px}
+ .reports-analytics-redesign .reports-invoice-controls .outline-btn{min-height:32px;padding:5px 9px;border-radius:8px;font-size:10px}
+ .reports-analytics-redesign .reports-invoice-status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:750;white-space:nowrap}
+ .reports-analytics-redesign .reports-invoice-status.paid{background:#ecfdf5;color:#047857}
+ .reports-analytics-redesign .reports-invoice-status.partial{background:#fffbeb;color:#a16207}
+ .reports-analytics-redesign .reports-invoice-status.unpaid{background:#fff1f2;color:#be123c}
+ .reports-analytics-redesign .reports-invoice-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;padding:10px 8px;border-radius:9px;background:#f8fafc}
+ .reports-analytics-redesign .reports-invoice-amounts>div{min-width:0}
+ .reports-analytics-redesign .reports-invoice-amounts span{display:block;color:#718096;font-size:10px}
+ .reports-analytics-redesign .reports-invoice-amounts b{display:block;margin-top:5px;overflow:hidden;color:#26364a;font-size:clamp(10px,2.9vw,12px);font-variant-numeric:tabular-nums;text-overflow:clip;white-space:nowrap}
+ .reports-analytics-redesign .reports-invoice-card-actions{margin-top:10px}
+ .reports-analytics-redesign .reports-invoice-card-actions button{width:100%;min-height:38px;border-radius:8px;font-size:11px}
+ .reports-analytics-redesign .reports-invoice-items{margin-top:12px;padding-top:10px;border-top:1px solid #e8edf2}
+ .reports-analytics-redesign .reports-invoice-items h4{margin:0 0 8px;color:#526176;font-size:11px}
+ .reports-analytics-redesign .reports-invoice-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:10px}
+ .reports-analytics-redesign .reports-invoice-item>span:first-child{overflow:hidden;color:#526176;text-overflow:ellipsis;white-space:nowrap}
+ .reports-analytics-redesign .reports-invoice-item>span:nth-child(2){color:#718096;white-space:nowrap}
+ .reports-analytics-redesign .reports-invoice-item>b{grid-column:2;color:#26364a;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .reports-analytics-redesign .reports-financial-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .reports-analytics-redesign .reports-financial-lines>div{gap:8px;padding:10px 0}
+ .reports-analytics-redesign .reports-financial-lines>div>span{font-size:11px}
+ .reports-analytics-redesign .reports-financial-lines>div>b{font-size:11px}
+}
+@media(max-width:360px){.reports-analytics-redesign .reports-kpi-grid{grid-template-columns:minmax(0,1fr)}.reports-analytics-redesign .reports-filter-grid{grid-template-columns:minmax(0,1fr)}.reports-analytics-redesign .reports-filter-grid label:last-child{grid-column:auto}.reports-analytics-redesign .reports-invoice-amounts b{font-size:10px}}
+@media print{.reports-analytics-redesign .reports-header-actions,.reports-analytics-redesign .reports-filter-panel,.reports-analytics-redesign .reports-daily-card-details button,.reports-analytics-redesign .reports-invoice-card-actions{display:none!important}.reports-analytics-redesign .reports-invoice-mobile{display:block!important}.reports-analytics-redesign .reports-invoice-desktop{display:none!important}}
+
+
+/* Compact report navigation and paginated register */
+.reports-analytics-redesign .reports-analytics-tabs{display:flex;gap:6px;padding:5px;border:1px solid #e1e7ef;border-radius:11px;background:#f7f9fc;margin:0 0 12px;width:max-content;max-width:100%}
+.reports-analytics-redesign .reports-analytics-tabs button{border:0;border-radius:8px;background:transparent;padding:9px 13px;color:#64748b;font-size:12px;font-weight:700}
+.reports-analytics-redesign .reports-analytics-tabs button.active{background:#fff;color:#1d4ed8;box-shadow:0 1px 4px rgba(15,23,42,.1)}
+.reports-analytics-redesign .reports-analytics-tabs button span{margin-left:5px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.reports-analytics-redesign .reports-register-panel{overflow:hidden}
+.reports-analytics-redesign .reports-register-desktop{padding:14px 16px}
+.reports-analytics-redesign .reports-register-desktop table{min-width:1000px;table-layout:fixed}
+.reports-analytics-redesign .reports-register-desktop th,.reports-analytics-redesign .reports-register-desktop td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reports-analytics-redesign .reports-register-mobile{display:none;padding:5px 11px 12px}
+.reports-analytics-redesign .reports-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-top:1px solid #edf1f5;font-size:11px;color:#64748b}
+.reports-analytics-redesign .reports-pagination button{border:1px solid #dbe2ea;border-radius:8px;background:#fff;padding:8px 12px;color:#334155;font-weight:650}
+.reports-analytics-redesign .reports-pagination button:disabled{opacity:.4}
+@media(max-width:700px){.reports-analytics-redesign .reports-analytics-tabs{width:100%}.reports-analytics-redesign .reports-analytics-tabs button{flex:1}.reports-analytics-redesign .reports-register-desktop{display:none}.reports-analytics-redesign .reports-register-mobile{display:block}.reports-analytics-redesign .reports-pagination{padding:12px}.reports-analytics-redesign .reports-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.reports-analytics-redesign .reports-analytics-tabs,.reports-analytics-redesign .reports-pagination{display:none!important}.reports-analytics-redesign .reports-register-mobile{display:none!important}.reports-analytics-redesign .reports-register-desktop{display:block!important}.reports-analytics-redesign .reports-register-desktop table{min-width:0!important}}
+
+
+.reports-analytics-redesign .reports-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.reports-analytics-redesign .reports-filter-heading h3{margin:0}
+.reports-analytics-redesign .reports-daily-chart{display:flex;align-items:flex-end;gap:10px;height:132px;padding:12px 10px 4px;margin-bottom:14px;border-bottom:1px solid #e8edf2;background:linear-gradient(180deg,#fff,#f8fafc);border-radius:10px 10px 0 0}
+.reports-analytics-redesign .reports-daily-chart button{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1;min-width:0;height:100%;flex-direction:column;border:0;background:transparent;padding:0;color:#64748b}
+.reports-analytics-redesign .reports-daily-chart button span{display:block;width:min(100%,34px);min-height:5px;border-radius:5px 5px 2px 2px;background:#3974d6}
+.reports-analytics-redesign .reports-daily-chart button:hover span{background:#1d4ed8}
+.reports-analytics-redesign .reports-daily-chart button small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+@media(max-width:700px){.reports-analytics-redesign .reports-daily-chart{height:108px;gap:5px;padding-inline:3px}.reports-analytics-redesign .reports-daily-chart button small{font-size:8px}}
+@media print{.reports-analytics-redesign .reports-daily-chart{break-inside:avoid}}
+
+
+/* Premium mobile reporting pass: calm hierarchy, restrained separators, and a compact register. */
+.reports-analytics-redesign{color:#172536}
+.reports-analytics-redesign .panel{border-color:#e6ebf1!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(15,35,60,.035)!important}
+.reports-analytics-redesign .panel-head{padding:17px 18px}
+.reports-analytics-redesign .panel-head h3,.reports-analytics-redesign .reports-financial-grid h3{font-size:15px;font-weight:750;letter-spacing:-.2px}
+.reports-analytics-redesign .reports-daily-chart{background:#fbfcfe;border-bottom:1px solid #e8edf3}
+.reports-analytics-redesign .reports-daily-chart button span{background:#c49a45;border-radius:6px 6px 2px 2px}
+.reports-analytics-redesign .reports-daily-chart button:hover span{background:#9d762e}
+.reports-analytics-redesign .reports-mobile-daily{padding:4px 12px 12px}
+.reports-analytics-redesign .reports-daily-card{border-color:#e8edf2;box-shadow:none}
+.reports-analytics-redesign .reports-daily-card summary{min-height:56px}
+.reports-analytics-redesign .reports-daily-summary-money{color:#263b56}
+.reports-analytics-redesign .reports-invoice-card,.reports-analytics-redesign .reports-register-card{border:1px solid #e7ecf2;box-shadow:none}
+.reports-analytics-redesign .reports-invoice-card-actions button,.reports-analytics-redesign .reports-register-card-actions button{min-height:34px}
+.reports-analytics-redesign .reports-financial-lines>div{border-bottom:1px solid #edf1f5}
+.reports-analytics-redesign .reports-register-disclosure{margin-top:14px;overflow:hidden}
+.reports-analytics-redesign .reports-register-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;list-style:none;cursor:pointer}
+.reports-analytics-redesign .reports-register-summary::-webkit-details-marker{display:none}
+.reports-analytics-redesign .reports-register-summary>span:first-child{display:flex;min-width:0;flex-direction:column;gap:4px}
+.reports-analytics-redesign .reports-register-summary strong{color:#1e3047;font-size:14px}
+.reports-analytics-redesign .reports-register-summary small{color:#7a8798;font-size:11px}
+.reports-analytics-redesign .reports-register-toggle{flex-shrink:0;color:#8b6a2e;font-size:11px;font-weight:750}
+.reports-analytics-redesign .reports-register-disclosure[open] .reports-register-toggle b{display:inline-block;transform:rotate(45deg)}
+.reports-analytics-redesign .reports-register-content{padding:0 14px 14px;border-top:1px solid #edf1f5}
+.reports-analytics-redesign .reports-register-desktop{padding-top:12px}
+.reports-analytics-redesign .reports-register-desktop table{min-width:820px;border-collapse:separate;border-spacing:0}
+.reports-analytics-redesign .reports-register-desktop th{background:#f7f9fb;border-bottom:1px solid #e7edf3}
+.reports-analytics-redesign .reports-register-desktop td{border-bottom:1px solid #edf1f5}
+.reports-analytics-redesign .reports-register-mobile{display:none}
+.reports-analytics-redesign .reports-register-note{margin:10px 2px 0;color:#7b8797;font-size:10px;line-height:1.5}
+.reports-analytics-redesign .reports-register-card{margin:9px 0;padding:12px;border-radius:11px;background:#fff}
+.reports-analytics-redesign .reports-register-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.reports-analytics-redesign .reports-register-card>strong{display:block;overflow:hidden;color:#25364a;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.reports-analytics-redesign .reports-register-card>small{display:block;margin-top:4px;color:#8591a1;font-size:10px}
+.reports-analytics-redesign .reports-register-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:11px;padding:10px 8px;border-radius:9px;background:#f7f9fb}
+.reports-analytics-redesign .reports-register-values span{display:flex;min-width:0;flex-direction:column;gap:4px;color:#778496;font-size:9px}
+.reports-analytics-redesign .reports-register-values b{overflow:hidden;color:#26374c;font-size:11px;font-variant-numeric:tabular-nums;text-overflow:clip;white-space:nowrap}
+.reports-analytics-redesign .reports-register-card-actions{display:flex;justify-content:space-between;gap:12px;margin-top:9px;padding-top:8px;border-top:1px solid #edf1f5}
+.reports-analytics-redesign .reports-register-card-actions button{font-size:11px}
+@media(max-width:700px){
+ .reports-analytics-redesign .reports-page-header h1{font-size:23px;letter-spacing:-.55px}
+ .reports-analytics-redesign .reports-page-header p{font-size:12px}
+ .reports-analytics-redesign .reports-filter-panel{box-shadow:none!important}
+ .reports-analytics-redesign .metric-card{min-height:91px;padding:12px 11px}
+ .reports-analytics-redesign .metric-card>strong{font-size:clamp(14px,3.9vw,18px)}
+ .reports-analytics-redesign .reports-register-content{padding:0 10px 10px}
+ .reports-analytics-redesign .reports-register-desktop{display:none}
+ .reports-analytics-redesign .reports-register-mobile{display:block;padding:3px 0 0}
+ .reports-analytics-redesign .reports-register-summary{padding:14px}
+ .reports-analytics-redesign .reports-invoice-card{margin:8px 0}
+}
+@media(max-width:360px){
+ .reports-analytics-redesign .reports-register-values{gap:4px;padding:9px 6px}
+ .reports-analytics-redesign .reports-register-values b{font-size:10px}
+}
+@media print{
+ .reports-analytics-redesign .reports-register-disclosure:not([open]){display:none}
+ .reports-analytics-redesign .reports-register-summary{display:none}
+ .reports-analytics-redesign .reports-register-mobile{display:none!important}
+ .reports-analytics-redesign .reports-register-desktop{display:block!important}
+}
+
+
+/* Final Android layout safety pass — prevent flex/grid children and PKR figures from colliding. */
+.reports-analytics-redesign,
+.reports-analytics-redesign *{box-sizing:border-box}
+.reports-analytics-redesign{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.reports-analytics-redesign :where(.panel,.data-panel,.reports-filter-panel,.reports-register-panel,.reports-financial-grid>div){min-width:0;max-width:100%}
+.reports-analytics-redesign :where(h1,h2,h3,h4,p,span,strong,b,small,label,th,td){overflow-wrap:anywhere}
+.reports-analytics-redesign .reports-page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;min-width:0}
+.reports-analytics-redesign .reports-heading-copy{min-width:0;flex:1 1 320px}
+.reports-analytics-redesign .reports-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
+.reports-analytics-redesign .reports-branch-pill{min-width:0;max-width:100%}
+.reports-analytics-redesign .reports-branch-pill select{max-width:100%;min-width:0}
+.reports-analytics-redesign .reports-kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.reports-analytics-redesign .metric-card{min-width:0;max-width:100%;overflow:hidden}
+.reports-analytics-redesign .metric-card>span,.reports-analytics-redesign .metric-card>small{display:block;min-width:0;white-space:normal;line-height:1.45}
+.reports-analytics-redesign .metric-card>strong{display:block;min-width:0;max-width:100%;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2}
+.reports-analytics-redesign .reports-financial-lines>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;gap:12px}
+.reports-analytics-redesign .reports-financial-lines>div>span{min-width:0;white-space:normal;line-height:1.45}
+.reports-analytics-redesign .reports-financial-lines>div>b{min-width:0;max-width:100%;white-space:normal;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.reports-analytics-redesign .reports-invoice-amounts,.reports-analytics-redesign .reports-register-values{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reports-analytics-redesign .reports-invoice-amounts>div,.reports-analytics-redesign .reports-register-values>span{min-width:0}
+.reports-analytics-redesign .reports-invoice-amounts b,.reports-analytics-redesign .reports-register-values b{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.35;font-variant-numeric:tabular-nums}
+.reports-analytics-redesign .reports-register-card-top,.reports-analytics-redesign .reports-register-card-actions{min-width:0;flex-wrap:wrap}
+.reports-analytics-redesign .reports-register-card>strong{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.reports-analytics-redesign .reports-register-card-actions button{min-width:0;white-space:normal}
+.reports-analytics-redesign .reports-analytics-tabs{width:100%;max-width:100%;min-width:0}
+.reports-analytics-redesign .reports-analytics-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.reports-analytics-redesign .reports-filter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.reports-analytics-redesign .reports-filter-grid>label{min-width:0}
+.reports-analytics-redesign .reports-filter-grid :where(input,select){width:100%;min-width:0;max-width:100%}
+.reports-analytics-redesign .reports-register-desktop{max-width:100%;overflow-x:auto}
+.reports-analytics-redesign .reports-register-desktop table{width:100%;min-width:820px}
+@media(max-width:900px){
+ .reports-analytics-redesign .reports-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reports-analytics-redesign .reports-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .reports-analytics-redesign{padding-left:0;padding-right:0}
+ .reports-analytics-redesign .reports-page-header{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .reports-analytics-redesign .reports-heading-copy{width:100%;flex:auto}
+ .reports-analytics-redesign .reports-breadcrumb{display:flex;flex-wrap:wrap;gap:4px 7px;white-space:normal;font-size:10px;line-height:1.5}
+ .reports-analytics-redesign .reports-page-header h1{font-size:clamp(20px,5.6vw,25px);line-height:1.2;overflow-wrap:anywhere}
+ .reports-analytics-redesign .reports-header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;justify-content:stretch}
+ .reports-analytics-redesign .reports-header-actions .reports-branch-pill{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .reports-analytics-redesign .reports-header-actions .reports-branch-pill select{flex:1;width:1px}
+ .reports-analytics-redesign .reports-header-actions button{width:100%;min-width:0;min-height:40px;padding:8px 9px;white-space:normal;line-height:1.25}
+ .reports-analytics-redesign .reports-filter-heading{align-items:flex-start;flex-wrap:wrap}
+ .reports-analytics-redesign .reports-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .reports-analytics-redesign .reports-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .reports-analytics-redesign .metric-card{padding:12px 10px;min-height:0}
+ .reports-analytics-redesign .metric-card>span{font-size:11px;line-height:1.35}
+ .reports-analytics-redesign .metric-card>strong{font-size:clamp(13px,3.8vw,17px);margin-top:6px}
+ .reports-analytics-redesign .metric-card>small{font-size:10px;line-height:1.4;margin-top:5px}
+ .reports-analytics-redesign .panel-head{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+ .reports-analytics-redesign .panel-head>div{min-width:0;max-width:100%}
+ .reports-analytics-redesign .reports-financial-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .reports-analytics-redesign .reports-financial-lines>div{grid-template-columns:minmax(0,1fr) minmax(96px,auto);gap:8px;padding:10px 0}
+ .reports-analytics-redesign .reports-financial-lines>div>span{font-size:11px}
+ .reports-analytics-redesign .reports-financial-lines>div>b{font-size:11px}
+ .reports-analytics-redesign .reports-invoice-amounts,.reports-analytics-redesign .reports-register-values{gap:5px;padding:9px 7px}
+ .reports-analytics-redesign .reports-invoice-amounts span,.reports-analytics-redesign .reports-register-values span{font-size:9px;line-height:1.3}
+ .reports-analytics-redesign .reports-invoice-amounts b,.reports-analytics-redesign .reports-register-values b{font-size:clamp(10px,2.8vw,12px)}
+ .reports-analytics-redesign .reports-register-summary{align-items:flex-start}
+ .reports-analytics-redesign .reports-register-summary>span:first-child{min-width:0;flex:1}
+ .reports-analytics-redesign .reports-register-toggle{white-space:normal;text-align:right}
+ .reports-analytics-redesign .reports-register-card{min-width:0;max-width:100%}
+}
+@media(max-width:360px){
+ .reports-analytics-redesign .reports-kpi-grid,.reports-analytics-redesign .reports-filter-grid{grid-template-columns:minmax(0,1fr)}
+ .reports-analytics-redesign .reports-header-actions{grid-template-columns:minmax(0,1fr)}
+ .reports-analytics-redesign .reports-header-actions .reports-branch-pill{grid-column:auto}
+ .reports-analytics-redesign .reports-financial-lines>div{grid-template-columns:minmax(0,1fr) minmax(88px,auto)}
+}
+
+
+/* Reports register controls: searchable, filterable and usable on narrow Android screens. */
+.reports-analytics-redesign .reports-register-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(150px,1fr) auto;align-items:end;gap:10px;padding:12px 14px;margin:0 0 10px;border:1px solid #e8edf3;border-radius:10px;background:#fbfcfe}
+.reports-analytics-redesign .reports-register-tools label{display:flex;min-width:0;flex-direction:column;gap:5px;color:#526176;font-size:11px;font-weight:700}
+.reports-analytics-redesign .reports-register-tools input,.reports-analytics-redesign .reports-register-tools select{width:100%;min-width:0;height:38px;padding:7px 10px;border:1px solid #dce3eb;border-radius:8px;background:#fff;color:#24364b;font:inherit;font-weight:500}
+.reports-analytics-redesign .reports-register-tools>span{padding:0 2px 10px;color:#718096;font-size:10px;white-space:nowrap}
+.reports-analytics-redesign .reports-pagination>div{display:flex;gap:7px}
+.reports-analytics-redesign .reports-pagination button{min-width:72px}
+@media(max-width:700px){.reports-analytics-redesign .reports-register-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px;gap:8px}.reports-analytics-redesign .reports-register-tools>span{grid-column:1/-1;padding:0}.reports-analytics-redesign .reports-pagination{align-items:flex-start;flex-direction:column}.reports-analytics-redesign .reports-pagination>div{width:100%}.reports-analytics-redesign .reports-pagination button{flex:1;min-height:38px}}
+@media print{.reports-analytics-redesign .reports-register-tools{display:none!important}}
+
+
+/* Ihsansweets unified UI foundation — shared Android + desktop polish. */
+:root{
+  --ui-brand:#172943;
+  --ui-brand-strong:#102137;
+  --ui-accent:#c6a35c;
+  --ui-accent-soft:#f7f1e5;
+  --ui-surface:#ffffff;
+  --ui-canvas:#f4f7fb;
+  --ui-border:#e4eaf1;
+  --ui-text:#25364d;
+  --ui-muted:#718096;
+  --ui-radius:14px;
+  --ui-shadow:0 5px 18px rgba(23,41,67,.055);
+}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{color:var(--ui-text);background:var(--ui-canvas)}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(198,163,92,.55)!important;outline-offset:2px
+}
+.app-shell{background:var(--ui-canvas)}
+.sidebar{background:linear-gradient(180deg,#172943 0%,#112238 100%);border-right:1px solid #102137}
+.nav-item{min-height:44px;border-radius:11px;transition:background .16s ease,color .16s ease,transform .16s ease}
+.nav-item:active{transform:scale(.985)}
+.nav-item.active{background:linear-gradient(90deg,rgba(232,199,125,.2),rgba(232,199,125,.075));box-shadow:inset 3px 0 #e8c77d;color:#ffe4ae}
+.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--ui-border);box-shadow:0 2px 12px rgba(22,41,67,.035);backdrop-filter:blur(12px)}
+.page-content{width:100%;min-width:0}
+.page-content :where(.panel,.data-panel,.loading-panel,.dashboard-range-toolbar,.metric-card){
+  border-color:var(--ui-border);border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)
+}
+.page-content :where(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  max-width:100%;border-color:#dce4ed;border-radius:10px
+}
+.page-content :where(input,select,textarea):focus{
+  border-color:var(--ui-accent);box-shadow:0 0 0 3px rgba(198,163,92,.13)
+}
+.page-content :where(.primary-btn,.outline-btn,.danger-btn){min-height:42px;border-radius:10px}
+.page-content :where(.panel-head h3,.data-toolbar h3){letter-spacing:-.25px}
+.page-content .table-wrap{border-radius:11px}
+.page-content table th{color:#718096;font-size:10px;letter-spacing:.55px}
+.page-content table td{vertical-align:middle}
+.page-content :where(.metric-card,.panel,.data-panel){min-width:0}
+@media(max-width:760px){
+  .topbar{min-height:58px;height:auto;padding:8px 12px;gap:8px}
+  .top-actions{gap:7px;min-width:0}
+  .top-date{display:none}
+  .page-content{padding:18px 14px 28px}
+  .welcome-row{align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .welcome-row h1{font-size:clamp(21px,5.5vw,27px);line-height:1.2}
+  .welcome-row p{line-height:1.5}
+  .page-content :where(.primary-btn,.outline-btn,.danger-btn){min-height:44px}
+  .page-content :where(input,select,textarea){min-height:42px;font-size:16px}
+  .nav-item{min-height:48px}
+  .page-content .panel{padding:14px}
+}
+@media(max-width:380px){
+  .page-content{padding-left:11px;padding-right:11px}
+  .topbar{padding-left:9px;padding-right:9px}
+  .live-pill{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* POS checkout polish — visual-only; preserve all sale, stock, payment and sync logic. */
+.page-content .pos-workspace .pos-wizard-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:16px!important;
+  align-items:start!important;
+}
+.page-content .pos-workspace .pos-wizard-layout>.pos-catalog,
+.page-content .pos-workspace .pos-wizard-layout>.pos-bill{
+  min-width:0!important;
+  border:1px solid #e4eaf1!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  box-shadow:0 4px 16px rgba(23,41,67,.045)!important;
+}
+.page-content .pos-workspace .pos-catalog-head h3,
+.page-content .pos-workspace .bill-title h3{
+  color:#1d3049!important;
+  font-size:15px!important;
+  letter-spacing:-.2px!important;
+}
+.page-content .pos-workspace .pos-catalog-head p,
+.page-content .pos-workspace .bill-title p{
+  font-size:11px!important;
+  line-height:1.5!important;
+}
+.page-content .pos-workspace .pos-search,
+.page-content .pos-workspace .pos-quick-filter{
+  min-height:46px!important;
+  padding:11px 13px!important;
+  border:1px solid #dce4ed!important;
+  border-radius:11px!important;
+  background:#fbfcfe!important;
+  color:#25364d!important;
+  font-size:16px!important;
+}
+.page-content .pos-workspace .pos-products .pos-product{
+  min-height:94px!important;
+  border-color:#e5eaf0!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  padding:11px!important;
+}
+.page-content .pos-workspace .pos-products .pos-product b{
+  color:#26374d!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+}
+.page-content .pos-workspace .pos-products .pos-product strong{
+  color:#87652e!important;
+  font-size:11px!important;
+}
+.page-content .pos-workspace .pos-wizard-layout .customer-box{
+  background:#f8fafc!important;
+  border-color:#e6ebf1!important;
+}
+.page-content .pos-workspace .pos-wizard-layout .customer-box input,
+.page-content .pos-workspace .pos-wizard-layout .customer-fields input,
+.page-content .pos-workspace .pos-wizard-layout .payment-box input,
+.page-content .pos-workspace .pos-wizard-layout .payment-box select,
+.page-content .pos-workspace .pos-wizard-layout .payment-box textarea{
+  min-height:44px!important;
+  border-radius:9px!important;
+  font-size:16px!important;
+}
+.page-content .pos-workspace .pos-wizard-layout .qty-control button{
+  width:34px!important;height:36px!important;
+  border-radius:9px!important;
+}
+.page-content .pos-workspace .pos-wizard-layout .checkout-btn{
+  min-height:50px!important;
+  border-radius:11px!important;
+  font-size:13px!important;
+}
+.page-content .pos-workspace .pos-wizard-header{
+  border-color:#e3e9f0!important;
+  box-shadow:0 5px 18px rgba(23,41,67,.045)!important;
+}
+.page-content .pos-workspace .pos-wizard-progress>div{
+  min-width:0!important;
+}
+@media(min-width:761px){
+  .page-content .pos-workspace .pos-wizard-layout:has(>.pos-catalog):has(>.pos-bill){
+    grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr)!important;
+  }
+  .page-content .pos-workspace .pos-wizard-layout>.pos-bill{
+    position:sticky!important;top:82px!important;
+  }
+}
+@media(max-width:760px){
+  .page-content .pos-workspace .pos-wizard-layout{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  .page-content .pos-workspace .pos-wizard-layout>.pos-catalog,
+  .page-content .pos-workspace .pos-wizard-layout>.pos-bill{
+    grid-column:1!important;
+    position:static!important;
+    width:100%!important;
+    padding:13px!important;
+  }
+  .page-content .pos-workspace .pos-wizard-layout .pos-products.pos-quick-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .page-content .pos-workspace .pos-wizard-layout .pos-products.pos-quick-grid .pos-product{
+    min-height:82px!important;height:auto!important;padding:9px 7px!important;
+  }
+  .page-content .pos-workspace .pos-wizard-layout .pos-product b{
+    font-size:10px!important;
+  }
+  .page-content .pos-workspace .pos-wizard-layout .pos-product strong{
+    font-size:10px!important;
+  }
+  .page-content .pos-workspace .pos-wizard-layout .pos-search{
+    font-size:16px!important;
+  }
+}
+@media(max-width:380px){
+  .page-content .pos-workspace .pos-wizard-layout .pos-products.pos-quick-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+
+
+/* Inventory and product management refinement — presentation only; keep all existing stock workflows unchanged. */
+.page-content .product-manager{display:flex;flex-direction:column;gap:12px;min-width:0}
+.page-content .product-manager>.welcome-row{align-items:center;margin:0;padding:4px 0 8px}
+.page-content .product-manager>.welcome-row .section-kicker{color:#98763c;font-size:10px;font-weight:800;letter-spacing:1.15px}
+.page-content .product-manager>.welcome-row h1{margin:5px 0;font-size:clamp(22px,3vw,29px);letter-spacing:-.7px}
+.page-content .product-manager>.welcome-row p{margin:0;max-width:680px;line-height:1.55}
+.page-content .product-manager .product-stock-nav{top:58px;z-index:7;padding:9px 4px 12px;margin:0 -2px 2px;background:rgba(244,247,251,.96);backdrop-filter:blur(12px);border-bottom:1px solid #e4eaf1}
+.page-content .product-manager .product-stock-nav button{min-height:42px;padding:9px 14px;border-color:#e1e7ee;border-radius:11px;font-size:12px;transition:background .16s ease,border-color .16s ease}
+.page-content .product-manager .product-stock-nav button.active{background:#f8f2e6;border-color:#c6a35c;color:#76551c;box-shadow:inset 0 -2px #c6a35c}
+.page-content .product-manager>.panel{min-width:0;overflow:hidden}
+.page-content .product-manager .panel-head{align-items:flex-start;gap:12px}
+.page-content .product-manager .panel-head h3,.page-content .product-manager>.panel>h3{font-size:15px;letter-spacing:-.25px}
+.page-content .product-manager .panel-head p{max-width:760px;line-height:1.55}
+.page-content .product-manager .catalogue-toolbar{display:grid;grid-template-columns:minmax(220px,2fr) minmax(150px,1fr) minmax(150px,1fr) auto auto;align-items:end;gap:10px;padding:12px;background:#f8fafc;border-color:#e7edf3}
+.page-content .product-manager .catalogue-toolbar>label{min-width:0;width:100%;margin:0;font-size:11px}
+.page-content .product-manager .catalogue-toolbar .product-search{min-width:0;max-width:none}
+.page-content .product-manager .catalogue-toolbar .catalogue-result-count{padding:10px 2px;font-size:11px}
+.page-content .product-manager .product-form-grid{gap:13px}
+.page-content .product-manager .product-form-grid label{font-size:11px;font-weight:650;line-height:1.4}
+.page-content .product-manager .product-form-grid input,.page-content .product-manager .product-form-grid select{min-height:44px;font-size:15px;border-radius:9px}
+.page-content .product-manager .editor-actions{flex-wrap:wrap;justify-content:flex-start}
+.page-content .product-manager .editor-actions button,.page-content .product-manager .editor-actions label{min-height:42px}
+.page-content .product-manager .catalogue-import-guidance{border-radius:12px;line-height:1.65}
+.page-content .product-manager .record-count{display:inline-flex;align-items:center;min-height:28px;padding:5px 10px;border-radius:999px;font-size:11px;white-space:nowrap}
+.page-content .product-manager .table-wrap{border:1px solid #e8edf3;border-radius:12px}
+.page-content .product-manager table th{white-space:nowrap}
+.page-content .product-manager .product-row-actions{display:flex;flex-wrap:wrap;gap:5px}
+.page-content .product-manager .product-row-actions button{min-height:36px;padding:7px 9px;border-radius:8px}
+.page-content .product-manager .product-profile-page{padding:16px!important;background:#f4f7fb!important}
+.page-content .product-manager .product-profile-page>div{padding:20px!important;border-radius:16px!important;box-shadow:0 12px 36px rgba(23,41,67,.1)}
+@media(max-width:900px){
+ .page-content .product-manager .catalogue-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-content .product-manager .catalogue-toolbar .product-search{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .page-content .product-manager{gap:10px}
+ .page-content .product-manager>.welcome-row{align-items:stretch;gap:10px}
+ .page-content .product-manager>.welcome-row .product-add{width:100%;min-height:46px}
+ .page-content .product-manager .product-stock-nav{top:56px;margin-left:-14px;margin-right:-14px;padding:8px 14px 10px}
+ .page-content .product-manager .product-stock-nav button{min-height:44px;padding:9px 12px}
+ .page-content .product-manager .catalogue-toolbar{grid-template-columns:minmax(0,1fr);padding:10px}
+ .page-content .product-manager .catalogue-toolbar .product-search{grid-column:auto}
+ .page-content .product-manager .catalogue-toolbar>label{width:100%;min-width:0}
+ .page-content .product-manager .catalogue-toolbar .catalogue-result-count{padding:2px 0}
+ .page-content .product-manager .product-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .page-content .product-manager .editor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .page-content .product-manager .editor-actions>*{min-width:0;width:100%;justify-content:center;text-align:center}
+ .page-content .product-manager .product-profile-page{padding:8px!important}
+ .page-content .product-manager .product-profile-page>div{padding:13px!important}
+ .page-content .product-manager .product-profile-page .product-form-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:390px){
+ .page-content .product-manager .product-form-grid{grid-template-columns:minmax(0,1fr)}
+ .page-content .product-manager .editor-actions{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* POS usability refresh — larger targets, clearer choices, less visual noise.
+   CSS only: checkout state, prices, stock and transaction calculations remain untouched. */
+.page-content .pos-workspace .pos-wizard-header{
+  grid-template-columns:minmax(0,1fr) minmax(320px,430px)!important;
+  padding:22px 24px!important;gap:22px!important;border-radius:16px!important;
+  background:linear-gradient(135deg,#fff 0%,#f8fafc 100%)!important;
+}
+.page-content .pos-workspace .pos-wizard-heading h2{font-size:26px!important;letter-spacing:-.8px!important}
+.page-content .pos-workspace .pos-wizard-heading p{font-size:13px!important;line-height:1.55!important;max-width:620px}
+.page-content .pos-workspace .pos-wizard-cart-summary{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:min(100%,330px)!important;min-height:46px!important;margin-top:15px!important;
+  padding:9px 13px!important;border:1px solid #e1e7ed!important;border-radius:11px!important;
+  background:#f8fafc!important;font-size:12px!important;
+}
+.page-content .pos-workspace .pos-wizard-cart-summary b{font-size:17px!important;color:#1c3049!important}
+.page-content .pos-workspace .pos-wizard-progress>div{min-height:62px!important;padding:10px 11px!important;border-radius:12px!important}
+.page-content .pos-workspace .pos-wizard-progress>div>div>b{font-size:12px!important}
+.page-content .pos-workspace .pos-wizard-progress>div>div>small{font-size:10px!important}
+.page-content .pos-workspace .pos-catalog-head{align-items:center!important;margin-bottom:8px!important}
+.page-content .pos-workspace .pos-catalog-head h3{font-size:17px!important}
+.page-content .pos-workspace .pos-catalog-head p{font-size:12px!important;color:#718096!important}
+.page-content .pos-workspace .pos-quick-manage{min-height:42px!important;padding:9px 13px!important;font-size:12px!important}
+.page-content .pos-workspace .pos-search{
+  min-height:52px!important;margin:12px 0 15px!important;padding:13px 15px!important;
+  border:1px solid #cfd9e5!important;background:#f9fbfd!important;border-radius:12px!important;
+  font-size:16px!important;color:#1e3047!important;
+}
+.page-content .pos-workspace .pos-search::placeholder{color:#8793a3!important}
+.page-content .pos-workspace .pos-products.pos-quick-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;
+  max-height:unset!important;overflow:visible!important;
+}
+.page-content .pos-workspace .pos-products.pos-quick-grid .pos-product{
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  min-height:112px!important;height:auto!important;padding:13px!important;gap:7px!important;
+  border:1px solid #e1e7ee!important;border-radius:13px!important;background:#fff!important;
+  box-shadow:0 2px 6px rgba(25,42,64,.035)!important;text-align:left!important;
+}
+.page-content .pos-workspace .pos-products.pos-quick-grid .pos-product:active{transform:scale(.985)!important;background:#fbf7ef!important}
+.page-content .pos-workspace .pos-products.pos-quick-grid .pos-product .product-initial{
+  display:grid!important;width:30px!important;height:30px!important;margin:0 0 1px!important;
+  border-radius:9px!important;background:#f4efe5!important;color:#8c6a32!important;font-size:12px!important;
+}
+.page-content .pos-workspace .pos-products.pos-quick-grid .pos-product b{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  width:100%!important;white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  font-size:12px!important;line-height:1.35!important;color:#26384f!important;overflow-wrap:anywhere!important;
+}
+.page-content .pos-workspace .pos-products.pos-quick-grid .pos-product small{
+  display:block!important;width:100%!important;font-size:10px!important;color:#7d8998!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.page-content .pos-workspace .pos-products.pos-quick-grid .pos-product strong{
+  margin-top:auto!important;font-size:12px!important;line-height:1.2!important;color:#87652e!important;
+}
+.page-content .pos-workspace .pos-products.pos-quick-grid .pos-product em{
+  display:block!important;font-size:10px!important;line-height:1.2!important;color:#64748b!important;
+}
+.page-content .pos-workspace .pos-wizard-actions{
+  margin-top:14px!important;padding:13px 0 max(12px,env(safe-area-inset-bottom))!important;
+}
+.page-content .pos-workspace .pos-wizard-actions button{
+  min-height:52px!important;min-width:190px!important;padding:12px 20px!important;
+  border-radius:12px!important;font-size:14px!important;font-weight:800!important;
+}
+.page-content .pos-workspace .pos-bill .bill-title h3{font-size:18px!important}
+.page-content .pos-workspace .pos-bill .bill-title p{font-size:12px!important}
+.page-content .pos-workspace .pos-bill .bill-item{padding:14px 2px!important;border-bottom:1px solid #edf0f4!important}
+.page-content .pos-workspace .pos-bill .bill-product-name{font-size:14px!important;line-height:1.4!important;color:#25364c!important}
+.page-content .pos-workspace .pos-bill .bill-price-type,
+.page-content .pos-workspace .pos-bill .bill-unit-select,
+.page-content .pos-workspace .pos-bill .bill-unit-price,
+.page-content .pos-workspace .pos-bill .qty-entry,
+.page-content .pos-workspace .pos-bill .line-total-edit{
+  min-height:42px!important;border-radius:9px!important;font-size:14px!important;
+}
+.page-content .pos-workspace .pos-bill .qty-control button{width:40px!important;height:42px!important;font-size:19px!important}
+.page-content .pos-workspace .pos-bill .bill-summary{padding-top:15px!important}
+.page-content .pos-workspace .pos-bill .bill-summary>div{font-size:13px!important;padding:7px 2px!important}
+.page-content .pos-workspace .pos-bill .bill-grand strong{font-size:23px!important}
+.page-content .pos-workspace .pos-payment-page .payment-box{max-width:680px!important}
+.page-content .pos-workspace .pos-payment-page .payment-box>label{font-size:13px!important;color:#35465b!important}
+.page-content .pos-workspace .pos-payment-page .payment-box>input{min-height:56px!important;font-size:22px!important;font-weight:800!important;border:1px solid #bdcbd9!important;border-radius:12px!important}
+.page-content .pos-workspace .pos-payment-page .tender-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:12px 0!important}
+.page-content .pos-workspace .pos-payment-page .tender-shortcuts button{min-height:44px!important;border:1px solid #dce4ec!important;border-radius:10px!important;background:#f8fafc!important;color:#33465d!important;font-size:12px!important;font-weight:750!important}
+.page-content .pos-workspace .pos-payment-page .settlement-preview{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:13px!important;border:1px solid #e5eaf0!important;border-radius:12px!important;background:#f8fafc!important}
+.page-content .pos-workspace .pos-payment-page .settlement-preview span{font-size:11px!important}
+.page-content .pos-workspace .pos-payment-page .settlement-preview b{font-size:15px!important}
+.page-content .pos-workspace .pos-payment-page .checkout-btn{min-height:56px!important;font-size:15px!important;font-weight:850!important}
+@media(min-width:761px){
+ .page-content .pos-workspace .pos-wizard-layout:has(>.pos-catalog):has(>.pos-bill){grid-template-columns:minmax(0,1.12fr) minmax(390px,.88fr)!important;gap:18px!important}
+ .page-content .pos-workspace .pos-wizard-layout>.pos-bill{top:90px!important}
+ .page-content .pos-workspace .pos-products.pos-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+ .page-content .pos-workspace .pos-wizard-header{grid-template-columns:minmax(0,1fr)!important;padding:15px!important;gap:13px!important}
+ .page-content .pos-workspace .pos-wizard-heading h2{font-size:22px!important}
+ .page-content .pos-workspace .pos-wizard-heading p{font-size:12px!important}
+ .page-content .pos-workspace .pos-wizard-cart-summary{width:100%!important;max-width:none!important;min-height:48px!important;margin-top:11px!important}
+ .page-content .pos-workspace .pos-wizard-progress{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .page-content .pos-workspace .pos-wizard-progress>div{min-height:72px!important;padding:7px 3px!important;gap:5px!important}
+ .page-content .pos-workspace .pos-wizard-progress>div>span{width:27px!important;height:27px!important;flex-basis:27px!important}
+ .page-content .pos-workspace .pos-wizard-progress>div>div>b{font-size:10px!important}
+ .page-content .pos-workspace .pos-wizard-progress>div>div>small{font-size:9px!important}
+ .page-content .pos-workspace .pos-catalog,.page-content .pos-workspace .pos-bill{padding:13px!important;border-radius:14px!important}
+ .page-content .pos-workspace .pos-catalog-head h3{font-size:16px!important}
+ .page-content .pos-workspace .pos-catalog-head p{font-size:11px!important}
+ .page-content .pos-workspace .pos-search{min-height:54px!important;margin:10px 0 13px!important}
+ .page-content .pos-workspace .pos-products.pos-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .page-content .pos-workspace .pos-products.pos-quick-grid .pos-product{min-height:124px!important;padding:11px!important;gap:6px!important}
+ .page-content .pos-workspace .pos-products.pos-quick-grid .pos-product .product-initial{width:28px!important;height:28px!important}
+ .page-content .pos-workspace .pos-products.pos-quick-grid .pos-product b{font-size:12px!important}
+ .page-content .pos-workspace .pos-products.pos-quick-grid .pos-product small{font-size:10px!important}
+ .page-content .pos-workspace .pos-products.pos-quick-grid .pos-product strong{font-size:12px!important}
+ .page-content .pos-workspace .pos-products.pos-quick-grid .pos-product em{font-size:10px!important}
+ .page-content .pos-workspace .pos-wizard-actions{position:sticky!important;bottom:0!important;z-index:20!important;margin:10px -13px -13px!important;padding:10px 13px max(12px,env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.97)!important;border-top:1px solid #e7ebf0!important;backdrop-filter:blur(12px)!important}
+ .page-content .pos-workspace .pos-wizard-actions button{width:100%!important;min-width:0!important;min-height:54px!important;font-size:15px!important}
+ .page-content .pos-workspace .pos-wizard-actions:has(button:nth-child(2)) button{width:50%!important}
+ .page-content .pos-workspace .pos-bill .bill-item{gap:10px!important}
+ .page-content .pos-workspace .pos-bill .bill-product-name{font-size:14px!important}
+ .page-content .pos-workspace .pos-bill .bill-summary>div{font-size:12px!important}
+ .page-content .pos-workspace .pos-bill .bill-grand strong{font-size:22px!important}
+ .page-content .pos-workspace .pos-payment-page .payment-box{width:100%!important}
+ .page-content .pos-workspace .pos-payment-page .payment-row{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .page-content .pos-workspace .pos-payment-page .tender-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .page-content .pos-workspace .pos-payment-page .settlement-preview{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){
+ .page-content .pos-workspace .pos-products.pos-quick-grid .pos-product{min-height:116px!important}
+ .page-content .pos-workspace .pos-wizard-progress>div>div>small{display:none!important}
+}
+
+
+/* One-screen POS presentation: keep every existing workflow and calculation intact. */
+.page-content .pos-workspace .pos-one-screen-layout{
+  display:grid!important;
+  grid-template-columns:minmax(290px,1.08fr) minmax(330px,1fr) minmax(300px,.92fr)!important;
+  align-items:start!important;gap:12px!important;
+}
+.page-content .pos-workspace .pos-one-screen-layout>.pos-wizard-header{
+  grid-column:1/-1!important;display:block!important;padding:15px 18px!important;
+}
+.page-content .pos-workspace .pos-one-screen-layout .pos-wizard-heading h2{font-size:22px!important;margin:0 0 4px!important}
+.page-content .pos-workspace .pos-one-screen-layout .pos-wizard-heading p{margin:0!important}
+.page-content .pos-workspace .pos-one-screen-layout .pos-wizard-progress,
+.page-content .pos-workspace .pos-one-screen-layout .pos-wizard-actions{display:none!important}
+.page-content .pos-workspace .pos-one-screen-layout>.pos-catalog,
+.page-content .pos-workspace .pos-one-screen-layout>.pos-bill{
+  grid-column:auto!important;position:static!important;top:auto!important;
+  width:100%!important;min-width:0!important;max-height:none!important;
+}
+.page-content .pos-workspace .pos-one-screen-layout>.pos-catalog{grid-column:1!important}
+.page-content .pos-workspace .pos-one-screen-layout>.pos-one-screen-bill{grid-column:2!important}
+.page-content .pos-workspace .pos-one-screen-layout>.pos-one-screen-payment{grid-column:3!important}
+.page-content .pos-workspace .pos-one-screen-layout .pos-products.pos-quick-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:460px!important;overflow:auto!important;
+}
+.page-content .pos-workspace .pos-one-screen-layout .pos-product{min-width:0!important}
+.page-content .pos-workspace .pos-one-screen-layout .pos-payment-page .payment-box{max-width:none!important;width:100%!important}
+.page-content .pos-workspace .pos-one-screen-layout .checkout-btn{width:100%!important}
+.page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .bill-title{margin-bottom:10px!important}
+.page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-bill .bill-items{max-height:520px!important;overflow:auto!important}
+.page-content .pos-workspace .pos-one-screen-layout .customer-box{margin-top:12px!important}
+@media(max-width:1100px){
+ .page-content .pos-workspace .pos-one-screen-layout{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout>.pos-catalog{grid-column:1!important}
+ .page-content .pos-workspace .pos-one-screen-layout>.pos-one-screen-bill{grid-column:2!important}
+ .page-content .pos-workspace .pos-one-screen-layout>.pos-one-screen-payment{grid-column:1/-1!important}
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .payment-box{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .payment-box>*{min-width:0!important}
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .payment-box>.pos-payment-step,
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .payment-box>.settlement-preview,
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .payment-box>.overpayment-box,
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .payment-box>.checkout-btn,
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .payment-box>textarea{grid-column:1/-1!important}
+}
+@media(max-width:760px){
+ .page-content .pos-workspace .pos-one-screen-layout{
+  display:flex!important;flex-direction:column!important;gap:10px!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout>.pos-wizard-header{
+  width:100%!important;padding:13px!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout>.pos-catalog,
+ .page-content .pos-workspace .pos-one-screen-layout>.pos-bill{
+  width:100%!important;max-height:none!important;padding:13px!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout .pos-products.pos-quick-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:380px!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-bill .bill-items{
+  max-height:440px!important;overflow:visible!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-payment .payment-box{
+  display:flex!important;flex-direction:column!important;gap:10px!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout .pos-payment-page .payment-row{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ .page-content .pos-workspace .pos-one-screen-layout .pos-payment-page .checkout-btn{
+  position:sticky!important;bottom:8px!important;z-index:8!important;
+  box-shadow:0 5px 18px rgba(20,40,60,.16)!important;
  }
 }

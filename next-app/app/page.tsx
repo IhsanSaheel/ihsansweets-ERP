@@ -6,6 +6,7 @@ import { PeopleWorkspace, ReportsWorkspace, SettingsWorkspace } from "./manageme
 import { CustomerWorkspace, SupplierWorkspace, PurchaseWorkspace, ReturnsWorkspace, PaymentWorkspace, TransferWorkspace, ExpenseWorkspace, BranchWorkspace, CashRegisterWorkspace, RecycleBinWorkspace } from "./commerce";
 import type { Session } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase";
+import TurnstileCaptcha from "./components/TurnstileCaptcha";
 import { getOfflineBusinessSnapshot, saveOfflineBusinessSnapshot, OFFLINE_SNAPSHOT_MAX_AGE_MS, type OfflineBusinessRow } from "@/lib/offline-business";
 import { listPendingRecordMutations, removePendingRecordMutation } from "@/lib/offline-records";
 import { listPendingSales, updatePendingSale, removePendingSale } from "@/lib/offline-sales";
@@ -33,12 +34,40 @@ const OFFLINE_LAST_USER_KEY = "etihad-prime-offline-user";
 const OFFLINE_LAST_EMAIL_KEY = "etihad-prime-offline-email";
 const isNetworkFailure = (error:any) => !navigator.onLine || /fetch|network|timeout|offline|load failed|connection|request failed|temporarily unavailable/i.test(String(error?.message||error||""));
 
+const isSupabaseReachable = async () => {
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://njzhtxrmrqhuxhytxaay.supabase.co";
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "";
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 5000);
+  try {
+    // Any HTTP response confirms the Supabase host is reachable; a 401/404
+    // is still different from a network failure.
+    await fetch(baseUrl + "/rest/v1/", {
+      method: "GET",
+      headers: publishableKey ? { apikey: publishableKey } : {},
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    return true;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(timeout);
+  }
+};
+
 export default function Home() {
   const supabase = useMemo(() => getSupabase(), []);
   const [session,setSession] = useState<Session|null>(null);
   const [offlineUserId,setOfflineUserId] = useState("");
   const [email,setEmail] = useState("");
   const [password,setPassword] = useState("");
+  const [authMode,setAuthMode] = useState<"signin"|"signup">("signin");
+  const [registrationName,setRegistrationName] = useState("");
+  const [registrationBusiness,setRegistrationBusiness] = useState("");
+  const [captchaToken,setCaptchaToken] = useState("");
+  const [captchaResetKey,setCaptchaResetKey] = useState(0);
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
   const [busy,setBusy] = useState(false);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
@@ -46,7 +75,7 @@ export default function Home() {
   const [rows,setRows] = useState<RecordRow[]>([]);
   const [offlineMode,setOfflineMode] = useState(false);
   const [module,setModule] = useState<ModuleKey>("overview");
-  const [orgName,setOrgName] = useState("Ihsan Sweets & Supplies");
+  const [orgName,setOrgName] = useState("My Business Choice");
   const [orgId,setOrgId] = useState("");
   const [branchIds,setBranchIds] = useState<string[]>([]);
   const [ownerBranchId,setOwnerBranchId] = useState("all");
@@ -82,13 +111,13 @@ export default function Home() {
 
   useEffect(()=>{const timer=window.setInterval(()=>setClockTime(new Date()),1000);return ()=>window.clearInterval(timer);},[]);
 
-  const loadBusiness = useCallback(async (userId:string, forceOffline=false) => {
+  const loadBusiness = useCallback(async (userId:string, forceOffline=false, requestedBusinessName="") => {
     setLoading(true); setError("");
     const restoreOfflineSnapshot = async (offlineFallback=true) => {
       try {
         const snapshot = await getOfflineBusinessSnapshot(userId);
         if (!snapshot || !snapshot.orgId || Date.now()-snapshot.cachedAt>OFFLINE_SNAPSHOT_MAX_AGE_MS) return false;
-        setOrgId(snapshot.orgId); setOrgName(snapshot.orgName||"Ihsan Sweets & Supplies"); setBranchIds(snapshot.branchIds||[]);
+        setOrgId(snapshot.orgId); setOrgName(snapshot.orgName||"My Business Choice"); setBranchIds(snapshot.branchIds||[]);
         setRole(String(snapshot.role||"staff").trim().toLowerCase()); setPermissions(snapshot.permissions||{});
         // Paint the decrypted snapshot before waiting for the offline mutation
         // queue. This keeps local startup independent of a second IndexedDB read.
@@ -131,7 +160,18 @@ export default function Home() {
       if (isNetworkFailure(memberError) && await restoreOfflineSnapshot()) return;
       setError("Your account could not load its business membership. Please reconnect and try again."); setLoading(false); return;
     }
-    if(!memberships?.length) { setError("This login is not linked to an active Ihsan Sweets & Supplies employee account."); setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false); return; }
+    if(!memberships?.length) {
+      // Provision a new tenant only after a verified user signs in.
+      const requestedBusiness = String(requestedBusinessName || "").trim();
+      if(requestedBusiness) {
+        const {data:newOrgId,error:createOrgError}=await supabase.rpc("etihad_create_organization",{p_name:requestedBusiness});
+        if(!createOrgError && newOrgId) { window.location.reload(); return; }
+        setError(createOrgError?.message || "We could not finish setting up your business. Please contact support.");
+      } else {
+        setError("This account is not linked to a business yet. Register your business or ask your business owner for an invitation.");
+      }
+      setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false); return;
+    }
     const membership = memberships[0];
     // Reconcile authorised local product changes before downloading the latest
     // catalogue. Upserts are idempotent by the existing organisation/collection/id key.
@@ -199,7 +239,7 @@ export default function Home() {
       // in the background so encryption/storage time does not block startup.
       setLoading(false);
       const snapshotRows = allRecords as OfflineBusinessRow[];
-      void saveOfflineBusinessSnapshot({userId,orgId:membership.org_id,orgName:org?.name||"Ihsan Sweets & Supplies",branchIds:Array.isArray(membership.branch_ids)?membership.branch_ids:[],role:String(membership.role||"staff").trim().toLowerCase(),permissions:(membership.permissions&&typeof membership.permissions==="object")?membership.permissions:{},cachedAt:Date.now(),rows:snapshotRows})
+      void saveOfflineBusinessSnapshot({userId,orgId:membership.org_id,orgName:org?.name||"My Business Choice",branchIds:Array.isArray(membership.branch_ids)?membership.branch_ids:[],role:String(membership.role||"staff").trim().toLowerCase(),permissions:(membership.permissions&&typeof membership.permissions==="object")?membership.permissions:{},cachedAt:Date.now(),rows:snapshotRows})
         .then(()=>{try { if(navigator.storage?.persist) void navigator.storage.persist().catch(()=>false); } catch {}})
         .catch((cacheError:any)=>setError("Your business records loaded, but the secure offline copy could not be saved on this device. Keep the app open and reconnect before using offline mode. "+String(cacheError?.message||cacheError||"")));
     }
@@ -287,8 +327,13 @@ export default function Home() {
         setUserEmail(localStorage.getItem(OFFLINE_LAST_EMAIL_KEY)||"");
         void loadBusiness(cachedUserId,true);
       } else {
-        setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setLoading(false);
+        setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false);
       }
+    };
+    const showSignInForExpiredSession = () => {
+      setSession(null); setOfflineUserId(""); setRows([]); setOrgId(""); setBranchIds([]);
+      setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false);
+      setError("Your sign-in session has expired. Please sign in again to reconnect to your business. Your saved offline records have not been deleted.");
     };
     const {data:{subscription}} = supabase.auth.onAuthStateChange((_event,next) => {
       authEventSeen = true;
@@ -296,25 +341,43 @@ export default function Home() {
       setSession(next);
       setUserEmail(next?.user.email || "");
       setLoading(Boolean(next?.user.id));
-      window.setTimeout(() => {
+      window.setTimeout(async () => {
         if(next?.user.id) {
           localStorage.setItem(OFFLINE_LAST_USER_KEY,next.user.id);
           localStorage.setItem(OFFLINE_LAST_EMAIL_KEY,next.user.email || "");
           setOfflineUserId("");
-          void loadBusiness(next.user.id);
+          void loadBusiness(next.user.id,false,String(next.user.user_metadata?.business_name||""));
         } else {
-          // Supabase may have no restorable session offline (or the browser may
-          // report itself online while the auth service is unreachable). Only
-          // the encrypted, previously saved device snapshot is available here.
-          restoreRememberedDevice();
+          // Only enter offline mode when the device is genuinely disconnected
+          // or the Supabase host cannot be reached. A reachable service plus a
+          // missing session means the user needs to sign in again.
+          const reachable = navigator.onLine ? await isSupabaseReachable() : false;
+          if(!navigator.onLine || !reachable) restoreRememberedDevice();
+          else if(localStorage.getItem(OFFLINE_LAST_USER_KEY)) showSignInForExpiredSession();
+          else { setOfflineMode(false); setLoading(false); }
         }
       },0);
     });
-    // If auth initialisation itself stalls, do not strand the installed POS on
-    // a secure-startup screen. Fall back to local encrypted data only.
-    startupFallbackTimer = window.setTimeout(() => {
-      if(!authEventSeen) restoreRememberedDevice();
-    },3000);
+    // Recover gracefully if auth initialisation itself stalls. Verify service
+    // reachability before choosing between the saved offline workspace and sign-in.
+    startupFallbackTimer = window.setTimeout(async () => {
+      if(authEventSeen) return;
+      const reachable = navigator.onLine ? await isSupabaseReachable() : false;
+      if(authEventSeen) return;
+      if(!navigator.onLine || !reachable) restoreRememberedDevice();
+      else {
+        const {data:{session:restoredSession}} = await supabase.auth.getSession();
+        if(authEventSeen) return;
+        if(restoredSession?.user?.id) {
+          setSession(restoredSession);
+          setUserEmail(restoredSession.user.email || "");
+          localStorage.setItem(OFFLINE_LAST_USER_KEY,restoredSession.user.id);
+          localStorage.setItem(OFFLINE_LAST_EMAIL_KEY,restoredSession.user.email || "");
+          void loadBusiness(restoredSession.user.id,false,String(restoredSession.user.user_metadata?.business_name||""));
+        } else if(localStorage.getItem(OFFLINE_LAST_USER_KEY)) showSignInForExpiredSession();
+        else { setOfflineMode(false); setLoading(false); }
+      }
+    },5000);
     return () => {
       if(startupFallbackTimer!==undefined) window.clearTimeout(startupFallbackTimer);
       subscription.unsubscribe();
@@ -322,12 +385,35 @@ export default function Home() {
   },[supabase,loadBusiness]);
 
   async function signIn(e:FormEvent) {
-    e.preventDefault(); setBusy(true); setError("");
-    const {error} = await supabase.auth.signInWithPassword({email:email.trim(),password});
+    e.preventDefault(); setError(""); setResetNotice("");
+    if(!captchaToken){setError("Complete the security check before signing in.");return;}
+    setBusy(true);
+    const {error} = await supabase.auth.signInWithPassword({email:email.trim(),password,options:{captchaToken}});
     if(error) setError(error.message);
+    setBusy(false); setCaptchaToken(""); setCaptchaResetKey(value=>value+1);
+  }
+  async function registerBusiness(e:FormEvent) {
+    e.preventDefault();
+    const company=registrationBusiness.trim(), person=registrationName.trim(), mail=email.trim();
+    if(company.length<2){setError("Enter your business name.");return;}
+    if(person.length<2){setError("Enter your full name.");return;}
+    if(password.length<8){setError("Choose a password with at least 8 characters.");return;}
+    if(!captchaToken){setError("Complete the security check before creating your business account.");return;}
+    setBusy(true);setError("");setResetNotice("");
+    const {data,error}=await supabase.auth.signUp({email:mail,password,options:{captchaToken,emailRedirectTo:window.location.origin+"/",data:{full_name:person,business_name:company,username:person}}});
+    if(error){setError(error.message);setBusy(false);setCaptchaToken("");setCaptchaResetKey(value=>value+1);return;}
+    setCaptchaToken("");setCaptchaResetKey(value=>value+1);
+    if(data.session){
+      // The authenticated session listener provisions the tenant through the
+      // existing SECURITY DEFINER RPC, avoiding duplicate organisation rows.
+      setResetNotice("Your account is ready. Setting up your private business workspace…");
+    } else {
+      setAuthMode("signin");
+      setResetNotice("Registration received. Check your email to verify your address, then sign in. Your business workspace will be created automatically.");
+    }
     setBusy(false);
   }
-  async function sendPasswordReset(){if(!email.trim()){setError("Enter your employee email address first.");return;}setBusy(true);setError("");setResetNotice("");const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:"https://ihsan-sweets-supplies.vercel.app/reset-password"});if(error)setError(error.message);else setResetNotice("If this email belongs to an active account, a password reset link has been sent. Open it on this device, then change your password in Settings.");setBusy(false);}
+  async function sendPasswordReset(){if(!email.trim()){setError("Enter your email address first.");return;}if(!captchaToken){setError("Complete the security check before requesting a password reset.");return;}setBusy(true);setError("");setResetNotice("");const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{captchaToken,redirectTo:window.location.origin+"/reset-password"});if(error)setError(error.message);else setResetNotice("If this email belongs to an active account, a password reset link has been sent. Open it on this device, then change your password in Settings.");setBusy(false);setCaptchaToken("");setCaptchaResetKey(value=>value+1);}
   useEffect(()=>{
     const handleOffline=()=>setOfflineMode(true);
     const handleOnline=()=>{if(session?.user.id) void loadBusiness(activeUserId); else setOfflineMode(false);};
@@ -335,7 +421,7 @@ export default function Home() {
     return ()=>{window.removeEventListener("offline",handleOffline);window.removeEventListener("online",handleOnline);};
   },[session,loadBusiness]);
 
-  async function signOut() { if(!window.confirm("Log out of Ihsan Sweets & Supplies on this device?")) return; localStorage.removeItem(OFFLINE_LAST_USER_KEY); localStorage.removeItem(OFFLINE_LAST_EMAIL_KEY); setOfflineUserId(""); await supabase.auth.signOut(); setProfileOpen(false); setModule("overview"); setPermissions({}); setRole(""); setOfflineMode(false); setRows([]); setOrgId(""); }
+  async function signOut() { if(!window.confirm("Log out of "+orgName+" on this device?")) return; localStorage.removeItem(OFFLINE_LAST_USER_KEY); localStorage.removeItem(OFFLINE_LAST_EMAIL_KEY); setOfflineUserId(""); await supabase.auth.signOut(); setProfileOpen(false); setModule("overview"); setPermissions({}); setRole(""); setOfflineMode(false); setRows([]); setOrgId(""); }
   useEffect(()=>{if(session?.user){setAccountUsername(String(session.user.user_metadata?.username||session.user.email?.split("@")[0]||""));}},[session?.user?.id,session?.user?.user_metadata?.username,session?.user?.email]);
   async function saveAccountUsername(){const next=accountUsername.trim();if(!/^[a-zA-Z0-9 ._-]{3,32}$/.test(next)){setAccountNameMessage("Use 3–32 letters, numbers, spaces, dots, underscores or hyphens.");return;}if(!session?.user){setAccountNameMessage("Sign in online to edit your account name.");return;}setAccountNameBusy(true);setAccountNameMessage("");const {data,error}=await supabase.auth.updateUser({data:{...session.user.user_metadata,username:next}});setAccountNameBusy(false);if(error){setAccountNameMessage(error.message);return;}if(data.user)setSession(current=>current?({...current,user:data.user!} as Session):current);setAccountNameEditing(false);setAccountNameMessage("Account name updated.");}
 
@@ -496,11 +582,32 @@ export default function Home() {
   const title = module==="outstanding"?"Outstanding balances":NAV.flatMap(g=>g.items).find(i=>i.id===module)?.label || "Overview";
 
   const activeUserId=session?.user.id || offlineUserId;
-  const businessLogoUrl=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||BRAND_LOGO_URL);
-   if(!session && !offlineMode) return <main className="login-page"><div className="login-art"><div className="login-brand"><img className="brand-mark" src={BRAND_LOGO_URL} alt="Ihsan Sweets & Supplies — Shop Sell Grow"/></div><div className="art-copy"><span className="eyebrow">BUSINESS MANAGEMENT, REIMAGINED</span><h1>One clear view.<br/><em>Every business move.</em></h1><p>A connected workspace for your sales, inventory, customers and team.</p><div className="art-orbit"><div className="orbit-core">ISS</div><span className="orbit-chip chip-one">Sales</span><span className="orbit-chip chip-two">Inventory</span><span className="orbit-chip chip-three">People</span></div></div><div className="art-foot">IHSAN SWEETS & SUPPLIES · RETAIL & WHOLESALE</div></div><section className="login-side"><div className="login-form-wrap"><div className="mobile-brand"><img className="brand-mark" src={BRAND_LOGO_URL} alt="Ihsan Sweets & Supplies logo"/><span>IHSAN <b>SWEETS &amp; SUPPLIES</b></span></div><div className="form-kicker">WELCOME BACK</div><h2>Sign in to your workspace</h2><p className="muted">Use your existing Ihsan Sweets & Supplies employee login.</p><form onSubmit={signIn} className="login-form"><label htmlFor="login-email">Email address</label><input id="login-email" type="email" autoComplete="username" autoCapitalize="none" inputMode="email" required placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}/><label htmlFor="login-password">Password</label><input id="login-password" type="password" autoComplete="current-password" required placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)}/>{error&&<div className="error-box">{error}</div>}{resetNotice&&<div className="pos-success">{resetNotice}</div>}<button className="primary-btn" disabled={busy}>{busy?"Signing in…":"Sign in securely"} <span>→</span></button><button type="button" className="login-reset-link" disabled={busy} onClick={sendPasswordReset}>Forgot password? Send a reset link</button></form><div className="login-security"><span>⌑</span> Secure sign-in · Your existing business data stays in place</div><div className="login-help">Need access? Ask your Ihsan Sweets & Supplies owner to create your employee account.</div></div><div className="login-bottom">© {new Date().getFullYear()} Ihsan Sweets & Supplies</div></section></main>;
+  const customBusinessLogoUrl=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||"").trim();
+  const businessLogoUrl=customBusinessLogoUrl||(orgName.trim().toLowerCase()==="ihsan sweets & supplies"?BRAND_LOGO_URL:"");
+   if(!session && !offlineMode) return <main className="login-page m-business-auth">
+    <div className="login-art"><div className="login-brand"><div className="mbc-brand-mark">M</div><span>MY BUSINESS <b>CHOICE</b></span></div>
+      <div className="art-copy"><span className="eyebrow">THE BUSINESS OPERATING PLATFORM</span><h1>Run your business.<br/><em>On your terms.</em></h1><p>Sales, stock, customers, purchasing, teams and financial control — together in one secure workspace.</p>
+        <div className="mbc-feature-list"><span>✓ Point of sale & checkout</span><span>✓ Inventory & purchasing</span><span>✓ Customer and supplier ledgers</span><span>✓ Reports, branches & team access</span></div></div>
+      <div className="art-foot">ONE PLATFORM · EVERY BUSINESS · YOUR DATA STAYS YOURS</div></div>
+    <section className="login-side"><div className="login-form-wrap"><div className="mobile-brand mbc-mobile-brand"><div className="mbc-brand-mark">M</div><span>MY BUSINESS <b>CHOICE</b></span></div>
+      <div className="form-kicker">{authMode==="signup"?"START YOUR WORKSPACE":"WELCOME BACK"}</div><h2>{authMode==="signup"?"Create your business account":"Sign in to your workspace"}</h2>
+      <p className="muted">{authMode==="signup"?"Register your business to get a private workspace for your team and records.":"Access your business workspace securely."}</p>
+      <form onSubmit={authMode==="signup"?registerBusiness:signIn} className="login-form">
+        {authMode==="signup"&&<><label htmlFor="register-person">Your full name</label><input id="register-person" type="text" autoComplete="name" required minLength={2} placeholder="e.g. Ahmed Khan" value={registrationName} onChange={e=>setRegistrationName(e.target.value)}/><label htmlFor="register-business">Business name</label><input id="register-business" type="text" autoComplete="organization" required minLength={2} placeholder="e.g. ABC Traders" value={registrationBusiness} onChange={e=>setRegistrationBusiness(e.target.value)}/></>}
+        <label htmlFor="login-email">Email address</label><input id="login-email" type="email" autoComplete="username" autoCapitalize="none" inputMode="email" required placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}/>
+        <label htmlFor="login-password">Password</label><input id="login-password" type="password" autoComplete={authMode==="signup"?"new-password":"current-password"} required minLength={authMode==="signup"?8:1} placeholder={authMode==="signup"?"At least 8 characters":"Enter your password"} value={password} onChange={e=>setPassword(e.target.value)}/>
+        <TurnstileCaptcha key={captchaResetKey} siteKey={turnstileSiteKey} onToken={setCaptchaToken}/>
+        {error&&<div className="error-box" role="alert">{error}</div>}{resetNotice&&<div className="pos-success" role="status">{resetNotice}</div>}
+        <button className="primary-btn" disabled={busy}>{busy?(authMode==="signup"?"Creating workspace…":"Signing in…"):(authMode==="signup"?"Create my business workspace":"Sign in securely")} <span>→</span></button>
+        {authMode==="signin"&&<button type="button" className="login-reset-link" disabled={busy} onClick={sendPasswordReset}>Forgot password? Send a reset link</button>}
+      </form>
+      <div className="mbc-auth-switch">{authMode==="signup"?"Already have an account?":"New to My Business Choice?"} <button type="button" disabled={busy} onClick={()=>{setAuthMode(authMode==="signup"?"signin":"signup");setError("");setResetNotice("");setCaptchaToken("");setCaptchaResetKey(value=>value+1);}}>{authMode==="signup"?"Sign in":"Create a business account"}</button></div>
+      <div className="login-security"><span>⌑</span> Secure sign-in · Each business has a separate private workspace</div>
+      <div className="login-help">Your business data is isolated from every other registered business. Existing Ihsan Sweets & Supplies records remain in their own workspace.</div>
+    </div><div className="login-bottom">© {new Date().getFullYear()} My Business Choice · Business management, made clear</div></section></main>;
 
   return <main className={"app-shell "+(mobileNav?"mobile-nav-open":"")}>
-    <aside className={"sidebar "+(mobileNav?"sidebar-open":"")}><div className="side-brand"><img className="brand-mark" src={businessLogoUrl} alt="Ihsan Sweets & Supplies — Shop Sell Grow"/><button className="mobile-close" onClick={()=>setMobileNav(false)}>×</button></div>
+    <aside className={"sidebar "+(mobileNav?"sidebar-open":"")}><div className="side-brand">{businessLogoUrl?<img className="brand-mark" src={businessLogoUrl} alt={orgName+" logo"}/>:<div className="brand-mark" aria-label={orgName} style={{display:"grid",placeItems:"center",fontSize:19,fontWeight:900,color:"#0F2D4A",background:"#EAF0F6",borderRadius:10}}>{orgName.split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase()}</div>}<button className="mobile-close" onClick={()=>setMobileNav(false)}>×</button></div>
       <div className="workspace-switch"><span className="workspace-dot"></span><div><small>WORKSPACE</small><strong>{orgName}</strong></div><span className="switch-caret">⌄</span></div>
       <nav>{visibleNav.map(group=><div className="nav-group" key={group.group}><div className="nav-caption">{group.group}</div>{group.items.map(item=><button key={item.id} className={"nav-item "+(module===item.id?"active":"")} onClick={()=>{if(item.id==="sales")setSalesStartTab("new");setModule(item.id);setMobileNav(false);setQuery("");}}><span className="nav-icon">{item.icon}</span><span>{item.label}</span>{item.id==="sales"&&<small className="nav-tag">POS</small>}</button>)}</div>)}</nav>
       <div className="sidebar-bottom"><div className="sync-state"><span className={offlineMode?"sync-dot sync-dot-offline":"sync-dot"}></span><div><b>{offlineMode?"Offline mode":"Cloud connected"}</b><small>{offlineMode?"Pending sales sync when online":"Supabase live data"}</small></div></div><div className="user-card"><div className="avatar">{(userEmail[0]||"E").toUpperCase()}</div><div className="user-meta"><b>{String(session?.user.user_metadata?.username||userEmail.split("@")[0]||"Team member")}</b><small>{role||"Staff"}</small></div><button title="Sign out" onClick={signOut}>↗</button></div></div>
@@ -520,15 +627,15 @@ export default function Home() {
       <div className="page-content">
         {offlineMode&&<div className="offline-mode-banner" role="status">OFFLINE MODE · All sections are available using this device’s last saved business records. Some changes still need an internet connection and will not be posted until synced.</div>}
         {error&&<div className={offlineMode?"offline-mode-notice":"notice-error"}>{error}</div>}
-        {module==="sync"?<section style={{display:"grid",gap:18}}><div className="welcome-row"><div><div className="section-kicker">DATA PROTECTION</div><h1>Sync monitor</h1><p>Monitor pending sales and offline changes. Your existing device records are preserved.</p></div><button className="primary-btn" onClick={()=>runSafeSync()} disabled={syncBusy||!syncOnline}>{syncBusy?"Synchronising…":"↻ Sync now"}</button></div><section className="panel" style={{padding:22,display:"grid",gap:16}}><div style={{display:"flex",alignItems:"center",gap:10}}><span style={{width:11,height:11,borderRadius:20,background:syncOnline?"#168653":"#c47b27"}}/><div><b>{syncOnline?"Internet connection available":"Offline — records saved on this device"}</b><div style={{color:"#667085",fontSize:13,marginTop:4}}>{offlineMode?"Using your encrypted offline workspace":"Cloud sync can run when a connection is available"}</div></div></div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:12}}><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Pending sales</small><h2 style={{fontSize:30,margin:"6px 0"}}>{pendingSalesCount}</h2><small style={{color:pendingSalesFailed?"#b45309":"#687386"}}>{pendingSalesFailed} need attention</small></div><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Pending offline changes</small><h2 style={{fontSize:30,margin:"6px 0"}}>{pendingChangesCount}</h2><small style={{color:"#687386"}}>Product and business record updates</small></div><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Last successful sync</small><h2 style={{fontSize:17,margin:"12px 0"}}>{lastSyncAt?new Date(lastSyncAt).toLocaleString("en-PK"):"Not recorded in this session"}</h2><small style={{color:"#687386"}}>No local records are deleted by this screen</small></div></div>{syncMessage&&<div role="status" style={{padding:13,borderRadius:10,background:"#f4f7fb",color:"#26364d"}}>{syncMessage}</div>}<div style={{fontSize:13,color:"#667085",lineHeight:1.7}}>The POS also retries pending sales when it is open and the connection returns. Use <b>Sync now</b> to process queued records from this screen. Failed records stay on this device for review; they are not silently discarded.</div></section></section>:module==="overview"?<><div className="welcome-row dashboard-welcome-row"><div><div className="section-kicker">BUSINESS OVERVIEW</div><h1>Good {Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(now))<12?"morning":Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(now))<18?"afternoon":"evening"} <span>👋</span></h1><p>Here’s what’s happening across {orgName} today.</p><div className="dashboard-hero-meta"><span className={offlineMode?"offline":"online"}>{offlineMode?"OFFLINE SNAPSHOT":"BUSINESS WORKSPACE"}</span><span>{pakistanDateLabel(todayKey,{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</span></div></div><button className="outline-btn dashboard-refresh-btn" onClick={()=>activeUserId&&loadBusiness(activeUserId)}>↻ <span>Refresh data</span></button></div>
+        {module==="reports"?<ReportsWorkspace rows={scopedRows}/>:module==="sync"?<section style={{display:"grid",gap:18}}><div className="welcome-row"><div><div className="section-kicker">DATA PROTECTION</div><h1>Sync monitor</h1><p>Monitor pending sales and offline changes. Your existing device records are preserved.</p></div><button className="primary-btn" onClick={()=>runSafeSync()} disabled={syncBusy||!syncOnline}>{syncBusy?"Synchronising…":"↻ Sync now"}</button></div><section className="panel" style={{padding:22,display:"grid",gap:16}}><div style={{display:"flex",alignItems:"center",gap:10}}><span style={{width:11,height:11,borderRadius:20,background:syncOnline?"#168653":"#c47b27"}}/><div><b>{syncOnline?"Internet connection available":"Offline — records saved on this device"}</b><div style={{color:"#667085",fontSize:13,marginTop:4}}>{offlineMode?"Using your encrypted offline workspace":"Cloud sync can run when a connection is available"}</div></div></div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:12}}><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Pending sales</small><h2 style={{fontSize:30,margin:"6px 0"}}>{pendingSalesCount}</h2><small style={{color:pendingSalesFailed?"#b45309":"#687386"}}>{pendingSalesFailed} need attention</small></div><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Pending offline changes</small><h2 style={{fontSize:30,margin:"6px 0"}}>{pendingChangesCount}</h2><small style={{color:"#687386"}}>Product and business record updates</small></div><div style={{padding:16,border:"1px solid #e7eaf0",borderRadius:12}}><small style={{color:"#687386"}}>Last successful sync</small><h2 style={{fontSize:17,margin:"12px 0"}}>{lastSyncAt?new Date(lastSyncAt).toLocaleString("en-PK"):"Not recorded in this session"}</h2><small style={{color:"#687386"}}>No local records are deleted by this screen</small></div></div>{syncMessage&&<div role="status" style={{padding:13,borderRadius:10,background:"#f4f7fb",color:"#26364d"}}>{syncMessage}</div>}<div style={{fontSize:13,color:"#667085",lineHeight:1.7}}>The POS also retries pending sales when it is open and the connection returns. Use <b>Sync now</b> to process queued records from this screen. Failed records stay on this device for review; they are not silently discarded.</div></section></section>:module==="overview"?<><div className="welcome-row dashboard-welcome-row"><div><div className="section-kicker">BUSINESS OVERVIEW</div><h1>Good {Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(now))<12?"morning":Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(now))<18?"afternoon":"evening"} <span>👋</span></h1><p>Here’s what’s happening across {orgName} today.</p><div className="dashboard-hero-meta"><span className={offlineMode?"offline":"online"}>{offlineMode?"OFFLINE SNAPSHOT":"BUSINESS WORKSPACE"}</span><span>{pakistanDateLabel(todayKey,{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</span></div></div><button className="outline-btn dashboard-refresh-btn" onClick={()=>activeUserId&&loadBusiness(activeUserId)}>↻ <span>Refresh data</span></button></div>
           {loading?<div className="loading-panel">Loading your live business data…</div>:<><section className="dashboard-range-toolbar"><div className="dashboard-range-heading"><b>REPORT PERIOD</b><span>{periodLabel}</span></div><div className="dashboard-range-controls"><button type="button" className={dashboardRange==="today"?"active":""} onClick={()=>setDashboardRange("today")}>Today</button><button type="button" className={dashboardRange==="week"?"active":""} onClick={()=>setDashboardRange("week")}>7 days</button><button type="button" className={dashboardRange==="month"?"active":""} onClick={()=>setDashboardRange("month")}>This month</button><button type="button" className={dashboardRange==="lastMonth"?"active":""} onClick={()=>setDashboardRange("lastMonth")}>Last month</button><button type="button" className={dashboardRange==="custom"?"active":""} onClick={()=>setDashboardRange("custom")}>Custom</button></div>{dashboardRange==="custom"&&<div className="dashboard-custom-dates"><label>From <input type="date" value={customStart||currentMonthStart} onChange={e=>setCustomStart(e.target.value)}/></label><label>To <input type="date" value={customEnd||todayKey} onChange={e=>setCustomEnd(e.target.value)}/></label></div>}{!rangeIsValid&&<p className="dashboard-range-error">Start date must be on or before end date.</p>}</section><div className="dashboard-section-heading"><div><span>PERFORMANCE SNAPSHOT</span><p>Key business figures for the selected period</p></div><small>Tap any card to open details</small></div><div className="metrics-grid"><Metric label="Sales in period" value={money(monthTotal)} icon="↗" tone="gold" note={monthSales.length+" recorded invoices · including tax"} onClick={()=>{setSalesStartTab("history");setModule("sales");setQuery("");}}/><Metric label="Payments received in period" value={money(monthCashReceived)} icon="＄" tone="green" note="Recorded customer payments collected during this period" onClick={()=>{setModule("payments");setQuery("");}}/><Metric label="Customer advances applied" value={money(monthAdvanceApplied)} icon="↗" tone="blue" note="Existing customer credit used to settle invoices; not new cash" onClick={()=>{setModule("payments");setQuery("");}}/><Metric label="Legacy / unallocated paid" value={money(monthUnallocatedPaid)} icon="!" tone={monthUnallocatedPaid>0?"blue":"green"} note="Invoice amounts marked paid without a matching payment or advance record" onClick={()=>{setModule("reports");setQuery("");}}/><Metric label="Gross profit in period" value={monthGrossProfit===null?"Incomplete":money(monthGrossProfit)} icon="◈" tone={monthGrossProfit===null?"blue":"green"} note={monthGrossProfit===null?missingCostSales.length+" invoices need saved item cost":"Invoice profit after recorded returns · saved item costs only"} onClick={()=>{setSalesStartTab("history");setModule("sales");setQuery("");}}/><Metric label="Net profit in period" value={monthNetProfit===null?"Incomplete":money(monthNetProfit)} icon="↗" tone={monthNetProfit===null?"blue":monthNetProfit>=0?"green":"blue"} note={monthNetProfit===null?"Cannot verify until item costs are available":"Gross profit less recorded operating expenses"} onClick={()=>{setModule("expenses");setQuery("");}}/><Metric label="Outstanding balance" value={money(outstanding)} icon="◷" tone="blue" note="Across active recorded invoices" onClick={()=>{setModule("outstanding");setQuery("");}}/><Metric label="Dues on period invoices" value={money(monthOutstanding)} icon="◷" tone="blue" note="Unpaid balance on invoices in this period" onClick={()=>{setModule("outstanding");setQuery("");}}/><Metric label="Stock cost value" value={money(stockCostValue)} icon="▤" tone="violet" note="Current on-hand qty × current product cost" onClick={()=>{setModule("stockvalue");setQuery("");}}/><Metric label="Active branches" value={String(branches.filter(b=>b.active!==false).length)} icon="⌖" tone="green" note={branches.length+" total branches"} onClick={()=>{setModule("branches");setQuery("");}}/></div>
           <div className="dashboard-grid"><section className="panel chart-panel"><div className="panel-head"><div><h3>Sales activity</h3><p>Daily invoice totals · last 7 days</p></div><span className="panel-badge">THIS WEEK</span></div><div className="chart-total">{money(daily.reduce((n,d)=>n+d.total,0))}<small>Recorded sales</small></div><div className="bar-chart">{daily.map(d=>{const key=d.key;return <button type="button" className={"bar-col bar-select "+(selectedActivityDate===key?"active":"")} key={key} onClick={()=>setSelectedActivityDate(selectedActivityDate===key?"":key)} title={"View sales for "+pakistanDateLabel(key,{day:"2-digit",month:"short",year:"numeric"})+" · "+money(d.total)}><div className="bar-track"><div className="bar-fill" style={{height:Math.max(4,d.total/maxDaily*100)+"%"}}></div></div><small>{d.label}</small></button>;})}</div>{selectedActivityDate&&<div className="activity-drilldown"><div className="panel-head"><div><h4>Sales on {pakistanDateLabel(selectedActivityDate,{day:"2-digit",month:"short",year:"numeric"})}</h4><p>{selectedDaySales.length} invoices · {money(selectedDaySales.reduce((sum,s)=>sum+amount(s.total),0))}</p></div><button className="text-action" onClick={()=>setSelectedActivityDate("")}>Close</button></div>{selectedDaySales.map((s,i)=><div className="activity-sale-row" key={s.id||i}><span><b>{s.invoiceNo||"Invoice"}</b><small>{s.customerName||"Walk-in"} · {s.branchName||"—"} · {s.date?new Date(s.date).toLocaleTimeString("en-PK",{timeZone:"Asia/Karachi"}):"—"}</small></span><strong>{money(amount(s.total))}</strong></div>)}{!selectedDaySales.length&&<div className="empty-inline">No sales were recorded on this date.</div>}</div>}</section>
           <section className="panel stock-panel"><div className="panel-head"><div><h3>Stock attention</h3><p>Low stock and batches expiring within 30 days</p></div><button className="text-action" onClick={()=>setModule("products")}>View stock →</button></div><div className="stock-summary"><div className="stock-number">{(lowStock.length+expiryAlerts.length).toString().padStart(2,"0")}</div><div><b>{lowStock.length||expiryAlerts.length?"Needs a look":"All clear"}</b><small>{lowStock.length||expiryAlerts.length?`${lowStock.length} low-stock items · ${expiredBatchCount} expired · ${expiringWithin7DaysCount} due within 7 days · ${expiring8To30DaysCount} due in 8–30 days`:"No low-stock or near-expiry batches currently need attention"}</small></div></div><div className="stock-list">{lowStock.slice(0,3).map((p,i)=><div className="stock-row" key={p.id||i}><span className="stock-avatar">{String(p.name||"P").slice(0,1).toUpperCase()}</span><div className="stock-name"><b>{p.name||"Unnamed product"}</b><small>Low stock · {p.sku||"No SKU"}</small></div><span className="stock-qty">{amount(p.qty)} <small>{p.unit||"units"}</small></span></div>)}{expiryAlerts.slice(0,4).map((b,i)=><div className="stock-row expiry-attention" key={String((b as any).id||(b as any).batchNo||i)}><span className="stock-avatar">!</span><div className="stock-name"><b>{b.productName||b.name||"Product batch"}</b><small>{(b as any).batchNo||"Batch"} · {b.daysToExpiry<0?"Expired":b.daysToExpiry===0?"Expires today":"Expires in "+b.daysToExpiry+" days"}</small></div><span className="stock-qty">{amount(b.remainingQty??b.qty)} <small>{b.unit||"units"}</small></span></div>)}{!lowStock.length&&!expiryAlerts.length&&<div className="empty-inline">No low-stock or near-expiry batches currently need attention.</div>}</div></section></div>
           <section className="panel branch-performance-panel"><div className="panel-head"><div><h3>Branch performance</h3><p>Sales, cash received and customer dues · {monthLabel}</p></div><span className="panel-badge">{branchPerformance.length} BRANCHES</span></div>{branchPerformance.length?<div className="branch-performance-list">{branchPerformance.map((b,i)=><div className="branch-performance-row" key={b.id||b.name}><div className="branch-performance-main"><div className="branch-performance-name"><span className="branch-rank">{i+1}</span><b>{b.name}</b><small>{b.count} invoices</small></div><strong>{money(b.sales)}</strong></div><div className="branch-performance-track"><span style={{width:(b.sales/maxBranchSales*100)+"%"}}/></div><div className="branch-performance-meta"><span>Payments received <b>{money(b.cash)}</b></span><span>Customer dues <b>{money(b.due)}</b></span></div></div>)}</div>:<div className="empty-inline">No active branches are available for this account.</div>}</section>
           <section className="panel recent-panel"><div className="panel-head"><div><h3>Recent sales</h3><p>Latest recorded invoices from your business</p></div><button className="text-action" onClick={()=>{setSalesStartTab("history");setModule("sales");}}>All sales →</button></div><div className="table-wrap"><table><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>DATE</th><th>PAYMENT STATUS</th><th className="align-right">TOTAL</th></tr></thead><tbody>{recent.map((s,i)=><tr key={s.id||i}><td><b className="invoice-id">{s.invoiceNo||"Invoice"}</b></td><td>{s.customerName||"Walk-in Customer"}</td><td>{dateLabel(s.date)}</td><td><span className={"status "+(amount(s.balance)>0?"pending":"paid")}>{amount(s.balance)>0?"Balance due":"Settled"}</span></td><td className="align-right amount-cell">{money(amount(s.total))}</td></tr>)}{!recent.length&&<tr><td colSpan={5} className="empty-cell">No sales have been recorded yet.</td></tr>}</tbody></table></div></section></>}</>
-        :<><div className="welcome-row"><div><div className="section-kicker">IHSAN SWEETS & SUPPLIES / WORKSPACE</div><h1>{title}</h1><p>{offlineMode?"Create POS sales from the last saved catalogue. Sales remain pending until cloud synchronisation.":module==="sales"?"Create sales, manage invoice history, restore open orders and convert quotations.":module==="employees"?"Employee profiles, attendance, leave and payroll records.":module==="reports"?"Business reporting built from your existing records.":"Browse your existing business records securely."}</p></div>{COLLECTION[module]&&<span className="record-count">{moduleRows.length} records</span>}</div>
-          {module==="stockvalue" ? <StockValueWorkspace rows={scopedRows}/> : module==="outstanding" ? <OutstandingWorkspace rows={scopedRows}/> : module==="cashregister" ? <CashRegisterWorkspace orgId={orgId} userId={activeUserId} cashier={userEmail||activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="sales" ? <POSWorkspace key={salesStartTab+":"+ownerBranchId} initialTab={salesStartTab} orgId={orgId} userId={activeUserId} cashier={userEmail || activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)} onModuleChange={setModule} onExit={signOut} accountName={accountUsername}/> : module==="products" ? <><ProductManager orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} allRows={rows} selectedBranchId={ownerBranchId==="all"?"":ownerBranchId} onSaved={()=>loadBusiness(activeUserId)} onSectionChange={setProductSection}/>{productSection==="transfer"&&<TransferWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/>}</> : module==="customers" ? <CustomerWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="transfers" ? <TransferWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="payments" ? <PaymentWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="returns" ? <ReturnsWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="purchases" ? <PurchaseWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="suppliers" ? <SupplierWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="expenses" ? <ExpenseWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="branches" ? <BranchWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="employees" ? <PeopleWorkspace orgId={orgId} userId={activeUserId} role={role} rows={scopedRows} onRefresh={()=>loadBusiness(activeUserId)}/> : module==="reports" ? <ReportsWorkspace rows={scopedRows}/> : module==="settings" ? <SettingsWorkspace rows={scopedRows} orgName={orgName} orgId={orgId} userId={activeUserId} role={role} onRefresh={()=>loadBusiness(activeUserId)}/> : module==="recyclebin" ? <RecycleBinWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : COLLECTION[module]?<section className="panel data-panel"><div className="data-toolbar"><div><h3>{title}</h3><p>Live records from your existing Ihsan Sweets & Supplies database</p></div><input className="search-input" placeholder="Search records…" value={query} onChange={e=>setQuery(e.target.value)}/></div><div className="table-wrap"><table><thead><tr>{(module==="payments"?["RECEIPT","CUSTOMER","DATE","METHOD","AMOUNT"]:module==="transfers"?["TRANSFER","PRODUCT","FROM","TO","QUANTITY"]:["RECORD","DETAILS","DATE"]).map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{filteredRows.map((r,i)=><RecordTableRow key={r.id||r.invoiceNo||r.sku||i} module={module} row={r}/>) }{!filteredRows.length&&<tr><td colSpan={6} className="empty-cell">{query?"No matching records.":"No records in this section yet."}</td></tr>}</tbody></table></div></section>:<section className="module-placeholder"><div className="placeholder-icon">▤</div><div className="section-kicker">MODULE FOUNDATION</div><h2>{title} workspace</h2><p>This section is part of the new Ihsan Sweets & Supplies application. Its existing database and permission model have been retained. The full create, edit and approval workflows are being implemented in the next development stage.</p><div className="placeholder-chips"><span>Existing Supabase</span><span>Role-aware access</span><span>Responsive workspace</span></div></section>}</>}
-      </div><footer className="app-footer"><span>IHSAN SWEETS & SUPPLIES</span><span>Secure business workspace · Powered by Ihsan Sweets & Supplies</span></footer>
+        :<><div className="welcome-row"><div><div className="section-kicker">{orgName.toUpperCase()} / WORKSPACE</div><h1>{title}</h1><p>{offlineMode?"Create POS sales from the last saved catalogue. Sales remain pending until cloud synchronisation.":module==="sales"?"Create sales, manage invoice history, restore open orders and convert quotations.":module==="employees"?"Employee profiles, attendance, leave and payroll records.":"Browse your existing business records securely."}</p></div>{COLLECTION[module]&&<span className="record-count">{moduleRows.length} records</span>}</div>
+          {module==="stockvalue" ? <StockValueWorkspace rows={scopedRows}/> : module==="outstanding" ? <OutstandingWorkspace rows={scopedRows}/> : module==="cashregister" ? <CashRegisterWorkspace orgId={orgId} userId={activeUserId} cashier={userEmail||activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="sales" ? <POSWorkspace key={salesStartTab+":"+ownerBranchId} initialTab={salesStartTab} orgId={orgId} userId={activeUserId} cashier={userEmail || activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)} onModuleChange={setModule} onExit={signOut} accountName={accountUsername}/> : module==="products" ? <><ProductManager orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} allRows={rows} selectedBranchId={ownerBranchId==="all"?"":ownerBranchId} onSaved={()=>loadBusiness(activeUserId)} onSectionChange={setProductSection}/>{productSection==="transfer"&&<TransferWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/>}</> : module==="customers" ? <CustomerWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="transfers" ? <TransferWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="payments" ? <PaymentWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="returns" ? <ReturnsWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="purchases" ? <PurchaseWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="suppliers" ? <SupplierWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="expenses" ? <ExpenseWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="branches" ? <BranchWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : module==="employees" ? <PeopleWorkspace orgId={orgId} userId={activeUserId} role={role} rows={scopedRows} onRefresh={()=>loadBusiness(activeUserId)}/> : module==="settings" ? <SettingsWorkspace rows={scopedRows} orgName={orgName} orgId={orgId} userId={activeUserId} role={role} onRefresh={()=>loadBusiness(activeUserId)}/> : module==="recyclebin" ? <RecycleBinWorkspace orgId={orgId} userId={activeUserId} role={role} branchIds={branchIds} rows={scopedRows} onSaved={()=>loadBusiness(activeUserId)}/> : COLLECTION[module]?<section className="panel data-panel"><div className="data-toolbar"><div><h3>{title}</h3><p>Live records from your business workspace</p></div><input className="search-input" placeholder="Search records…" value={query} onChange={e=>setQuery(e.target.value)}/></div><div className="table-wrap"><table><thead><tr>{(module==="payments"?["RECEIPT","CUSTOMER","DATE","METHOD","AMOUNT"]:module==="transfers"?["TRANSFER","PRODUCT","FROM","TO","QUANTITY"]:["RECORD","DETAILS","DATE"]).map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{filteredRows.map((r,i)=><RecordTableRow key={r.id||r.invoiceNo||r.sku||i} module={module} row={r}/>) }{!filteredRows.length&&<tr><td colSpan={6} className="empty-cell">{query?"No matching records.":"No records in this section yet."}</td></tr>}</tbody></table></div></section>:<section className="module-placeholder"><div className="placeholder-icon">▤</div><div className="section-kicker">MODULE FOUNDATION</div><h2>{title} workspace</h2><p>This section is part of My Business Choice. Your business data and permission model remain isolated in this workspace. The full create, edit and approval workflows are being implemented in the next development stage.</p><div className="placeholder-chips"><span>Existing Supabase</span><span>Role-aware access</span><span>Responsive workspace</span></div></section>}</>}
+      </div><footer className="app-footer"><span>{orgName.toUpperCase()}</span><span>Private business workspace · Powered by My Business Choice</span></footer>
     </section>
   </main>;
 }

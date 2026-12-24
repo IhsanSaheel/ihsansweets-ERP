@@ -92,24 +92,23 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
   if(busy)return;
   const name=customerName.trim(),phone=customerPhone.trim(),email=customerEmail.trim();
   if(name.length<2||name.length>120){setMessage("Enter a customer name between 2 and 120 characters.");return;}
-  if(!phone){setMessage("Customer phone number is required.");return;}
   const digits=phone.replace(/\D/g,"");
-  if(digits.length<7||digits.length>15){setMessage("Enter a valid phone number with 7 to 15 digits.");return;}
+  if(phone&&(digits.length<7||digits.length>15)){setMessage("Enter a valid phone number with 7 to 15 digits, or leave it blank.");return;}
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMessage("Enter a valid email address or leave it blank.");return;}
   let normalizedPhone=digits.startsWith("00")?digits.slice(2):digits;
   if(normalizedPhone.startsWith("0")&&normalizedPhone.length>=10&&normalizedPhone.length<=11)normalizedPhone="92"+normalizedPhone.slice(1);
   const normalizeExisting=(value:any)=>{let d=String(value||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("0")&&d.length>=10&&d.length<=11)d="92"+d.slice(1);return d;};
   // Check every saved profile, not the name-grouped directory. Older duplicate profiles can be hidden in the directory while the database still enforces phone uniqueness.
-  const phoneOwner=customerRecords.find(c=>normalizeExisting(c.phone)===normalizedPhone&&String(c.id||"")!==String(editingCustomer?.id||""));
+  const phoneOwner=normalizedPhone?customerRecords.find(c=>normalizeExisting(c.phone)===normalizedPhone&&String(c.id||"")!==String(editingCustomer?.id||"")):undefined;
   const sameCustomerOwner=phoneOwner&&customerNameKey(phoneOwner.name)===customerNameKey(name);
   if(phoneOwner&&!sameCustomerOwner){setMessage("This number is already assigned to a different customer profile ("+String(phoneOwner.name||"Unnamed customer")+"). Open that customer profile and verify the number before reassigning it.");return;}
-  // If an older duplicate profile for this same customer already owns the number, update that exact row.
-  // This avoids the database unique-phone guard rejecting an edit because the duplicate is hidden by name grouping.
-  const targetCustomerId=String(sameCustomerOwner?phoneOwner.id:(editingCustomer?.id||id()));
+  // A customer name is the account key; phone is optional contact information.
+  const sameNameOwner=!phoneOwner?customerRecords.find(c=>customerNameKey(c.name)===customerNameKey(name)&&String(c.id||"")!==String(editingCustomer?.id||"")):undefined;
+  const targetCustomerId=String(sameCustomerOwner?phoneOwner.id:(sameNameOwner?.id||editingCustomer?.id||id()));
   if(!pendingCustomerId.current||pendingCustomerId.current!==targetCustomerId)pendingCustomerId.current=targetCustomerId;
   const customerId=pendingCustomerId.current;
   const now=new Date().toISOString();
-  const data={id:customerId,name,phone,address:customerAddress.trim().slice(0,500),email,photoUrl:customerPhoto.trim(),notes:customerNotes.trim().slice(0,2000),active:true,createdAt:(sameCustomerOwner?phoneOwner.createdAt:editingCustomer?.createdAt)||now,updatedAt:now};
+  const data={...(sameNameOwner||sameCustomerOwner||editingCustomer||{}),id:customerId,name,phone,address:customerAddress.trim().slice(0,500),email,photoUrl:customerPhoto.trim(),notes:customerNotes.trim().slice(0,2000),active:true,createdAt:(sameCustomerOwner?phoneOwner.createdAt:sameNameOwner?.createdAt||editingCustomer?.createdAt)||now,updatedAt:now};
   setBusy(true);setMessage("Saving customer profile…");
   try{
    const saveLocally=async(reason:string)=>{
@@ -145,15 +144,17 @@ export function CustomerWorkspace({orgId,userId,role,rows,onSaved}:Props){
  function readCustomerPhoto(file?:File){if(!file)return;if(file.size>1024*1024){setMessage("Customer photo must be 1 MB or smaller.");return;}const reader=new FileReader();reader.onload=()=>setCustomerPhoto(String(reader.result||""));reader.onerror=()=>setMessage("Could not read the selected customer photo.");reader.readAsDataURL(file);}
  const dateKey=(v:any)=>{if(!v)return "";const raw=String(v);if(raw.length===10&&raw[4]==="-"&&raw[7]==="-")return raw;const d=new Date(v);return Number.isNaN(d.getTime())?"":pakistanDate(d);};const formatCustomerHistoryDate=(v:any)=>{if(!v)return "—";const raw=String(v);if(/^\d{4}-\d{2}-\d{2}$/.test(raw)){const d=new Date(raw+"T12:00:00Z");return Number.isNaN(d.getTime())?"—":d.toLocaleDateString("en-PK",{timeZone:"Asia/Karachi"});}const d=new Date(v);return Number.isNaN(d.getTime())?raw:d.toLocaleString("en-PK",{timeZone:"Asia/Karachi"});};
  const inRange=(v:any)=>{const d=dateKey(v);if(!d)return false;const now=new Date();const today=dateKey(now);if(period==="today")return d===today;if(period==="week"){const first=new Date(now);first.setDate(now.getDate()-6);return d>=dateKey(first)&&d<=today;}if(period==="month")return d.slice(0,7)===today.slice(0,7);if(period==="custom")return (!fromDate||d>=fromDate)&&(!toDate||d<=toDate);return true;};
- const remoteLedgerMatches=(c:any)=>!!remoteAccountLedger&&normalizeCustomerPhone(remoteAccountLedger.phoneNormalized||remoteAccountLedger.profile?.phone)===normalizeCustomerPhone(c?.phone);
- const customerSales=(c:any)=>remoteLedgerMatches(c)?(remoteAccountLedger.sales||[]):sales.filter(s=>normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(c.phone)||customerNameKey(s.customerName)===customerNameKey(c.name));
- const customerPayments=(c:any)=>remoteLedgerMatches(c)?(remoteAccountLedger.payments||[]):payments.filter(p=>normalizeCustomerPhone(p.customerPhone)===normalizeCustomerPhone(c.phone)||customerNameKey(p.customerName)===customerNameKey(c.name));
+ const remoteLedgerMatches=(c:any)=>!!remoteAccountLedger&&!!normalizeCustomerPhone(c?.phone)&&normalizeCustomerPhone(remoteAccountLedger.phoneNormalized||remoteAccountLedger.profile?.phone)===normalizeCustomerPhone(c?.phone);
+ const mergeLedgerRows=(remote:any[],local:any[])=>{const merged=new Map<string,any>();[...remote,...local].forEach((row:any,index:number)=>{const key=String(row.id||row.paymentId||row.record_id||row.invoiceNo||row.receiptNo||("row-"+index));const prior=merged.get(key);merged.set(key,prior?{...prior,...row}:row);});return Array.from(merged.values());};
+ const customerSales=(c:any)=>mergeLedgerRows(remoteLedgerMatches(c)?(remoteAccountLedger.sales||[]):[],sales.filter(s=>(!!normalizeCustomerPhone(c.phone)&&normalizeCustomerPhone(s.customerPhone)===normalizeCustomerPhone(c.phone))||customerNameKey(s.customerName)===customerNameKey(c.name)));
+ const customerPayments=(c:any)=>mergeLedgerRows(remoteLedgerMatches(c)?(remoteAccountLedger.payments||[]):[],payments.filter(p=>(!!normalizeCustomerPhone(c.phone)&&normalizeCustomerPhone(p.customerPhone)===normalizeCustomerPhone(c.phone))||customerNameKey(p.customerName)===customerNameKey(c.name)));
+ const customerCredits=(c:any)=>mergeLedgerRows(remoteLedgerMatches(c)?(remoteAccountLedger.credits||[]):[],credits.filter(x=>(x.key===c.key)||((!!normalizeCustomerPhone(c.phone))&&normalizeCustomerPhone(x.customerPhone)===normalizeCustomerPhone(c.phone))||customerNameKey(x.customerName)===customerNameKey(c.name)));
  async function openCustomerAccount(c:any){setAccount(c);setRemoteAccountLedger(null);setPeriod("all");setFromDate("");setToDate("");setActiveSection("account");const phone=String(c?.phone||"").trim();if(!phone)return;setBusy(true);setMessage("Loading complete company-wide customer history…");try{const {data,error}=await db.rpc("etihad_customer_lookup",{p_org_id:orgId,p_customer_phone:phone});if(error)throw error;if(data?.found){setRemoteAccountLedger(data);setMessage("Customer history loaded across all branches.");}else{setRemoteAccountLedger(null);setMessage("No saved customer or invoice history was found for this phone number.");}}catch(error:any){setMessage("Could not load company-wide customer history: "+(error?.message||"Please refresh and try again."));}finally{setBusy(false);}}
- const list=customers.filter(c=>(c.name+" "+c.phone).toLowerCase().includes(search.toLowerCase())).map(c=>{const inv=customerSales(c);const paid=customerPayments(c).reduce((a:number,p:any)=>a+(p.type==="sales_return_refund"?-num(p.amount):num(p.amount)),0);const grossOutstanding=inv.reduce((a:number,s:any)=>a+num(s.balance),0);const grossAdvance=credits.filter((x:any)=>x.key===c.key||x.customerPhone===c.phone).reduce((a:number,x:any)=>a+num(x.balance??0),0);const outstanding=Math.max(0,grossOutstanding-grossAdvance);const advance=Math.max(0,grossAdvance-grossOutstanding);return {...c,invoices:inv.length,sales:inv.reduce((a:number,s:any)=>a+num(s.total),0),outstanding,paid,advance,loyaltyPoints:Math.max(0,inv.reduce((sum:number,s:any)=>{const original=Math.max(0,num(s.loyaltyEligibleTotal)||num(s.total));const ratio=original>0?Math.min(1,Math.max(0,num(s.total)/original)):1;return sum+Math.floor(num(s.loyaltyPointsEarned)*ratio)-Math.floor(num(s.loyaltyPointsRedeemed)*ratio);},0)),limit:limits.find(x=>x.key===c.key)?.limit??0};});
- const selectedAccount=account?(remoteLedgerMatches(account)?{...account,invoices:remoteAccountLedger.invoiceCount||0,sales:remoteAccountLedger.lifetimeSales||0,outstanding:remoteAccountLedger.outstanding||0,advance:remoteAccountLedger.advance||0,loyaltyPoints:remoteAccountLedger.loyaltyPoints||0}:(list.find(c=>c.key===account.key)||account)):null;
+ const list=customers.filter(c=>(c.name+" "+c.phone).toLowerCase().includes(search.toLowerCase())).map(c=>{const inv=customerSales(c);const paid=customerPayments(c).reduce((a:number,p:any)=>a+(p.type==="sales_return_refund"?-num(p.amount):num(p.amount)),0);const grossOutstanding=inv.reduce((a:number,s:any)=>a+num(s.serverBalance??s.balance),0);const grossAdvance=customerCredits(c).reduce((a:number,x:any)=>a+num(x.balance??0),0);const outstanding=Math.max(0,grossOutstanding-grossAdvance);const advance=Math.max(0,grossAdvance-grossOutstanding);return {...c,invoices:inv.length,sales:inv.reduce((a:number,s:any)=>a+num(s.total),0),outstanding,paid,advance,loyaltyPoints:Math.max(0,inv.reduce((sum:number,s:any)=>{const original=Math.max(0,num(s.loyaltyEligibleTotal)||num(s.total));const ratio=original>0?Math.min(1,Math.max(0,num(s.total)/original)):1;return sum+Math.floor(num(s.loyaltyPointsEarned)*ratio)-Math.floor(num(s.loyaltyPointsRedeemed)*ratio);},0)),limit:limits.find(x=>x.key===c.key)?.limit??0};});
+ const selectedAccount=account?(list.find(c=>c.key===account.key)||account):null;
  const accountSales=account?customerSales(account).filter((s:any)=>inRange(s.date||s.createdAt)): [];
  const accountPayments=account?customerPayments(account).filter((p:any)=>inRange(p.date||p.createdAt)): [];
- const accountCredits=account?(remoteLedgerMatches(account)?(remoteAccountLedger.credits||[]).filter((x:any)=>inRange(x.date||x.createdAt)):credits.filter(x=>(x.key===account.key||normalizeCustomerPhone(x.customerPhone)===normalizeCustomerPhone(account.phone))&&inRange(x.date||x.createdAt))):[];
+ const accountCredits=account?customerCredits(account).filter((x:any)=>inRange(x.date||x.createdAt)):[];
  const events=[...accountSales.map((s:any)=>({kind:"sale",date:s.date||s.createdAt,ref:s.invoiceNo||s.id,data:s})),...accountPayments.map((p:any)=>({kind:"payment",date:p.date||p.createdAt,ref:p.receiptNo||p.invoiceNo||p.id,data:p})),...accountCredits.map((x:any)=>({kind:"advance",date:x.date||x.createdAt,ref:x.id||x.key,data:x}))].sort((a:any,b:any)=>String(a.date).localeCompare(String(b.date)));
  async function saveLoyaltySettings(){if(!Number.isFinite(num(earnAmount))||num(earnAmount)<=0||!Number.isFinite(num(earnPoints))||num(earnPoints)<0||!Number.isFinite(num(redeemPoints))||num(redeemPoints)<=0||!Number.isFinite(num(redeemValue))||num(redeemValue)<=0){setMessage("Enter valid positive earning and redemption ratios.");return;}setBusy(true);const data={enabled:loyaltyEnabled,earnAmount:num(earnAmount),earnPoints:num(earnPoints),redeemPoints:num(redeemPoints),redeemValue:num(redeemValue),updatedAt:new Date().toISOString()};const {error}=await db.from("etihad_records").upsert({org_id:orgId,collection:"mberp_loyalty_settings",record_id:"default",branch_ids:[],updated_by:userId,data},{onConflict:"org_id,collection,record_id"});setMessage(error?"Loyalty settings not saved: "+error.message:"Loyalty earning and redemption settings saved.");setBusy(false);if(!error)onSaved();}
  async function saveLimit(){if(!customer)return;setBusy(true);const key=customer.key;const {error}=await db.from("etihad_records").upsert({org_id:orgId,collection:"mberp_customer_credit_limits",record_id:key,branch_ids:[],updated_by:userId,data:{key,limit:num(limit),customerName:customer.name,customerPhone:customer.phone}},{onConflict:"org_id,collection,record_id"});setMessage(error?"Credit limit not saved: "+error.message:"Customer credit limit saved.");setBusy(false);if(!error){setCustomer(null);onSaved();}}
@@ -599,12 +600,51 @@ export function BranchWorkspace({orgId,userId,role,rows,onSaved}:Props){
  const [editingBranchId,setEditingBranchId]=useState("");const [branchPageOpen,setBranchPageOpen]=useState(false);const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
  function resetForm(){setName("");setAddress("");setPhone("");setActive(true);setEditingBranchId("");setBranchPageOpen(false);}
  function editBranch(b:any){if(!owner)return;setEditingBranchId(String(b.id));setName(String(b.name||""));setAddress(String(b.address||""));setPhone(String(b.phone||""));setActive(b.active!==false);setMessage("");setBranchPageOpen(true);}
- async function save(){if(!owner||!name.trim()||busy)return;setBusy(true);setMessage("");const bid=editingBranchId||id();const payload={id:bid,name:name.trim(),address:address.trim(),phone:phone.trim(),active};
- const result=editingBranchId
-  ?await db.from("etihad_records").update({data:payload,updated_by:userId}).eq("org_id",orgId).eq("collection","mberp_branches").eq("record_id",editingBranchId)
-  :await db.from("etihad_records").insert({org_id:orgId,collection:"mberp_branches",record_id:bid,branch_ids:[],updated_by:userId,data:payload});
- setMessage(result.error?"Branch not saved: "+result.error.message:(editingBranchId?"Branch details updated.":"Branch created."));
- setBusy(false);if(!result.error){resetForm();onSaved();}}
+ async function save(){
+  if(!owner||!name.trim()||busy)return;
+  const bid=editingBranchId||id();
+  const payload={id:bid,name:name.trim(),address:address.trim(),phone:phone.trim(),active};
+  const controller=new AbortController();
+  let timeoutId:number|undefined;
+  let rejectTimeout:(reason:Error)=>void=()=>{};
+  const timeoutPromise=new Promise<never>((_,reject)=>{rejectTimeout=reject;});
+  setBusy(true);
+  setMessage("Connecting securely and saving branch…");
+  timeoutId=window.setTimeout(()=>{
+   controller.abort();
+   rejectTimeout(new Error("Branch save timed out before the cloud confirmed the request. Please refresh the directory before retrying."));
+  },12000);
+  try{
+   const request=editingBranchId
+    ?db.from("etihad_records")
+      .update({data:payload,updated_by:userId})
+      .eq("org_id",orgId).eq("collection","mberp_branches").eq("record_id",editingBranchId)
+      .select("record_id").abortSignal(controller.signal).single()
+    :db.from("etihad_records")
+      .insert({org_id:orgId,collection:"mberp_branches",record_id:bid,branch_ids:[],updated_by:userId,data:payload})
+      .select("record_id").abortSignal(controller.signal).single();
+   const result:any=await Promise.race([request,timeoutPromise]);
+   if(result.error){
+    setMessage("Branch not saved: "+result.error.message);
+    return;
+   }
+   if(!result.data||String(result.data.record_id||"")!==bid){
+    setMessage("Branch save could not be confirmed. Please refresh the branch directory before trying again.");
+    return;
+   }
+   setMessage(editingBranchId?"Branch details updated and verified in the cloud.":"Branch created and verified in the cloud.");
+   resetForm();
+   onSaved();
+  }catch(error){
+   const detail=error instanceof Error?error.message:String(error||"Unknown error");
+   setMessage(controller.signal.aborted
+    ?"Branch save timed out. Its final status is unknown; refresh the branch directory before trying again."
+    :"Branch not saved: "+detail);
+  }finally{
+   if(timeoutId!==undefined)window.clearTimeout(timeoutId);
+   setBusy(false);
+  }
+ }
  async function deleteBranch(b:any){if(!owner||busy)return;const bid=String(b.id||"");if(!bid)return;
  if(!window.confirm("Permanently delete branch \""+String(b.name||"")+ "\"? Branches linked to staff or business records cannot be deleted. You can edit the branch and mark it inactive instead."))return;
  setBusy(true);setMessage("");
@@ -640,7 +680,7 @@ export function BranchWorkspace({orgId,userId,role,rows,onSaved}:Props){
    <div className="summary-card branch-summary-card" style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",alignItems:"center",columnGap:16,rowGap:5,padding:"17px 19px",minHeight:94}}><span style={{fontSize:13,fontWeight:750,color:"#344054"}}>Active locations</span><strong className="positive-value" style={{gridColumn:2,gridRow:"1 / span 2",fontSize:30,lineHeight:1,fontWeight:850,fontVariantNumeric:"tabular-nums"}}>{activeBranches.length}</strong><small style={{color:"#667085",fontSize:12,lineHeight:1.4}}>Available for business activity</small></div>
    <div className="summary-card branch-summary-card" style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",alignItems:"center",columnGap:16,rowGap:5,padding:"17px 19px",minHeight:94}}><span style={{fontSize:13,fontWeight:750,color:"#344054"}}>Inactive locations</span><strong style={{gridColumn:2,gridRow:"1 / span 2",fontSize:30,lineHeight:1,fontWeight:850,color:"#667085",fontVariantNumeric:"tabular-nums"}}>{inactiveBranches}</strong><small style={{color:"#667085",fontSize:12,lineHeight:1.4}}>Retained for historical records</small></div>
   </div>
-  {message&&<div className="pos-success" role="status">{message}</div>}
+  {message&&<div className={message.startsWith("Branch not saved")||message.startsWith("Branch save")?"notice-error":"pos-success"} role="status">{message}</div>}
   {owner&&branchPageOpen&&<main style={{position:"fixed",inset:0,zIndex:10000,overflowY:"auto",background:"var(--background, #f5f7fa)",padding:"24px 16px",boxSizing:"border-box"}}><div className="panel hr-form" style={{width:"100%",maxWidth:960,margin:"0 auto",padding:24,background:"var(--panel, #fff)",border:"1px solid var(--border, #e5e7eb)",borderRadius:16,boxSizing:"border-box"}}><div className="panel-head" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}><div><h3>{editingBranchId?"Edit branch details":"Add a new branch"}</h3><p>Keep each location’s contact information and operating status up to date.</p></div><button type="button" className="outline-btn" disabled={busy} onClick={resetForm}>← Back to Branches</button></div><div className="hr-form-grid"><label>Branch name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Enter branch name"/></label><label>Address<input value={address} onChange={e=>setAddress(e.target.value)} placeholder="Street, city or area"/></label><label>Phone<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Branch contact number"/></label></div>
    <label className="branch-active-toggle"><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/> Branch is active and available for operations</label>
    <div className="branch-form-actions"><button className="primary-btn" disabled={busy||!name.trim()} onClick={save}>{busy?"Saving…":editingBranchId?"Save branch changes":"Create branch"}</button>{editingBranchId&&<button className="text-action" disabled={busy} onClick={resetForm}>Cancel edit</button>}</div></div></main>}
