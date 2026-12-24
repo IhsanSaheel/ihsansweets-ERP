@@ -600,12 +600,47 @@ export function BranchWorkspace({orgId,userId,role,rows,onSaved}:Props){
  const [editingBranchId,setEditingBranchId]=useState("");const [branchPageOpen,setBranchPageOpen]=useState(false);const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
  function resetForm(){setName("");setAddress("");setPhone("");setActive(true);setEditingBranchId("");setBranchPageOpen(false);}
  function editBranch(b:any){if(!owner)return;setEditingBranchId(String(b.id));setName(String(b.name||""));setAddress(String(b.address||""));setPhone(String(b.phone||""));setActive(b.active!==false);setMessage("");setBranchPageOpen(true);}
- async function save(){if(!owner||!name.trim()||busy)return;setBusy(true);setMessage("");const bid=editingBranchId||id();const payload={id:bid,name:name.trim(),address:address.trim(),phone:phone.trim(),active};
- const result=editingBranchId
-  ?await db.from("etihad_records").update({data:payload,updated_by:userId}).eq("org_id",orgId).eq("collection","mberp_branches").eq("record_id",editingBranchId)
-  :await db.from("etihad_records").insert({org_id:orgId,collection:"mberp_branches",record_id:bid,branch_ids:[],updated_by:userId,data:payload});
- setMessage(result.error?"Branch not saved: "+result.error.message:(editingBranchId?"Branch details updated.":"Branch created."));
- setBusy(false);if(!result.error){resetForm();onSaved();}}
+ async function save(){
+  if(!owner||!name.trim()||busy)return;
+  const bid=editingBranchId||id();
+  const payload={id:bid,name:name.trim(),address:address.trim(),phone:phone.trim(),active};
+  const controller=new AbortController();
+  let timeoutId:number|undefined;
+  setBusy(true);
+  setMessage("Saving branch and confirming the cloud record…");
+  try{
+   let result:any;
+   if(editingBranchId){
+    result=await db.from("etihad_records")
+     .update({data:payload,updated_by:userId})
+     .eq("org_id",orgId).eq("collection","mberp_branches").eq("record_id",editingBranchId)
+     .select("record_id").abortSignal(controller.signal).single();
+   }else{
+    result=await db.from("etihad_records")
+     .insert({org_id:orgId,collection:"mberp_branches",record_id:bid,branch_ids:[],updated_by:userId,data:payload})
+     .select("record_id").abortSignal(controller.signal).single();
+   }
+   if(result.error){
+    setMessage("Branch not saved: "+result.error.message);
+    return;
+   }
+   if(!result.data||String(result.data.record_id||"")!==bid){
+    setMessage("Branch save could not be confirmed. Please refresh the branch directory before trying again.");
+    return;
+   }
+   setMessage(editingBranchId?"Branch details updated and verified in the cloud.":"Branch created and verified in the cloud.");
+   resetForm();
+   onSaved();
+  }catch(error){
+   const detail=error instanceof Error?error.message:String(error||"Unknown error");
+   setMessage(controller.signal.aborted
+    ?"Branch save timed out. Its final status is unknown; refresh the branch directory before trying again."
+    :"Branch not saved: "+detail);
+  }finally{
+   if(timeoutId!==undefined)window.clearTimeout(timeoutId);
+   setBusy(false);
+  }
+ }
  async function deleteBranch(b:any){if(!owner||busy)return;const bid=String(b.id||"");if(!bid)return;
  if(!window.confirm("Permanently delete branch \""+String(b.name||"")+ "\"? Branches linked to staff or business records cannot be deleted. You can edit the branch and mark it inactive instead."))return;
  setBusy(true);setMessage("");
@@ -641,7 +676,7 @@ export function BranchWorkspace({orgId,userId,role,rows,onSaved}:Props){
    <div className="summary-card branch-summary-card" style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",alignItems:"center",columnGap:16,rowGap:5,padding:"17px 19px",minHeight:94}}><span style={{fontSize:13,fontWeight:750,color:"#344054"}}>Active locations</span><strong className="positive-value" style={{gridColumn:2,gridRow:"1 / span 2",fontSize:30,lineHeight:1,fontWeight:850,fontVariantNumeric:"tabular-nums"}}>{activeBranches.length}</strong><small style={{color:"#667085",fontSize:12,lineHeight:1.4}}>Available for business activity</small></div>
    <div className="summary-card branch-summary-card" style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) auto",alignItems:"center",columnGap:16,rowGap:5,padding:"17px 19px",minHeight:94}}><span style={{fontSize:13,fontWeight:750,color:"#344054"}}>Inactive locations</span><strong style={{gridColumn:2,gridRow:"1 / span 2",fontSize:30,lineHeight:1,fontWeight:850,color:"#667085",fontVariantNumeric:"tabular-nums"}}>{inactiveBranches}</strong><small style={{color:"#667085",fontSize:12,lineHeight:1.4}}>Retained for historical records</small></div>
   </div>
-  {message&&<div className="pos-success" role="status">{message}</div>}
+  {message&&<div className={message.startsWith("Branch not saved")||message.startsWith("Branch save")?"notice-error":"pos-success"} role="status">{message}</div>}
   {owner&&branchPageOpen&&<main style={{position:"fixed",inset:0,zIndex:10000,overflowY:"auto",background:"var(--background, #f5f7fa)",padding:"24px 16px",boxSizing:"border-box"}}><div className="panel hr-form" style={{width:"100%",maxWidth:960,margin:"0 auto",padding:24,background:"var(--panel, #fff)",border:"1px solid var(--border, #e5e7eb)",borderRadius:16,boxSizing:"border-box"}}><div className="panel-head" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}><div><h3>{editingBranchId?"Edit branch details":"Add a new branch"}</h3><p>Keep each location’s contact information and operating status up to date.</p></div><button type="button" className="outline-btn" disabled={busy} onClick={resetForm}>← Back to Branches</button></div><div className="hr-form-grid"><label>Branch name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Enter branch name"/></label><label>Address<input value={address} onChange={e=>setAddress(e.target.value)} placeholder="Street, city or area"/></label><label>Phone<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Branch contact number"/></label></div>
    <label className="branch-active-toggle"><input type="checkbox" checked={active} onChange={e=>setActive(e.target.checked)}/> Branch is active and available for operations</label>
    <div className="branch-form-actions"><button className="primary-btn" disabled={busy||!name.trim()} onClick={save}>{busy?"Saving…":editingBranchId?"Save branch changes":"Create branch"}</button>{editingBranchId&&<button className="text-action" disabled={busy} onClick={resetForm}>Cancel edit</button>}</div></div></main>}
