@@ -34,6 +34,28 @@ const OFFLINE_LAST_USER_KEY = "etihad-prime-offline-user";
 const OFFLINE_LAST_EMAIL_KEY = "etihad-prime-offline-email";
 const isNetworkFailure = (error:any) => !navigator.onLine || /fetch|network|timeout|offline|load failed|connection|request failed|temporarily unavailable/i.test(String(error?.message||error||""));
 
+const isSupabaseReachable = async () => {
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://njzhtxrmrqhuxhytxaay.supabase.co";
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "";
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 5000);
+  try {
+    // Any HTTP response confirms the Supabase host is reachable; a 401/404
+    // is still different from a network failure.
+    await fetch(baseUrl + "/rest/v1/", {
+      method: "GET",
+      headers: publishableKey ? { apikey: publishableKey } : {},
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    return true;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(timeout);
+  }
+};
+
 export default function Home() {
   const supabase = useMemo(() => getSupabase(), []);
   const [session,setSession] = useState<Session|null>(null);
@@ -305,8 +327,13 @@ export default function Home() {
         setUserEmail(localStorage.getItem(OFFLINE_LAST_EMAIL_KEY)||"");
         void loadBusiness(cachedUserId,true);
       } else {
-        setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setLoading(false);
+        setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false);
       }
+    };
+    const showSignInForExpiredSession = () => {
+      setSession(null); setOfflineUserId(""); setRows([]); setOrgId(""); setBranchIds([]);
+      setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false);
+      setError("Your sign-in session has expired. Please sign in again to reconnect to your business. Your saved offline records have not been deleted.");
     };
     const {data:{subscription}} = supabase.auth.onAuthStateChange((_event,next) => {
       authEventSeen = true;
@@ -314,25 +341,43 @@ export default function Home() {
       setSession(next);
       setUserEmail(next?.user.email || "");
       setLoading(Boolean(next?.user.id));
-      window.setTimeout(() => {
+      window.setTimeout(async () => {
         if(next?.user.id) {
           localStorage.setItem(OFFLINE_LAST_USER_KEY,next.user.id);
           localStorage.setItem(OFFLINE_LAST_EMAIL_KEY,next.user.email || "");
           setOfflineUserId("");
           void loadBusiness(next.user.id,false,String(next.user.user_metadata?.business_name||""));
         } else {
-          // Supabase may have no restorable session offline (or the browser may
-          // report itself online while the auth service is unreachable). Only
-          // the encrypted, previously saved device snapshot is available here.
-          restoreRememberedDevice();
+          // Only enter offline mode when the device is genuinely disconnected
+          // or the Supabase host cannot be reached. A reachable service plus a
+          // missing session means the user needs to sign in again.
+          const reachable = navigator.onLine ? await isSupabaseReachable() : false;
+          if(!navigator.onLine || !reachable) restoreRememberedDevice();
+          else if(localStorage.getItem(OFFLINE_LAST_USER_KEY)) showSignInForExpiredSession();
+          else { setOfflineMode(false); setLoading(false); }
         }
       },0);
     });
-    // If auth initialisation itself stalls, do not strand the installed POS on
-    // a secure-startup screen. Fall back to local encrypted data only.
-    startupFallbackTimer = window.setTimeout(() => {
-      if(!authEventSeen) restoreRememberedDevice();
-    },3000);
+    // Recover gracefully if auth initialisation itself stalls. Verify service
+    // reachability before choosing between the saved offline workspace and sign-in.
+    startupFallbackTimer = window.setTimeout(async () => {
+      if(authEventSeen) return;
+      const reachable = navigator.onLine ? await isSupabaseReachable() : false;
+      if(authEventSeen) return;
+      if(!navigator.onLine || !reachable) restoreRememberedDevice();
+      else {
+        const {data:{session:restoredSession}} = await supabase.auth.getSession();
+        if(authEventSeen) return;
+        if(restoredSession?.user?.id) {
+          setSession(restoredSession);
+          setUserEmail(restoredSession.user.email || "");
+          localStorage.setItem(OFFLINE_LAST_USER_KEY,restoredSession.user.id);
+          localStorage.setItem(OFFLINE_LAST_EMAIL_KEY,restoredSession.user.email || "");
+          void loadBusiness(restoredSession.user.id,false,String(restoredSession.user.user_metadata?.business_name||""));
+        } else if(localStorage.getItem(OFFLINE_LAST_USER_KEY)) showSignInForExpiredSession();
+        else { setOfflineMode(false); setLoading(false); }
+      }
+    },5000);
     return () => {
       if(startupFallbackTimer!==undefined) window.clearTimeout(startupFallbackTimer);
       subscription.unsubscribe();
