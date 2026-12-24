@@ -39,6 +39,9 @@ export default function Home() {
   const [offlineUserId,setOfflineUserId] = useState("");
   const [email,setEmail] = useState("");
   const [password,setPassword] = useState("");
+  const [authMode,setAuthMode] = useState<"signin"|"signup">("signin");
+  const [registrationName,setRegistrationName] = useState("");
+  const [registrationBusiness,setRegistrationBusiness] = useState("");
   const [busy,setBusy] = useState(false);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
@@ -131,7 +134,19 @@ export default function Home() {
       if (isNetworkFailure(memberError) && await restoreOfflineSnapshot()) return;
       setError("Your account could not load its business membership. Please reconnect and try again."); setLoading(false); return;
     }
-    if(!memberships?.length) { setError("This login is not linked to an active Ihsan Sweets & Supplies employee account."); setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false); return; }
+    if(!memberships?.length) {
+      // Provision a new tenant only after a verified user signs in.
+      const {data:{user:currentUser}} = await supabase.auth.getUser();
+      const requestedBusiness = String(currentUser?.user_metadata?.business_name || "").trim();
+      if(requestedBusiness) {
+        const {data:newOrgId,error:createOrgError}=await supabase.rpc("etihad_create_organization",{p_name:requestedBusiness});
+        if(!createOrgError && newOrgId) { await loadBusiness(userId); return; }
+        setError(createOrgError?.message || "We could not finish setting up your business. Please contact support.");
+      } else {
+        setError("This account is not linked to a business yet. Register your business or ask your business owner for an invitation.");
+      }
+      setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false); return;
+    }
     const membership = memberships[0];
     // Reconcile authorised local product changes before downloading the latest
     // catalogue. Upserts are idempotent by the existing organisation/collection/id key.
@@ -322,9 +337,28 @@ export default function Home() {
   },[supabase,loadBusiness]);
 
   async function signIn(e:FormEvent) {
-    e.preventDefault(); setBusy(true); setError("");
+    e.preventDefault(); setBusy(true); setError(""); setResetNotice("");
     const {error} = await supabase.auth.signInWithPassword({email:email.trim(),password});
     if(error) setError(error.message);
+    setBusy(false);
+  }
+  async function registerBusiness(e:FormEvent) {
+    e.preventDefault();
+    const company=registrationBusiness.trim(), person=registrationName.trim(), mail=email.trim();
+    if(company.length<2){setError("Enter your business name.");return;}
+    if(person.length<2){setError("Enter your full name.");return;}
+    if(password.length<8){setError("Choose a password with at least 8 characters.");return;}
+    setBusy(true);setError("");setResetNotice("");
+    const {data,error}=await supabase.auth.signUp({email:mail,password,options:{data:{full_name:person,business_name:company,username:person}}});
+    if(error){setError(error.message);setBusy(false);return;}
+    if(data.session){
+      const {error:orgError}=await supabase.rpc("etihad_create_organization",{p_name:company});
+      if(orgError){setError("Your account was created, but business setup needs attention: "+orgError.message);setBusy(false);return;}
+      setResetNotice("Your business workspace is ready. Loading your secure workspace…");
+    } else {
+      setAuthMode("signin");
+      setResetNotice("Registration received. Check your email to verify your address, then sign in. Your business workspace will be created automatically.");
+    }
     setBusy(false);
   }
   async function sendPasswordReset(){if(!email.trim()){setError("Enter your employee email address first.");return;}setBusy(true);setError("");setResetNotice("");const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:"https://ihsan-sweets-supplies.vercel.app/reset-password"});if(error)setError(error.message);else setResetNotice("If this email belongs to an active account, a password reset link has been sent. Open it on this device, then change your password in Settings.");setBusy(false);}
@@ -497,7 +531,26 @@ export default function Home() {
 
   const activeUserId=session?.user.id || offlineUserId;
   const businessLogoUrl=String(rows.find(r=>r.collection==="mberp_brand_settings"&&r.record_id==="default")?.data?.logoUrl||BRAND_LOGO_URL);
-   if(!session && !offlineMode) return <main className="login-page"><div className="login-art"><div className="login-brand"><img className="brand-mark" src={BRAND_LOGO_URL} alt="Ihsan Sweets & Supplies — Shop Sell Grow"/></div><div className="art-copy"><span className="eyebrow">BUSINESS MANAGEMENT, REIMAGINED</span><h1>One clear view.<br/><em>Every business move.</em></h1><p>A connected workspace for your sales, inventory, customers and team.</p><div className="art-orbit"><div className="orbit-core">ISS</div><span className="orbit-chip chip-one">Sales</span><span className="orbit-chip chip-two">Inventory</span><span className="orbit-chip chip-three">People</span></div></div><div className="art-foot">IHSAN SWEETS & SUPPLIES · RETAIL & WHOLESALE</div></div><section className="login-side"><div className="login-form-wrap"><div className="mobile-brand"><img className="brand-mark" src={BRAND_LOGO_URL} alt="Ihsan Sweets & Supplies logo"/><span>IHSAN <b>SWEETS &amp; SUPPLIES</b></span></div><div className="form-kicker">WELCOME BACK</div><h2>Sign in to your workspace</h2><p className="muted">Use your existing Ihsan Sweets & Supplies employee login.</p><form onSubmit={signIn} className="login-form"><label htmlFor="login-email">Email address</label><input id="login-email" type="email" autoComplete="username" autoCapitalize="none" inputMode="email" required placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}/><label htmlFor="login-password">Password</label><input id="login-password" type="password" autoComplete="current-password" required placeholder="Enter your password" value={password} onChange={e=>setPassword(e.target.value)}/>{error&&<div className="error-box">{error}</div>}{resetNotice&&<div className="pos-success">{resetNotice}</div>}<button className="primary-btn" disabled={busy}>{busy?"Signing in…":"Sign in securely"} <span>→</span></button><button type="button" className="login-reset-link" disabled={busy} onClick={sendPasswordReset}>Forgot password? Send a reset link</button></form><div className="login-security"><span>⌑</span> Secure sign-in · Your existing business data stays in place</div><div className="login-help">Need access? Ask your Ihsan Sweets & Supplies owner to create your employee account.</div></div><div className="login-bottom">© {new Date().getFullYear()} Ihsan Sweets & Supplies</div></section></main>;
+   if(!session && !offlineMode) return <main className="login-page m-business-auth">
+    <div className="login-art"><div className="login-brand"><div className="mbc-brand-mark">M</div><span>MY BUSINESS <b>CHOICE</b></span></div>
+      <div className="art-copy"><span className="eyebrow">THE BUSINESS OPERATING PLATFORM</span><h1>Run your business.<br/><em>On your terms.</em></h1><p>Sales, stock, customers, purchasing, teams and financial control — together in one secure workspace.</p>
+        <div className="mbc-feature-list"><span>✓ Point of sale & checkout</span><span>✓ Inventory & purchasing</span><span>✓ Customer and supplier ledgers</span><span>✓ Reports, branches & team access</span></div></div>
+      <div className="art-foot">ONE PLATFORM · EVERY BUSINESS · YOUR DATA STAYS YOURS</div></div>
+    <section className="login-side"><div className="login-form-wrap"><div className="mobile-brand mbc-mobile-brand"><div className="mbc-brand-mark">M</div><span>MY BUSINESS <b>CHOICE</b></span></div>
+      <div className="form-kicker">{authMode==="signup"?"START YOUR WORKSPACE":"WELCOME BACK"}</div><h2>{authMode==="signup"?"Create your business account":"Sign in to your workspace"}</h2>
+      <p className="muted">{authMode==="signup"?"Register your business to get a private workspace for your team and records.":"Access your business workspace securely."}</p>
+      <form onSubmit={authMode==="signup"?registerBusiness:signIn} className="login-form">
+        {authMode==="signup"&&<><label htmlFor="register-person">Your full name</label><input id="register-person" type="text" autoComplete="name" required minLength={2} placeholder="e.g. Ahmed Khan" value={registrationName} onChange={e=>setRegistrationName(e.target.value)}/><label htmlFor="register-business">Business name</label><input id="register-business" type="text" autoComplete="organization" required minLength={2} placeholder="e.g. ABC Traders" value={registrationBusiness} onChange={e=>setRegistrationBusiness(e.target.value)}/></>}
+        <label htmlFor="login-email">Email address</label><input id="login-email" type="email" autoComplete="username" autoCapitalize="none" inputMode="email" required placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}/>
+        <label htmlFor="login-password">Password</label><input id="login-password" type="password" autoComplete={authMode==="signup"?"new-password":"current-password"} required minLength={authMode==="signup"?8:1} placeholder={authMode==="signup"?"At least 8 characters":"Enter your password"} value={password} onChange={e=>setPassword(e.target.value)}/>
+        {error&&<div className="error-box" role="alert">{error}</div>}{resetNotice&&<div className="pos-success" role="status">{resetNotice}</div>}
+        <button className="primary-btn" disabled={busy}>{busy?(authMode==="signup"?"Creating workspace…":"Signing in…"):(authMode==="signup"?"Create my business workspace":"Sign in securely")} <span>→</span></button>
+        {authMode==="signin"&&<button type="button" className="login-reset-link" disabled={busy} onClick={sendPasswordReset}>Forgot password? Send a reset link</button>}
+      </form>
+      <div className="mbc-auth-switch">{authMode==="signup"?"Already have an account?":"New to My Business Choice?"} <button type="button" disabled={busy} onClick={()=>{setAuthMode(authMode==="signup"?"signin":"signup");setError("");setResetNotice("");}}>{authMode==="signup"?"Sign in":"Create a business account"}</button></div>
+      <div className="login-security"><span>⌑</span> Secure sign-in · Each business has a separate private workspace</div>
+      <div className="login-help">Your business data is isolated from every other registered business. Existing Ihsan Sweets & Supplies records remain in their own workspace.</div>
+    </div><div className="login-bottom">© {new Date().getFullYear()} My Business Choice · Business management, made clear</div></section></main>;
 
   return <main className={"app-shell "+(mobileNav?"mobile-nav-open":"")}>
     <aside className={"sidebar "+(mobileNav?"sidebar-open":"")}><div className="side-brand"><img className="brand-mark" src={businessLogoUrl} alt="Ihsan Sweets & Supplies — Shop Sell Grow"/><button className="mobile-close" onClick={()=>setMobileNav(false)}>×</button></div>
