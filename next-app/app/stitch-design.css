@@ -311,3 +311,101 @@ label{color:#334155}
   .panel-head h3,.data-toolbar h3{font-size:13px!important}
   .outline-btn,.primary-btn{font-size:11px!important;padding:9px 10px!important}
 }
+
+
+/* Full ERP module refinement — shared operational workspaces */
+.directory-workspace,.people-workspace,.settings-workspace,.reports-workspace,
+.pos-workspace,.product-workspace,.product-manager,.customer-ledger-workspace,
+.supplier-workspace,.returns-workspace {min-width:0;width:100%;color:var(--ink)}
+.directory-workspace,.people-workspace,.settings-workspace {display:flex;flex-direction:column;gap:14px}
+.directory-workspace .welcome-row,.people-workspace .welcome-row,
+.settings-workspace .welcome-row {padding-bottom:2px}
+.directory-workspace .record-count,.people-workspace .record-count,
+.settings-workspace .record-count {display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:6px 10px;background:var(--surface-low);border:1px solid var(--line);border-radius:5px;color:var(--navy);font-size:11px;font-weight:700}
+.directory-workspace .panel,.people-workspace .panel,.settings-workspace .panel,
+.reports-workspace .panel {min-width:0}
+.directory-workspace .hr-form,.directory-workspace .product-editor,
+.people-workspace .hr-form,.people-workspace .payroll-create-panel,
+.settings-workspace .settings-card {padding:18px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:#fff!important}
+.directory-workspace .hr-form h3,.people-workspace .hr-form h3,
+.settings-workspace .settings-card h3 {margin:0 0 14px;color:var(--navy);font:700 15px/1.35 'Sora',sans-serif}
+.hr-form-grid,.product-form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px}
+.hr-form-grid label,.product-form-grid label,.directory-workspace label,
+.people-workspace label,.settings-workspace label {display:flex;flex-direction:column;gap:6px;min-width:0;font-size:11px;font-weight:600;color:#334155}
+.hr-form-grid input,.hr-form-grid select,.hr-form-grid textarea,
+.product-form-grid input,.product-form-grid select,.product-form-grid textarea {width:100%;min-width:0}
+.directory-workspace .primary-btn,.people-workspace .primary-btn,
+.settings-workspace .primary-btn {min-height:42px;padding:10px 15px}
+.directory-workspace .table-wrap,.people-workspace .table-wrap,
+.settings-workspace .table-wrap {margin-top:12px;border:1px solid var(--line);border-radius:6px}
+.directory-workspace .panel-head,.people-workspace .panel-head {gap:12px;flex-wrap:wrap}
+.directory-workspace .panel-head h3,.people-workspace .panel-head h3 {margin:0;color:var(--navy);font:700 14px/1.4 'Sora',sans-serif}
+.directory-workspace .panel-head p,.people-workspace .panel-head p {line-height:1.5}
+.directory-workspace .text-action,.people-workspace .text-action {min-height:34px;padding:7px 9px;border-radius:4px}
+.directory-workspace .text-action:hover,.people-workspace .text-action:hover {background:var(--surface-low)}
+.directory-workspace .editor-actions,.directory-workspace .employee-edit-actions,
+.people-workspace .editor-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.directory-workspace .pos-success,.people-workspace .pos-success,
+.settings-workspace .pos-success {padding:11px 13px;border:1px solid #9bd7b4;background:#E8F7EE;color:#035232;border-radius:6px;font-size:12px}
+.directory-workspace .notice-error,.people-workspace .notice-error,
+.settings-workspace .notice-error {padding:11px 13px;border-radius:6px}
+.directory-workspace .section-nav,.directory-workspace [role="tablist"],
+.people-workspace [role="tablist"] {display:flex;gap:6px;flex-wrap:wrap;max-width:100%;padding:5px;background:var(--surface-low);border:1px solid var(--line);border-radius:6px}
+.directory-workspace [role="tab"],.people-workspace [role="tab"] {min-height:38px;padding:8px 12px;border:1px solid transparent;border-radius:4px;background:transparent;color:#475569;font-size:11px;font-weight:600}
+.directory-workspace [role="tab"][aria-selected="true"],
+.people-workspace [role="tab"][aria-selected="true"] {background:#fff;border-color:var(--line);color:var(--navy)}
+.customer-ledger-workspace .panel,.supplier-workspace .panel,
+.returns-workspace .panel {min-width:0}
+.people-workspace .hr-stat-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.people-workspace .hr-stat-grid .metric-card {min-width:0}
+.settings-workspace .settings-card {display:flex;flex-direction:column;gap:12px}
+.settings-workspace .settings-card p {margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.reports-workspace .reports-page-header {display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.reports-workspace .reports-heading-copy h1 {margin:8px 0 5px;color:var(--navy);font:700 26px/1.2 'Sora',sans-serif}
+.reports-workspace .reports-heading-copy p {margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.reports-workspace .reports-header-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reports-workspace .reports-filter-panel {padding:16px!important}
+.reports-workspace .reports-filter-heading {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.reports-workspace .reports-filter-heading h3 {margin:0;color:var(--navy);font:700 14px 'Sora',sans-serif}
+.product-profile-page,.employee-create-scroll-layer {overscroll-behavior:contain}
+.product-profile-page>div,.employee-create-workspace,.employee-edit-dialog {border-radius:8px!important;border-color:var(--line)!important;box-shadow:none!important}
+.product-profile-page .product-form-grid {margin-top:12px}
+.product-profile-page .catalogue-import-guidance {margin-top:12px;padding:13px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:5px;background:var(--surface-low)}
+.product-profile-page .catalogue-import-guidance p {font-size:11px;line-height:1.6;color:#475569}
+@media(max-width:900px) {
+ .people-workspace .hr-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reports-workspace .reports-page-header {align-items:stretch}
+ .reports-workspace .reports-header-actions {width:100%}
+}
+@media(max-width:760px) {
+ .directory-workspace,.people-workspace,.settings-workspace {gap:11px}
+ .hr-form-grid,.product-form-grid {grid-template-columns:minmax(0,1fr)!important;gap:11px}
+ .directory-workspace .hr-form,.directory-workspace .product-editor,
+ .people-workspace .hr-form,.people-workspace .payroll-create-panel,
+ .settings-workspace .settings-card {padding:13px!important}
+ .directory-workspace .welcome-row,.people-workspace .welcome-row {flex-direction:column;align-items:stretch!important}
+ .directory-workspace .record-count,.people-workspace .record-count {align-self:flex-start}
+ .directory-workspace [role="tablist"],.people-workspace [role="tablist"] {overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+ .directory-workspace [role="tablist"]::-webkit-scrollbar,.people-workspace [role="tablist"]::-webkit-scrollbar {display:none}
+ .directory-workspace [role="tab"],.people-workspace [role="tab"] {white-space:nowrap;flex:0 0 auto}
+ .directory-workspace .editor-actions,.directory-workspace .employee-edit-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .directory-workspace .editor-actions button,.directory-workspace .employee-edit-actions button {width:100%;min-width:0}
+ .people-workspace .hr-stat-grid {gap:8px}
+ .reports-workspace .reports-page-header {display:block}
+ .reports-workspace .reports-header-actions {display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
+ .reports-workspace .reports-branch-pill {grid-column:1/-1}
+ .reports-workspace .reports-header-actions button {width:100%}
+ .reports-workspace .reports-filter-grid {grid-template-columns:minmax(0,1fr)!important}
+ .product-profile-page {padding:12px 10px!important}
+ .product-profile-page>div {padding:14px!important}
+ .employee-create-scroll-layer {padding:12px 10px calc(16px + env(safe-area-inset-bottom))!important}
+ .employee-create-workspace {padding:14px!important}
+ .employee-edit-dialog {padding:14px!important}
+ .directory-workspace .table-wrap table,.people-workspace .table-wrap table {min-width:680px}
+}
+@media(max-width:390px) {
+ .people-workspace .hr-stat-grid .metric-card>strong {font-size:16px!important}
+ .reports-workspace .reports-heading-copy h1 {font-size:21px}
+ .reports-workspace .reports-header-actions {grid-template-columns:1fr}
+ .reports-workspace .reports-branch-pill {grid-column:auto}
+}
