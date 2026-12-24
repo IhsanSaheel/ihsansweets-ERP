@@ -234,3 +234,80 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .pos-products {gap:8px!important}
   .pos-product {min-width:0!important;padding:10px!important}
 }
+
+
+/* 2026 ERP-wide finish: consistent ledger surfaces across all operational modules. */
+:root{--erp-radius:8px;--erp-control-radius:5px}
+html{scroll-behavior:smooth}
+body{font-feature-settings:"ss01" on}
+.app-shell,.main-area{min-width:0}
+.page-content>*{min-width:0}
+.panel,.metric-card,.data-panel,.product-editor,.module-placeholder,.loading-panel,.pos-catalog,.pos-bill{
+  border-radius:8px!important;border-color:var(--line)!important;box-shadow:none!important
+}
+.panel-head,.data-toolbar,.welcome-row{min-width:0}
+.panel-head h3,.data-toolbar h3{line-height:1.35}
+button,.outline-btn,.primary-btn,.checkout-btn{font-weight:600;transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+button:disabled{cursor:not-allowed;opacity:.55}
+input,select,textarea{min-height:38px;max-width:100%;font-size:12px!important}
+textarea{min-height:84px;resize:vertical}
+label{color:#334155}
+.table-wrap table{min-width:620px}
+.table-wrap th{position:sticky;top:0;z-index:1}
+.table-wrap tbody tr:nth-child(even) td{background:#FAFBFC}
+.table-wrap tbody tr:hover td{background:#EFF4F8!important}
+.table-wrap td{vertical-align:middle;line-height:1.45}
+.amount-cell,.invoice-id,.sku,.product-code{font-variant-numeric:tabular-nums}
+.status{font-weight:700;letter-spacing:.01em}
+.data-toolbar{flex-wrap:wrap}
+.data-toolbar .outline-btn,.data-toolbar button{white-space:nowrap}
+.module-placeholder{border-style:solid!important;background:linear-gradient(180deg,#fff,#FBFCFD)!important}
+.placeholder-icon{width:48px;height:48px}
+.primary-btn:focus-visible,.checkout-btn:focus-visible,.outline-btn:focus-visible{outline:2px solid #A16207!important;outline-offset:2px}
+.sidebar nav{scrollbar-width:thin;scrollbar-color:#49627B transparent}
+.sidebar nav::-webkit-scrollbar{width:5px}
+.sidebar nav::-webkit-scrollbar-thumb{background:#49627B;border-radius:8px}
+.topbar{backdrop-filter:none!important}
+.app-footer{font-size:10px!important;letter-spacing:.2px!important}
+@media(min-width:1200px){
+  .page-content{padding:26px 30px 34px!important}
+  .metrics-grid{gap:14px!important}
+  .dashboard-grid{gap:14px!important}
+}
+@media(max-width:760px){
+  html,body{overflow-x:hidden}
+  .app-shell,.main-area{width:100%;max-width:100%;overflow-x:clip}
+  .page-content{width:100%;max-width:100%;padding:15px 12px 100px!important}
+  .topbar{position:sticky;top:0;z-index:30}
+  .welcome-row{display:flex;flex-direction:column;align-items:stretch!important}
+  .welcome-row>div:last-child{max-width:100%}
+  .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .metric-card{min-width:0;overflow:hidden}
+  .metric-card>strong{overflow-wrap:anywhere;line-height:1.25}
+  .dashboard-grid>*{min-width:0}
+  .panel-head{align-items:flex-start}
+  .data-toolbar{display:flex;flex-direction:column;align-items:stretch!important}
+  .data-toolbar>*{max-width:100%;width:100%}
+  .data-toolbar .search-input{width:100%!important}
+  .table-wrap{width:100%;max-width:100%;border-radius:6px}
+  .table-wrap table{min-width:620px}
+  .table-wrap th{position:static}
+  .app-footer{gap:8px;flex-wrap:wrap}
+  .login-page{min-height:100dvh}
+  .login-side{min-height:100dvh}
+  .pos-workspace .pos-bill{order:0}
+  .pos-workspace .pos-catalog{order:1}
+  .pos-workspace .bill-summary .bill-grand{position:relative}
+  .pos-workspace .checkout-btn{width:100%;min-height:48px}
+  .pos-workspace .payment-box{padding-bottom:8px}
+  .pos-workspace .customer-box,.pos-workspace .settlement-preview{border-radius:6px}
+}
+@media(max-width:420px){
+  .page-content{padding-left:10px!important;padding-right:10px!important}
+  .welcome-row h1{font-size:20px!important}
+  .metric-card{padding:10px!important}
+  .metric-card>strong{font-size:16px!important}
+  .panel,.data-panel{padding:11px!important}
+  .panel-head h3,.data-toolbar h3{font-size:13px!important}
+  .outline-btn,.primary-btn{font-size:11px!important;padding:9px 10px!important}
+}
