@@ -496,3 +496,32 @@ html,body{background:var(--erp-canvas)!important;color:var(--erp-ink)!important}
  .metric-card>strong{font-size:15px!important}
  .metric-card{padding:10px!important}
 }
+
+
+/* My Business Choice — public SaaS authentication */
+.m-business-auth .login-art{background:linear-gradient(145deg,#102c49 0%,#173f64 58%,#1b5271 100%);}
+.m-business-auth .login-brand,.m-business-auth .mbc-mobile-brand{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:650;letter-spacing:.13em;color:#fff;}
+.m-business-auth .login-brand b,.m-business-auth .mbc-mobile-brand b{font-weight:800;color:#d5e7fa;}
+.mbc-brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:24px;font-weight:800;letter-spacing:-.06em;}
+.m-business-auth .art-copy{max-width:590px;}
+.m-business-auth .art-copy h1{letter-spacing:-.045em;line-height:1.04;}
+.m-business-auth .art-copy h1 em{color:#c7def5;font-style:normal;}
+.mbc-feature-list{display:grid;grid-template-columns:1fr 1fr;gap:13px 22px;margin-top:30px;color:#e5eff8;font-size:13px;font-weight:550;}
+.mbc-feature-list span{white-space:nowrap;}
+.m-business-auth .login-side{background:#f6f8fb;}
+.m-business-auth .login-form-wrap{width:min(100%,440px);}
+.m-business-auth .login-form{gap:9px;}
+.m-business-auth .login-form input{min-height:48px;border-radius:8px;}
+.mbc-auth-switch{margin-top:19px;text-align:center;color:#667085;font-size:13px;}
+.mbc-auth-switch button{border:0;background:none;color:#0f2d4a;font-weight:750;cursor:pointer;padding:5px 3px;}
+.mbc-auth-switch button:hover{text-decoration:underline;}
+.mbc-mobile-brand{display:none!important;color:#163b5e!important;letter-spacing:.08em!important;margin-bottom:22px;}
+.mbc-mobile-brand .mbc-brand-mark{background:#163b5e;color:white;border-color:#163b5e;}
+.mbc-mobile-brand b{color:#163b5e!important;}
+@media(max-width:760px){
+ .m-business-auth .login-art{display:none;}
+ .m-business-auth .login-side{min-height:100svh;padding:28px 22px 20px;}
+ .mbc-mobile-brand{display:flex!important;}
+ .m-business-auth .login-form-wrap{margin:auto;}
+ .mbc-feature-list{grid-template-columns:1fr;gap:8px;}
+}
