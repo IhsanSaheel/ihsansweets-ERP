@@ -21,6 +21,16 @@ export default function TenantIsolationCheck() {
 
   useEffect(() => {
     let cancelled = false;
+    let timedOut = false;
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true;
+      setResults([{
+        status: "error",
+        label: "Tenant isolation check",
+        detail: "The security check timed out while waiting for the database. Please run it again when your internet connection is stable.",
+      }]);
+      setLoading(false);
+    }, 20000);
     async function runCheck() {
       const supabase = getSupabase();
       const output: Result[] = [];
@@ -93,10 +103,10 @@ export default function TenantIsolationCheck() {
       } catch {
         output.push({ status: "error", label: "Tenant isolation check", detail: "The check could not complete. Please retry while online." });
       }
-      if (!cancelled) { setResults(output); setLoading(false); }
+      if (!cancelled && !timedOut) { setResults(output); setLoading(false); }
     }
     void runCheck();
-    return () => { cancelled = true; };
+    return () => { cancelled = true; window.clearTimeout(timeoutId); };
   }, []);
 
   const allPassed = results.length > 0 && results.every((result) => result.status === "pass");
