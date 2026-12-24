@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getSupabase } from "@/lib/supabase";
 
 type Result = {
   status: "pass" | "fail" | "error";
@@ -9,16 +8,27 @@ type Result = {
   detail: string;
 };
 
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://njzhtxrmrqhuxhytxaay.supabase.co";
+const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_HY1y3VDURIKAP7izixmtuQ_b-ezXoiA";
+const STORAGE_KEY = "sb-njzhtxrmrqhuxhytxaay-auth-token";
+
 const KNOWN_ORGANISATIONS = [
   { id: "d343ea3c-6c19-48f8-bf06-d47f883debcb", name: "Ihsan Sweets & Supplies" },
   { id: "942bd32f-b4fc-4f10-b3fc-de1ef1df28ff", name: "Jawad General store" },
 ];
 
-function withTimeout<T>(promise: PromiseLike<T>, label: string, ms = 12000): Promise<T> {
-  return Promise.race([
-    Promise.resolve(promise),
-    new Promise<T>((_, reject) => window.setTimeout(() => reject(new Error(label)), ms)),
-  ]);
+function requestWithTimeout(url: string, accessToken: string, method: "GET" | "HEAD" = "GET") {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 12000);
+  return fetch(url, {
+    method,
+    signal: controller.signal,
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${accessToken}`,
+      ...(method === "HEAD" ? { Prefer: "count=exact", Range: "0-0", "Range-Unit": "items" } : {}),
+    },
+  }).finally(() => window.clearTimeout(timeout));
 }
 
 export default function TenantIsolationCheck() {
@@ -29,63 +39,68 @@ export default function TenantIsolationCheck() {
 
   useEffect(() => {
     let cancelled = false;
+    const finish = (items: Result[]) => {
+      if (!cancelled) {
+        setResults(items);
+        setLoading(false);
+      }
+    };
 
     async function runCheck() {
-      const output: Result[] = [];
-      const finish = (items: Result[]) => {
-        if (!cancelled) {
-          setResults(items);
-          setLoading(false);
-        }
-      };
-
       try {
-        setStage("Checking the saved sign-in session…");
-        const supabase = getSupabase();
-        // getSession reads the locally saved session; getUser makes an extra Auth
-        // network round-trip that can stall before the database checks begin.
-        const { data: sessionData, error: sessionError } = await withTimeout(
-          supabase.auth.getSession(),
-          "The saved sign-in session could not be read within 12 seconds."
-        );
-        const session = sessionData.session;
-        if (sessionError || !session?.user) {
-          finish([{
-            status: "error",
-            label: "Signed-in session",
-            detail: "No saved signed-in session was available in this browser. Sign in to your business and run the check again.",
-          }]);
+        setStage("Reading the saved sign-in session from this browser…");
+        // Read the standard Supabase auth storage entry directly. This avoids
+        // waiting on the SDK's cross-tab auth lock during getSession().
+        const stored = window.localStorage.getItem(STORAGE_KEY);
+        if (!stored) {
+          finish([{ status: "error", label: "Signed-in session", detail: "No saved Supabase session was found in this browser. Sign in to your business and run the check again." }]);
           return;
         }
 
-        setStage("Checking your active business membership…");
-        const { data: memberships, error: membershipError } = await withTimeout(
-          supabase
-            .from("etihad_memberships")
-            .select("org_id, role, active")
-            .eq("user_id", session.user.id)
-            .eq("active", true),
-          "The business-membership database request did not finish within 12 seconds."
-        );
+        let session: { access_token?: string; expires_at?: number; user?: { id?: string } };
+        try {
+          session = JSON.parse(stored);
+        } catch {
+          finish([{ status: "error", label: "Signed-in session", detail: "The saved Supabase session could not be read. Sign in again, then rerun the check." }]);
+          return;
+        }
 
-        if (membershipError || !memberships?.length) {
-          finish([{
-            status: "error",
-            label: "Active business membership",
-            detail: "The database did not confirm an active business membership. This is inconclusive, not a pass.",
-          }]);
+        if (!session.access_token || !session.user?.id) {
+          finish([{ status: "error", label: "Signed-in session", detail: "The saved Supabase session is incomplete. Sign in again, then rerun the check." }]);
+          return;
+        }
+        if (session.expires_at && session.expires_at * 1000 <= Date.now()) {
+          finish([{ status: "error", label: "Signed-in session", detail: "The saved access session has expired. Sign in again, then rerun the check." }]);
+          return;
+        }
+
+        const output: Result[] = [{
+          status: "pass",
+          label: "Saved sign-in session",
+          detail: "A valid, unexpired Supabase access session was found in this browser.",
+        }];
+
+        setStage("Checking your active business membership…");
+        const membershipUrl = new URL("/rest/v1/etihad_memberships", SUPABASE_URL);
+        membershipUrl.search = new URLSearchParams({
+          select: "org_id,role,active",
+          user_id: `eq.${session.user.id}`,
+          active: "eq.true",
+        }).toString();
+        const membershipResponse = await requestWithTimeout(membershipUrl.toString(), session.access_token);
+        if (!membershipResponse.ok) {
+          finish([...output, { status: "error", label: "Active business membership", detail: `The authenticated database request returned HTTP ${membershipResponse.status}. This is inconclusive, not a pass.` }]);
+          return;
+        }
+        const memberships = await membershipResponse.json() as Array<{ org_id: string }>;
+        if (!memberships.length) {
+          finish([...output, { status: "error", label: "Active business membership", detail: "The database did not confirm an active business membership. This is inconclusive, not a pass." }]);
           return;
         }
 
         const ownOrgIds = new Set(memberships.map((membership) => membership.org_id));
         const own = KNOWN_ORGANISATIONS.find((org) => ownOrgIds.has(org.id));
         setBusiness(own?.name || "Your signed-in business");
-
-        output.push({
-          status: "pass",
-          label: "Saved sign-in session",
-          detail: "A signed-in Supabase session is present in this browser.",
-        });
         output.push({
           status: "pass",
           label: "Own business membership",
@@ -94,53 +109,38 @@ export default function TenantIsolationCheck() {
 
         const otherOrganisations = KNOWN_ORGANISATIONS.filter((org) => !ownOrgIds.has(org.id));
         if (!otherOrganisations.length) {
-          output.push({
-            status: "error",
-            label: "Cross-business isolation",
-            detail: "No other known test organisation was available for comparison.",
-          });
+          output.push({ status: "error", label: "Cross-business isolation", detail: "No other known test organisation was available for comparison." });
         } else {
           for (const other of otherOrganisations) {
             setStage("Checking that another business's records are not visible…");
-            const { count, error } = await withTimeout(
-              supabase
-                .from("etihad_records")
-                .select("record_id", { count: "exact", head: true })
-                .eq("org_id", other.id),
-              "The cross-business database request did not finish within 12 seconds."
-            );
-
-            if (error) {
-              output.push({
-                status: "error",
-                label: "Cross-business isolation",
-                detail: "The database returned an error while checking access to the other business. This is inconclusive, not a pass.",
-              });
-            } else if ((count || 0) === 0) {
-              output.push({
-                status: "pass",
-                label: "Cross-business isolation",
-                detail: "The authenticated API returned zero visible records for the other business.",
-              });
+            const recordsUrl = new URL("/rest/v1/etihad_records", SUPABASE_URL);
+            recordsUrl.search = new URLSearchParams({
+              select: "record_id",
+              org_id: `eq.${other.id}`,
+            }).toString();
+            const response = await requestWithTimeout(recordsUrl.toString(), session.access_token, "HEAD");
+            if (!response.ok) {
+              output.push({ status: "error", label: "Cross-business isolation", detail: `The database returned HTTP ${response.status} while checking access to the other business. This is inconclusive, not a pass.` });
+              continue;
+            }
+            const contentRange = response.headers.get("content-range");
+            const countText = contentRange?.split("/")[1];
+            const count = countText && countText !== "*" ? Number(countText) : NaN;
+            if (!Number.isFinite(count)) {
+              output.push({ status: "error", label: "Cross-business isolation", detail: "The database did not provide a reliable access count. This is inconclusive, not a pass." });
+            } else if (count === 0) {
+              output.push({ status: "pass", label: "Cross-business isolation", detail: "The authenticated API returned zero visible records for the other business." });
             } else {
-              output.push({
-                status: "fail",
-                label: "Cross-business isolation",
-                detail: "The authenticated API exposed records belonging to another business. No record contents were downloaded.",
-              });
+              output.push({ status: "fail", label: "Cross-business isolation", detail: "The authenticated API exposed records belonging to another business. No record contents were downloaded." });
             }
           }
         }
         finish(output);
       } catch (error) {
-        const detail = error instanceof Error
-          ? error.message
-          : "The check could not complete. This is inconclusive, not a pass.";
-        finish([{
-          status: "error",
-          label: "Tenant isolation check",
-          detail: `${detail} No business data was changed.`,
-        }]);
+        const detail = error instanceof Error && error.name === "AbortError"
+          ? "A read-only database request did not finish within 12 seconds."
+          : error instanceof Error ? error.message : "The check could not complete.";
+        finish([{ status: "error", label: "Tenant isolation check", detail: `${detail} This is inconclusive, not a pass. No business data was changed.` }]);
       }
     }
 
