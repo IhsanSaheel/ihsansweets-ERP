@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root{
+ --navy:#0F2D4A!important;--navy2:#163B5E!important;--gold:#895200!important;--gold2:#FFB157!important;
+ --ink:#191C1E!important;--muted:#475569!important;--line:#DCE0E5!important;--paper:#F4F6F9!important;
+ --white:#fff!important;--green:#035232!important;--red:#BA1A1A!important;
+ --erp-primary:#0F2D4A;--erp-accent:#895200;--erp-success:#003720;
+ color-scheme:light;
+}
+html,body{font-family:'Work Sans',sans-serif!important;color:#191C1E!important;background:#F4F6F9!important}
+h1,h2,h3,h4,.welcome-row h1,.pos-heading h2,.panel-head h3,.data-toolbar h3,.bill-title h3,.login-form-wrap h2{font-family:'Sora',sans-serif!important;letter-spacing:-.025em}
+strong,.metric-card>strong,.chart-total,.stock-number{font-variant-numeric:tabular-nums}
+.invoice-id,.amount-cell,.mono,.sku,.product-code{font-family:'Space Mono',monospace!important;font-variant-numeric:tabular-nums}
+.app-shell{background:#F4F6F9!important}
+.sidebar{background:#0F2D4A!important;width:248px!important;padding:22px 14px 16px!important;color:#E0E3E6!important}
+.side-brand{padding-bottom:20px!important}
+.workspace-switch{border:1px solid #ffffff28!important;background:#163B5E!important;border-radius:6px!important}
+.nav-group{margin-bottom:17px!important}
+.nav-caption{color:#AEC9ED!important;font-size:9px!important;letter-spacing:1.3px!important}
+.nav-item{border-radius:5px!important;color:#D4DDE7!important;font-size:12px!important;padding:10px 11px!important;transition:background .1s ease!important}
+.nav-item:hover{background:#ffffff12!important;color:#fff!important}
+.nav-item.active{background:#163B5E!important;color:#FFB157!important;box-shadow:inset 3px 0 #FFB157!important}
+.nav-icon{color:#AEC9ED!important}
+.nav-item.active .nav-icon{color:#FFB157!important}
+.nav-tag{border-radius:4px!important;border-color:#FFB15780!important;color:#FFB157!important}
+.sidebar-bottom{border-color:#ffffff26!important}
+.sync-dot,.workspace-dot{background:#7EC199!important;box-shadow:0 0 0 4px #7EC19920!important}
+.topbar{height:64px!important;background:#fff!important;border-bottom:1px solid #DCE0E5!important;padding:0 28px!important;box-shadow:none!important}
+.crumb{color:#64748B!important;font-size:12px!important}
+.crumb b{color:#0F2D4A!important}
+.live-pill{background:#C0FFD7!important;color:#035232!important;border-radius:4px!important;font-weight:700!important}
+.top-avatar,.avatar{background:#163B5E!important;color:#fff!important;border-radius:5px!important}
+.page-content{max-width:1600px!important;padding:26px 28px 32px!important}
+.welcome-row{margin-bottom:20px!important}
+.welcome-row h1{color:#0F2D4A!important;font-size:27px!important;font-weight:700!important}
+.welcome-row p{color:#64748B!important;font-size:12px!important;line-height:1.6!important}
+.eyebrow,.form-kicker,.section-kicker{color:#895200!important;letter-spacing:1.3px!important;font-size:10px!important}
+.panel,.metric-card,.data-panel,.pos-catalog,.pos-bill,.product-editor,.module-placeholder,.loading-panel{
+ background:#fff!important;border:1px solid #DCE0E5!important;border-radius:6px!important;box-shadow:none!important;
+}
+.metric-card{padding:16px 17px!important;min-height:116px!important}
+.metric-card>strong{font-family:'Sora',sans-serif!important;color:#0F2D4A!important;font-size:23px!important}
+.metric-top{color:#475569!important;font-size:11px!important}
+.metric-icon{border-radius:5px!important}
+.metric-icon.gold{background:#FFDCBC!important;color:#895200!important}
+.metric-icon.blue{background:#C4DBF7!important;color:#0F2D4A!important}
+.metric-icon.green{background:#C0FFD7!important;color:#035232!important}
+.metric-icon.violet{background:#E2E8F0!important;color:#475569!important}
+.dashboard-grid{gap:14px!important}
+.panel{padding:17px 18px!important}
+.panel-head h3,.data-toolbar h3{font-family:'Sora',sans-serif!important;color:#0F2D4A!important;font-size:14px!important}
+.panel-head p,.data-toolbar p{color:#64748B!important;font-size:11px!important}
+.panel-badge,.record-count{background:#FFDCBC!important;color:#895200!important;border-radius:4px!important;font-weight:700!important}
+.chart-total{font-family:'Sora',sans-serif!important;color:#0F2D4A!important}
+.bar-track{background:#EFF1F4!important;border-radius:2px!important}
+.bar-fill{background:#895200!important;border-radius:2px 2px 0 0!important}
+.stock-number,.stock-qty{color:#895200!important}
+.stock-avatar,.placeholder-icon{border-radius:5px!important;background:#EFF1F4!important;color:#0F2D4A!important}
+.text-action{color:#895200!important;font-size:11px!important;font-weight:700!important}
+.outline-btn{border:1px solid #C4C7CA!important;background:#fff!important;color:#0F2D4A!important;border-radius:5px!important;padding:9px 13px!important;font-weight:600!important}
+.primary-btn,.checkout-btn{background:#0F2D4A!important;color:#fff!important;border:1px solid #0F2D4A!important;border-radius:5px!important;box-shadow:none!important;font-weight:700!important}
+.primary-btn:hover,.checkout-btn:hover{background:#163B5E!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #895200!important;outline-offset:2px!important}
+input,select,textarea,.search-input,.pos-search,.pos-branch-select{
+ border:1px solid #C4C7CA!important;border-radius:5px!important;background:#fff!important;color:#191C1E!important;
+ font-family:'Work Sans',sans-serif!important;box-shadow:none!important;
+}
+input:focus,select:focus,textarea:focus,.search-input:focus,.pos-search:focus{border-color:#0F2D4A!important;box-shadow:0 0 0 2px #0F2D4A18!important}
+.search-input,.pos-search{font-size:13px!important}
+.customer-box{background:#EFF1F4!important;border:1px solid #DCE0E5!important;border-radius:5px!important}
+.customer-box>input,.customer-fields input,.payment-box>input,.payment-row select,.payment-box textarea{border-radius:5px!important;font-size:12px!important}
+.pos-tabs{background:#EFF1F4!important;border-radius:5px!important}
+.pos-tabs button{border-radius:4px!important;font-size:11px!important}
+.pos-tabs button.selected{background:#fff!important;color:#0F2D4A!important;box-shadow:inset 0 0 0 1px #DCE0E5!important}
+.pos-layout{gap:14px!important}
+.pos-catalog,.pos-bill{border-radius:6px!important}
+.pos-product{border:1px solid #DCE0E5!important;border-radius:5px!important;box-shadow:none!important;background:#fff!important}
+.pos-product:hover{border-color:#895200!important;box-shadow:none!important;transform:none!important}
+.product-initial{border-radius:4px!important;background:#FFDCBC!important;color:#895200!important}
+.pos-product b{color:#0F2D4A!important}
+.pos-product strong{color:#895200!important;font-family:'Space Mono',monospace!important}
+.bill-item{border-color:#DCE0E5!important}
+.bill-summary{border-color:#DCE0E5!important}
+.bill-grand strong{color:#0F2D4A!important;font-family:'Sora',sans-serif!important}
+.qty-control button{border-radius:4px!important;border-color:#C4C7CA!important;color:#0F2D4A!important}
+.payment-box,.payment-row{color:#191C1E!important}
+.tender-shortcuts button{border-radius:5px!important}
+.settlement-preview{background:#EFF1F4!important;border:1px solid #DCE0E5!important;border-radius:5px!important}
+.checkout-btn{background:#0F2D4A!important}
+.table-wrap{border:1px solid #DCE0E5!important;border-radius:5px!important;background:#fff!important}
+table{border-collapse:collapse!important}
+th{background:#EFF1F4!important;color:#475569!important;font-size:10px!important;letter-spacing:.55px!important;padding:11px 12px!important;border-bottom:1px solid #DCE0E5!important}
+td{color:#334155!important;font-size:12px!important;padding:11px 12px!important;border-bottom:1px solid #E6E8EB!important}
+tbody tr:hover td{background:#F8FAFC!important}
+.invoice-id,.amount-cell{color:#0F2D4A!important;font-family:'Space Mono',monospace!important}
+.status{border-radius:4px!important;font-size:9px!important}
+.status.paid{background:#C0FFD7!important;color:#035232!important}
+.status.pending{background:#FFDCBC!important;color:#895200!important}
+.empty-cell{color:#64748B!important}
+.notice-error,.error-box{border-radius:5px!important}
+.app-footer{background:#fff!important;border-top:1px solid #DCE0E5!important;color:#64748B!important}
+.app-footer span:first-child{color:#895200!important}
+.module-placeholder{border-style:dashed!important}
+.placeholder-icon{background:#FFDCBC!important;color:#895200!important}
+.login-page{background:#0F2D4A!important}
+.login-art{background:linear-gradient(145deg,#0F2D4A,#163B5E)!important}
+.login-side{background:#F4F6F9!important}
+.login-form-wrap h2{color:#0F2D4A!important}
+.login-form input{border-radius:5px!important}
+.login-security{background:#EFF1F4!important;border-radius:5px!important}
+@media(max-width:1100px){
+ .sidebar{width:220px!important}
+ .page-content{padding:22px 20px 28px!important}
+ .topbar{padding:0 20px!important}
+}
+@media(max-width:760px){
+ .sidebar{background:#0F2D4A!important;width:280px!important}
+ .page-content{padding:18px 13px 25px!important}
+ .topbar{height:56px!important;padding:0 13px!important}
+ .welcome-row{gap:10px!important;align-items:flex-start!important}
+ .welcome-row h1{font-size:23px!important}
+ .metrics-grid{gap:9px!important}
+ .metric-card{min-height:108px!important;padding:12px!important}
+ .metric-card>strong{font-size:18px!important}
+ .panel,.data-panel,.pos-catalog,.pos-bill{padding:13px!important;border-radius:5px!important}
+ .dashboard-grid{grid-template-columns:minmax(0,1fr)!important}
+ .table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+ th{font-size:9px!important;padding:10px 9px!important}
+ td{font-size:11px!important;padding:10px 9px!important}
+ .primary-btn,.outline-btn{min-height:42px!important}
+ .pos-product{border-radius:5px!important}
+ .app-footer{padding:11px 13px!important}
+}
+@media(max-width:390px){
+ .page-content{padding-left:11px!important;padding-right:11px!important}
+ .metric-card>strong{font-size:17px!important}
+}
