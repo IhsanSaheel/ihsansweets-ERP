@@ -1,6 +1,5 @@
 -- SaaS foundation for Etihad Traders.
--- This migration is intentionally staged on the development branch only.
--- It preserves the existing Ihsan organisation, memberships and ERP records.
+-- Staged on the development branch only. Existing Ihsan organisation and records are preserved.
 
 create table if not exists public.etihad_platform_admins (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -28,7 +27,8 @@ create table if not exists public.etihad_registration_requests (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   business_name text not null check (length(btrim(business_name)) between 2 and 160),
-  contact_email text not null,\n  contact_name text not null check (length(btrim(contact_name)) between 2 and 120),
+  contact_email text not null,
+  contact_name text not null check (length(btrim(contact_name)) between 2 and 120),
   contact_phone text,
   status text not null default 'pending'
     check (status in ('pending','approved','rejected')),
@@ -66,7 +66,6 @@ alter table public.etihad_subscription_plans enable row level security;
 alter table public.etihad_registration_requests enable row level security;
 alter table public.etihad_subscriptions enable row level security;
 
--- Platform administrators are provisioned only by trusted database/service-role access.
 drop policy if exists "Platform admins can read their own admin status" on public.etihad_platform_admins;
 create policy "Platform admins can read their own admin status"
   on public.etihad_platform_admins for select to authenticated
@@ -100,11 +99,13 @@ create policy "Platform admins can manage subscriptions"
   using (exists (select 1 from public.etihad_platform_admins a where a.user_id = (select auth.uid())))
   with check (exists (select 1 from public.etihad_platform_admins a where a.user_id = (select auth.uid())));
 
--- Private legacy plan: keeps the existing Ihsan business active without changing its data.
+-- Private grandfathered plan keeps the original Ihsan workspace active.
 insert into public.etihad_subscription_plans
   (code, name, description, billing_interval, price, currency, trial_days, is_public, is_active)
 values
-  ('ihsan-legacy', 'Existing Ihsan Business', 'Grandfathered subscription for the original Ihsan Sweets & Supplies workspace.', 'lifetime', 0, 'PKR', 0, false, true)
+  ('ihsan-legacy', 'Existing Ihsan Business',
+   'Grandfathered subscription for the original Ihsan Sweets & Supplies workspace.',
+   'lifetime', 0, 'PKR', 0, false, true)
 on conflict (code) do nothing;
 
 insert into public.etihad_subscriptions (org_id, plan_id, status, billing_interval, ends_at)
@@ -115,15 +116,13 @@ where o.id = 'd343ea3c-6c19-48f8-bf06-d47f883debcb'
   and p.code = 'ihsan-legacy'
 on conflict (org_id) do nothing;
 
--- Enforce subscription state in the shared membership helper used by ERP RLS policies.
--- The legacy Ihsan workspace receives a non-expiring grandfathered subscription above.
 create or replace function public.etihad_is_member(p_org_id uuid)
 returns boolean
 language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1
     from public.etihad_memberships m
@@ -134,7 +133,7 @@ as $
       and s.status in ('trialing','active')
       and (s.ends_at is null or s.ends_at > now())
   );
-$;
+$$;
 revoke all on function public.etihad_is_member(uuid) from public;
 grant execute on function public.etihad_is_member(uuid) to authenticated;
 
@@ -165,6 +164,8 @@ set search_path = ''
 as $$
 declare
   v_user_id uuid := auth.uid();
+  v_email text;
+  v_email_confirmed_at timestamptz;
   v_request_id uuid;
 begin
   if v_user_id is null then raise exception 'Login required'; end if;
@@ -174,18 +175,35 @@ begin
   if length(btrim(coalesce(p_contact_name,''))) not between 2 and 120 then
     raise exception 'Enter a valid contact name';
   end if;
-  select lower(email) into v_email from auth.users where id=v_user_id;\n  if v_email is null then raise exception 'Verified account email is required'; end if;\n  if exists (select 1 from public.etihad_memberships m where m.user_id=v_user_id and m.active) then
+
+  select lower(u.email), u.email_confirmed_at
+    into v_email, v_email_confirmed_at
+  from auth.users u where u.id = v_user_id;
+
+  if v_email is null or v_email_confirmed_at is null then
+    raise exception 'Please verify your email address before submitting a business registration';
+  end if;
+
+  if exists (
+    select 1 from public.etihad_memberships m
+    where m.user_id = v_user_id and m.active = true
+  ) then
     raise exception 'This account already belongs to an active business';
   end if;
-  insert into public.etihad_registration_requests(user_id,business_name,contact_name,contact_phone)
-  values (v_user_id,btrim(p_business_name),btrim(p_contact_name),nullif(btrim(p_contact_phone),''))
+
+  insert into public.etihad_registration_requests
+    (user_id, business_name, contact_email, contact_name, contact_phone)
+  values
+    (v_user_id, btrim(p_business_name), v_email, btrim(p_contact_name), nullif(btrim(p_contact_phone),''))
   on conflict (user_id) do update
-    set business_name=excluded.business_name,
-        contact_name=excluded.contact_name,
-        contact_phone=excluded.contact_phone,
-        status='pending', admin_note=null, reviewed_by=null, reviewed_at=null,
-        updated_at=now()
+    set business_name = excluded.business_name,
+        contact_email = excluded.contact_email,
+        contact_name = excluded.contact_name,
+        contact_phone = excluded.contact_phone,
+        status = 'pending', admin_note = null, reviewed_by = null, reviewed_at = null,
+        organization_id = null, updated_at = now()
   returning id into v_request_id;
+
   return v_request_id;
 end;
 $$;
@@ -209,59 +227,76 @@ declare
   v_org_id uuid;
   v_plan public.etihad_subscription_plans%rowtype;
   v_end timestamptz;
+  v_effective_trial_days integer;
 begin
-  if not public.etihad_is_platform_admin() then raise exception 'Platform administrator access required'; end if;
+  if not public.etihad_is_platform_admin() then
+    raise exception 'Platform administrator access required';
+  end if;
   if p_decision not in ('approve','reject') then raise exception 'Invalid review decision'; end if;
-  select * into v_request from public.etihad_registration_requests
-    where id=p_request_id for update;
+
+  select * into v_request
+  from public.etihad_registration_requests
+  where id = p_request_id
+  for update;
   if not found then raise exception 'Registration request not found'; end if;
   if v_request.status <> 'pending' then raise exception 'This request has already been reviewed'; end if;
 
-  if p_decision='reject' then
+  if p_decision = 'reject' then
     update public.etihad_registration_requests
-      set status='rejected',admin_note=p_admin_note,reviewed_by=auth.uid(),
-          reviewed_at=now(),updated_at=now()
-      where id=p_request_id;
+      set status = 'rejected', admin_note = p_admin_note, reviewed_by = auth.uid(),
+          reviewed_at = now(), updated_at = now()
+      where id = p_request_id;
     return null;
   end if;
 
   if p_plan_id is null then raise exception 'Select a subscription plan'; end if;
-  select * into v_plan from public.etihad_subscription_plans
-    where id=p_plan_id and is_active=true for share;
+  select * into v_plan
+  from public.etihad_subscription_plans
+  where id = p_plan_id and is_active = true
+  for share;
   if not found then raise exception 'Selected subscription plan is unavailable'; end if;
 
-  insert into public.etihad_organizations(name,owner_user_id)
-    values (v_request.business_name,v_request.user_id)
-    returning id into v_org_id;
-  insert into public.etihad_memberships(org_id,user_id,role,active)
-    values (v_org_id,v_request.user_id,'owner',true);
+  v_effective_trial_days := greatest(0, least(
+    case when coalesce(p_trial_days, 0) > 0 then p_trial_days else v_plan.trial_days end,
+    365
+  ));
 
-  if p_trial_days > 0 then
-    v_end := now() + make_interval(days => least(p_trial_days,365));
-  elsif v_plan.billing_interval='monthly' then
+  insert into public.etihad_organizations(name, owner_user_id)
+    values (v_request.business_name, v_request.user_id)
+    returning id into v_org_id;
+
+  insert into public.etihad_memberships(org_id, user_id, role, active)
+    values (v_org_id, v_request.user_id, 'owner', true);
+
+  if v_effective_trial_days > 0 then
+    v_end := now() + make_interval(days => v_effective_trial_days);
+  elsif v_plan.billing_interval = 'monthly' then
     v_end := now() + interval '1 month';
-  elsif v_plan.billing_interval='yearly' then
+  elsif v_plan.billing_interval = 'yearly' then
     v_end := now() + interval '1 year';
   else
     v_end := null;
   end if;
 
-  insert into public.etihad_subscriptions(org_id,plan_id,status,starts_at,ends_at,billing_interval,created_by)
-    values (v_org_id,v_plan.id,case when v_effective_trial_days>0 then 'trialing' else 'active' end,
-      now(),v_end,v_plan.billing_interval,auth.uid());
+  insert into public.etihad_subscriptions
+    (org_id, plan_id, status, starts_at, ends_at, billing_interval, created_by)
+  values
+    (v_org_id, v_plan.id,
+     case when v_effective_trial_days > 0 then 'trialing' else 'active' end,
+     now(), v_end, v_plan.billing_interval, auth.uid());
 
   update public.etihad_registration_requests
-    set status='approved',organization_id=v_org_id,admin_note=p_admin_note,
-        reviewed_by=auth.uid(),reviewed_at=now(),updated_at=now()
-    where id=p_request_id;
+    set status = 'approved', organization_id = v_org_id, admin_note = p_admin_note,
+        reviewed_by = auth.uid(), reviewed_at = now(), updated_at = now()
+    where id = p_request_id;
+
   return v_org_id;
 end;
 $$;
 revoke all on function public.etihad_review_registration(uuid,text,uuid,integer,text) from public;
 grant execute on function public.etihad_review_registration(uuid,text,uuid,integer,text) to authenticated;
 
--- Existing authenticated users can no longer create unreviewed businesses directly.
--- The approval RPC above is the only client-callable route that provisions new tenants.
+-- New tenants must be provisioned only through the reviewed registration workflow.
 create or replace function public.etihad_create_organization(p_name text)
 returns uuid
 language plpgsql
@@ -275,5 +310,7 @@ $$;
 revoke all on function public.etihad_create_organization(text) from public;
 grant execute on function public.etihad_create_organization(text) to authenticated;
 
-comment on table public.etihad_registration_requests is 'Self-service business applications awaiting platform administrator review.';
-comment on table public.etihad_subscriptions is 'Per-organisation subscription and access lifecycle.';
+comment on table public.etihad_registration_requests is
+  'Self-service business applications awaiting platform administrator review.';
+comment on table public.etihad_subscriptions is
+  'Per-organisation subscription and access lifecycle.';
