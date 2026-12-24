@@ -224,7 +224,7 @@ begin
   end if;
 
   insert into public.etihad_subscriptions(org_id,plan_id,status,starts_at,ends_at,billing_interval,created_by)
-    values (v_org_id,v_plan.id,case when p_trial_days>0 then 'trialing' else 'active' end,
+    values (v_org_id,v_plan.id,case when v_effective_trial_days>0 then 'trialing' else 'active' end,
       now(),v_end,v_plan.billing_interval,auth.uid());
 
   update public.etihad_registration_requests
