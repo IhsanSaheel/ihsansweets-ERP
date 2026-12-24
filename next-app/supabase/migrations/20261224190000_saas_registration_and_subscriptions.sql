@@ -28,7 +28,7 @@ create table if not exists public.etihad_registration_requests (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   business_name text not null check (length(btrim(business_name)) between 2 and 160),
-  contact_name text not null check (length(btrim(contact_name)) between 2 and 120),
+  contact_email text not null,\n  contact_name text not null check (length(btrim(contact_name)) between 2 and 120),
   contact_phone text,
   status text not null default 'pending'
     check (status in ('pending','approved','rejected')),
@@ -151,7 +151,7 @@ begin
   if length(btrim(coalesce(p_contact_name,''))) not between 2 and 120 then
     raise exception 'Enter a valid contact name';
   end if;
-  if exists (select 1 from public.etihad_memberships m where m.user_id=v_user_id and m.active) then
+  select lower(email) into v_email from auth.users where id=v_user_id;\n  if v_email is null then raise exception 'Verified account email is required'; end if;\n  if exists (select 1 from public.etihad_memberships m where m.user_id=v_user_id and m.active) then
     raise exception 'This account already belongs to an active business';
   end if;
   insert into public.etihad_registration_requests(user_id,business_name,contact_name,contact_phone)
