@@ -606,21 +606,24 @@ export function BranchWorkspace({orgId,userId,role,rows,onSaved}:Props){
   const payload={id:bid,name:name.trim(),address:address.trim(),phone:phone.trim(),active};
   const controller=new AbortController();
   let timeoutId:number|undefined;
+  let rejectTimeout:(reason:Error)=>void=()=>{};
+  const timeoutPromise=new Promise<never>((_,reject)=>{rejectTimeout=reject;});
   setBusy(true);
-  setMessage("Saving branch and confirming the cloud record…");
-  timeoutId=window.setTimeout(()=>controller.abort(),20000);
+  setMessage("Connecting securely and saving branch…");
+  timeoutId=window.setTimeout(()=>{
+   controller.abort();
+   rejectTimeout(new Error("Branch save timed out before the cloud confirmed the request. Please refresh the directory before retrying."));
+  },12000);
   try{
-   let result:any;
-   if(editingBranchId){
-    result=await db.from("etihad_records")
-     .update({data:payload,updated_by:userId})
-     .eq("org_id",orgId).eq("collection","mberp_branches").eq("record_id",editingBranchId)
-     .select("record_id").abortSignal(controller.signal).single();
-   }else{
-    result=await db.from("etihad_records")
-     .insert({org_id:orgId,collection:"mberp_branches",record_id:bid,branch_ids:[],updated_by:userId,data:payload})
-     .select("record_id").abortSignal(controller.signal).single();
-   }
+   const request=editingBranchId
+    ?db.from("etihad_records")
+      .update({data:payload,updated_by:userId})
+      .eq("org_id",orgId).eq("collection","mberp_branches").eq("record_id",editingBranchId)
+      .select("record_id").abortSignal(controller.signal).single()
+    :db.from("etihad_records")
+      .insert({org_id:orgId,collection:"mberp_branches",record_id:bid,branch_ids:[],updated_by:userId,data:payload})
+      .select("record_id").abortSignal(controller.signal).single();
+   const result:any=await Promise.race([request,timeoutPromise]);
    if(result.error){
     setMessage("Branch not saved: "+result.error.message);
     return;
