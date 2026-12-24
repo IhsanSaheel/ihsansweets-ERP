@@ -14,43 +14,66 @@ const KNOWN_ORGANISATIONS = [
   { id: "942bd32f-b4fc-4f10-b3fc-de1ef1df28ff", name: "Jawad General store" },
 ];
 
+function withTimeout<T>(promise: PromiseLike<T>, label: string, ms = 12000): Promise<T> {
+  return Promise.race([
+    Promise.resolve(promise),
+    new Promise<T>((_, reject) => window.setTimeout(() => reject(new Error(label)), ms)),
+  ]);
+}
+
 export default function TenantIsolationCheck() {
   const [loading, setLoading] = useState(true);
+  const [stage, setStage] = useState("Preparing the read-only security check…");
   const [results, setResults] = useState<Result[]>([]);
   const [business, setBusiness] = useState("");
 
   useEffect(() => {
     let cancelled = false;
-    let timedOut = false;
-    const timeoutId = window.setTimeout(() => {
-      timedOut = true;
-      setResults([{
-        status: "error",
-        label: "Tenant isolation check",
-        detail: "The security check timed out while waiting for the database. Please run it again when your internet connection is stable.",
-      }]);
-      setLoading(false);
-    }, 20000);
+
     async function runCheck() {
-      const supabase = getSupabase();
       const output: Result[] = [];
+      const finish = (items: Result[]) => {
+        if (!cancelled) {
+          setResults(items);
+          setLoading(false);
+        }
+      };
+
       try {
-        const { data: userData, error: userError } = await supabase.auth.getUser();
-        if (userError || !userData.user) {
-          output.push({ status: "error", label: "Signed-in session", detail: "No valid signed-in session was found in this browser." });
-          if (!cancelled) { setResults(output); setLoading(false); }
+        setStage("Checking the saved sign-in session…");
+        const supabase = getSupabase();
+        // getSession reads the locally saved session; getUser makes an extra Auth
+        // network round-trip that can stall before the database checks begin.
+        const { data: sessionData, error: sessionError } = await withTimeout(
+          supabase.auth.getSession(),
+          "The saved sign-in session could not be read within 12 seconds."
+        );
+        const session = sessionData.session;
+        if (sessionError || !session?.user) {
+          finish([{
+            status: "error",
+            label: "Signed-in session",
+            detail: "No saved signed-in session was available in this browser. Sign in to your business and run the check again.",
+          }]);
           return;
         }
 
-        const { data: memberships, error: membershipError } = await supabase
-          .from("etihad_memberships")
-          .select("org_id, role, active")
-          .eq("user_id", userData.user.id)
-          .eq("active", true);
+        setStage("Checking your active business membership…");
+        const { data: memberships, error: membershipError } = await withTimeout(
+          supabase
+            .from("etihad_memberships")
+            .select("org_id, role, active")
+            .eq("user_id", session.user.id)
+            .eq("active", true),
+          "The business-membership database request did not finish within 12 seconds."
+        );
 
         if (membershipError || !memberships?.length) {
-          output.push({ status: "error", label: "Active business membership", detail: "Could not verify an active business membership." });
-          if (!cancelled) { setResults(output); setLoading(false); }
+          finish([{
+            status: "error",
+            label: "Active business membership",
+            detail: "The database did not confirm an active business membership. This is inconclusive, not a pass.",
+          }]);
           return;
         }
 
@@ -60,30 +83,38 @@ export default function TenantIsolationCheck() {
 
         output.push({
           status: "pass",
-          label: "Authenticated session",
-          detail: "Supabase validated the signed-in user. No credentials were displayed or transmitted to this page.",
+          label: "Saved sign-in session",
+          detail: "A signed-in Supabase session is present in this browser.",
         });
         output.push({
           status: "pass",
           label: "Own business membership",
-          detail: "The signed-in user can read their active membership through the authenticated API.",
+          detail: "The authenticated database API returned an active membership for this account.",
         });
 
         const otherOrganisations = KNOWN_ORGANISATIONS.filter((org) => !ownOrgIds.has(org.id));
         if (!otherOrganisations.length) {
-          output.push({ status: "error", label: "Cross-business isolation", detail: "No other known test organisation was available for comparison." });
+          output.push({
+            status: "error",
+            label: "Cross-business isolation",
+            detail: "No other known test organisation was available for comparison.",
+          });
         } else {
           for (const other of otherOrganisations) {
-            const { count, error } = await supabase
-              .from("etihad_records")
-              .select("record_id", { count: "exact", head: true })
-              .eq("org_id", other.id);
+            setStage("Checking that another business's records are not visible…");
+            const { count, error } = await withTimeout(
+              supabase
+                .from("etihad_records")
+                .select("record_id", { count: "exact", head: true })
+                .eq("org_id", other.id),
+              "The cross-business database request did not finish within 12 seconds."
+            );
 
             if (error) {
               output.push({
                 status: "error",
                 label: "Cross-business isolation",
-                detail: "The API returned an error while checking access to the other business. This is inconclusive, not a pass.",
+                detail: "The database returned an error while checking access to the other business. This is inconclusive, not a pass.",
               });
             } else if ((count || 0) === 0) {
               output.push({
@@ -100,13 +131,21 @@ export default function TenantIsolationCheck() {
             }
           }
         }
-      } catch {
-        output.push({ status: "error", label: "Tenant isolation check", detail: "The check could not complete. Please retry while online." });
+        finish(output);
+      } catch (error) {
+        const detail = error instanceof Error
+          ? error.message
+          : "The check could not complete. This is inconclusive, not a pass.";
+        finish([{
+          status: "error",
+          label: "Tenant isolation check",
+          detail: `${detail} No business data was changed.`,
+        }]);
       }
-      if (!cancelled && !timedOut) { setResults(output); setLoading(false); }
     }
+
     void runCheck();
-    return () => { cancelled = true; window.clearTimeout(timeoutId); };
+    return () => { cancelled = true; };
   }, []);
 
   const allPassed = results.length > 0 && results.every((result) => result.status === "pass");
@@ -116,7 +155,7 @@ export default function TenantIsolationCheck() {
       <a href="/" style={{ color: "#1764a0", textDecoration: "none" }}>← Back to workspace</a>
       <h1 style={{ fontSize: 26, margin: "24px 0 8px" }}>Business data isolation check</h1>
       <p style={{ color: "#526579", lineHeight: 1.6 }}>Read-only security test using the current signed-in Supabase session. It checks access counts only; it does not download business records or change data.</p>
-      {loading ? <p role="status">Checking your signed-in session and business access…</p> : <>
+      {loading ? <p role="status">{stage}</p> : <>
         {business && <p><strong>Current business:</strong> {business}</p>}
         <section aria-live="polite">
           {results.map((result, index) => (
