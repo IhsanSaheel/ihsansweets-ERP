@@ -115,6 +115,29 @@ where o.id = 'd343ea3c-6c19-48f8-bf06-d47f883debcb'
   and p.code = 'ihsan-legacy'
 on conflict (org_id) do nothing;
 
+-- Enforce subscription state in the shared membership helper used by ERP RLS policies.
+-- The legacy Ihsan workspace receives a non-expiring grandfathered subscription above.
+create or replace function public.etihad_is_member(p_org_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1
+    from public.etihad_memberships m
+    join public.etihad_subscriptions s on s.org_id = m.org_id
+    where m.org_id = p_org_id
+      and m.user_id = (select auth.uid())
+      and m.active = true
+      and s.status in ('trialing','active')
+      and (s.ends_at is null or s.ends_at > now())
+  );
+$;
+revoke all on function public.etihad_is_member(uuid) from public;
+grant execute on function public.etihad_is_member(uuid) to authenticated;
+
 create or replace function public.etihad_is_platform_admin()
 returns boolean
 language sql
