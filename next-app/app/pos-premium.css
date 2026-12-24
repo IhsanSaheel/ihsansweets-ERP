@@ -1122,3 +1122,118 @@
   .pos-workspace .pos-item-row-bottom { gap:2px!important; }
   .pos-workspace .pos-heading h2 { font-size:20px!important; }
 }
+
+
+/* Mobile POS refresh — adapt the supplied checkout reference to live ERP controls.
+   Keep React handlers, pricing, stock checks, customer modal, payment settlement and receipt flow intact. */
+@media (max-width:760px){
+  .pos-workspace{display:flex!important;flex-direction:column!important;gap:14px!important;padding-bottom:88px!important}
+  .pos-workspace .pos-heading{
+    position:sticky!important;top:56px!important;z-index:18!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:space-between!important;gap:10px!important;
+    margin:0 -1px!important;padding:11px 13px!important;
+    border:1px solid #dce0e5!important;border-radius:8px!important;
+    background:#fff!important;color:#191c1e!important;box-shadow:none!important;
+  }
+  .pos-workspace .pos-heading>div:first-child{min-width:0!important}
+  .pos-workspace .pos-heading .section-kicker{font-size:9px!important;letter-spacing:1.3px!important;color:#64748b!important}
+  .pos-workspace .pos-heading h2{font:600 15px/20px "Sora",sans-serif!important;color:#191c1e!important;margin:2px 0!important}
+  .pos-workspace .pos-heading p{font:400 11px/16px "Work Sans",sans-serif!important;color:#64748b!important}
+  .pos-workspace .invoice-language-control{display:none!important}
+  .pos-workspace .pos-heading .pos-tabs{width:auto!important;max-width:54%!important;flex:0 0 auto!important;overflow-x:auto!important;padding:3px!important;background:#eff1f4!important;border:1px solid #dce0e5!important;border-radius:6px!important}
+  .pos-workspace .pos-heading .pos-tabs button{padding:7px 9px!important;font:600 10px/14px "Work Sans",sans-serif!important;color:#475569!important;background:transparent!important}
+  .pos-workspace .pos-heading .pos-tabs button.selected{background:#0f2d4a!important;color:#fff!important;border-radius:4px!important}
+  .pos-workspace .pos-wizard-header{display:none!important}
+  .pos-workspace .pos-layout.pos-wizard-layout{
+    display:flex!important;flex-direction:column!important;gap:12px!important;
+    grid-template-columns:1fr!important;align-items:stretch!important;
+  }
+  .pos-workspace .pos-catalog,
+  .pos-workspace .pos-bill,
+  .pos-workspace .pos-payment-page{
+    display:flex!important;position:static!important;grid-row:auto!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    max-height:none!important;overflow:visible!important;
+    padding:13px!important;margin:0!important;
+    border:1px solid #dce0e5!important;border-radius:8px!important;
+    background:#fff!important;box-shadow:none!important;
+  }
+  .pos-workspace .pos-catalog{order:1!important;gap:10px!important}
+  .pos-workspace .pos-one-screen-bill{order:2!important}
+  .pos-workspace .pos-one-screen-payment{order:3!important}
+  .pos-workspace .pos-catalog-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0!important}
+  .pos-workspace .pos-catalog-head h3,
+  .pos-workspace .bill-title h3{font:600 15px/20px "Sora",sans-serif!important;color:#191c1e!important;margin:3px 0!important}
+  .pos-workspace .pos-catalog-head p,
+  .pos-workspace .bill-title p{font:400 11px/16px "Work Sans",sans-serif!important;color:#64748b!important}
+  .pos-workspace .pos-panel-kicker{font:700 9px/13px "Work Sans",sans-serif!important;letter-spacing:1.1px!important;color:#895200!important}
+  .pos-workspace .pos-quick-manage{min-height:36px!important;padding:7px 9px!important;font-size:10px!important;border:1px solid #dce0e5!important;border-radius:5px!important;background:#eff1f4!important;color:#0f2d4a!important}
+  .pos-workspace .pos-search{width:100%!important;height:42px!important;margin:0!important;padding:0 12px!important;border:1px solid #dce0e5!important;border-radius:5px!important;background:#fff!important;color:#191c1e!important;font:400 13px/20px "Work Sans",sans-serif!important}
+  .pos-workspace .pos-search::placeholder{color:#64748b!important}
+  .pos-workspace .pos-products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;max-height:430px!important;overflow-y:auto!important;overflow-x:hidden!important;padding:1px!important}
+  .pos-workspace .pos-product{
+    display:flex!important;min-width:0!important;min-height:122px!important;
+    flex-direction:column!important;align-items:stretch!important;gap:5px!important;
+    padding:10px!important;border:1px solid #dce0e5!important;border-radius:7px!important;
+    background:#fff!important;box-shadow:none!important;transform:none!important;text-align:left!important;
+  }
+  .pos-workspace .pos-product:active{border-color:#0f2d4a!important;background:#f4f6f9!important}
+  .pos-workspace .pos-product .product-initial{width:27px!important;height:27px!important;border-radius:5px!important;background:#e2e8f0!important;color:#0f2d4a!important}
+  .pos-workspace .pos-product b{display:block!important;min-height:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font:600 11px/15px "Work Sans",sans-serif!important;color:#191c1e!important}
+  .pos-workspace .pos-product small{font:400 10px/14px "Work Sans",sans-serif!important;color:#64748b!important}
+  .pos-workspace .pos-product strong{margin-top:auto!important;font:400 12px/17px "Space Mono",monospace!important;color:#0f2d4a!important}
+  .pos-workspace .pos-product em{font:600 10px/14px "Work Sans",sans-serif!important;color:#035232!important}
+  .pos-workspace .pos-one-screen-bill .bill-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding-bottom:10px!important;border-bottom:1px solid #dce0e5!important}
+  .pos-workspace .bill-header-actions{display:flex!important;align-items:center!important;gap:6px!important}
+  .pos-workspace .mobile-customer-action{min-height:36px!important;padding:7px 9px!important;border:1px solid #dce0e5!important;border-radius:5px!important;background:#eff1f4!important;color:#0f2d4a!important;font-size:10px!important}
+  .pos-workspace .desktop-clear-bill{display:inline-flex!important;min-height:34px!important;padding:6px 8px!important;color:#ba1a1a!important;font-size:10px!important}
+  .pos-workspace .bill-items{max-height:none!important;overflow:visible!important}
+  .pos-workspace .bill-item{padding:9px 0!important;border-bottom:1px solid #dce0e5!important}
+  .pos-workspace .bill-item-row-top{grid-template-columns:minmax(0,1fr) 88px!important}
+  .pos-workspace .bill-product-name{font:600 12px/17px "Work Sans",sans-serif!important;color:#191c1e!important}
+  .pos-workspace .bill-item-row-bottom{grid-template-columns:minmax(0,1fr) 84px 72px minmax(0,1fr) 22px!important;gap:5px!important}
+  .pos-workspace .bill-item-row .bill-price-type,
+  .pos-workspace .bill-unit-select,
+  .pos-workspace .bill-unit-price,
+  .pos-workspace .bill-amount-field input{height:34px!important;min-width:0!important;border:1px solid #dce0e5!important;border-radius:4px!important;background:#fff!important;color:#191c1e!important;font:400 10px/14px "Work Sans",sans-serif!important}
+  .pos-workspace .qty-control{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important}
+  .pos-workspace .qty-control button{width:25px!important;min-width:25px!important;height:30px!important;border:1px solid #dce0e5!important;border-radius:4px!important;background:#eff1f4!important;color:#0f2d4a!important}
+  .pos-workspace .qty-control input.qty-entry{width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;font-size:11px!important}
+  .pos-workspace .bill-amount-field{min-width:0!important;gap:2px!important}
+  .pos-workspace .bill-amount-field span{font-size:8px!important;white-space:nowrap!important}
+  .pos-workspace .bill-amount-field input{width:100%!important;padding:3px!important}
+  .pos-workspace .remove-item{width:22px!important;min-width:22px!important;height:30px!important}
+  .pos-workspace .customer-box{margin:10px 0!important;padding:10px!important;border:1px solid #dce0e5!important;border-radius:5px!important;background:#eff1f4!important}
+  .pos-workspace .bill-summary{padding:10px 0 6px!important;border-top:1px solid #dce0e5!important}
+  .pos-workspace .bill-summary>div{font:400 12px/18px "Work Sans",sans-serif!important;color:#475569!important}
+  .pos-workspace .bill-summary .bill-grand{padding:12px!important;border-radius:5px!important;background:#0f2d4a!important;color:#fff!important}
+  .pos-workspace .bill-grand strong{font:600 20px/26px "Sora",sans-serif!important;color:#fff!important}
+  .pos-workspace .payment-box{display:flex!important;flex-direction:column!important;gap:10px!important;padding-top:12px!important;border-top:1px solid #dce0e5!important}
+  .pos-workspace .pos-payment-step{display:block!important}
+  .pos-workspace .pos-payment-step p{margin:4px 0!important;font-size:11px!important;color:#64748b!important}
+  .pos-workspace .payment-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .pos-workspace .payment-row label,
+  .pos-workspace .payment-box>label{display:flex!important;flex-direction:column!important;gap:5px!important;font:600 11px/15px "Work Sans",sans-serif!important;color:#475569!important}
+  .pos-workspace .payment-method-row select,
+  .pos-workspace .payment-box>input,
+  .pos-workspace .payment-box textarea{width:100%!important;min-width:0!important;min-height:40px!important;border:1px solid #dce0e5!important;border-radius:4px!important;background:#fff!important;color:#191c1e!important;font-size:12px!important}
+  .pos-workspace .payment-box>input{font:400 14px/20px "Space Mono",monospace!important}
+  .pos-workspace .tender-shortcuts{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+  .pos-workspace .tender-shortcuts button{min-height:34px!important;padding:6px 9px!important;border:1px solid #dce0e5!important;border-radius:4px!important;background:#eff1f4!important;color:#0f2d4a!important;font-size:10px!important}
+  .pos-workspace .settlement-preview{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important;padding:10px!important;border:1px solid #dce0e5!important;border-radius:5px!important;background:#eff1f4!important}
+  .pos-workspace .settlement-preview span{display:flex!important;justify-content:space-between!important;gap:8px!important;font-size:11px!important;color:#475569!important}
+  .pos-workspace .settlement-preview b{font:700 11px/16px "Space Mono",monospace!important;color:#191c1e!important}
+  .pos-workspace .checkout-btn{width:100%!important;min-height:48px!important;border-radius:5px!important;background:#0f2d4a!important;border:1px solid #0f2d4a!important;box-shadow:none!important;font:600 13px/18px "Work Sans",sans-serif!important}
+  .pos-workspace .checkout-btn:hover{background:#163b5e!important}
+  .pos-workspace .pos-wizard-actions{display:none!important}
+  .pos-workspace .bill-discount-control input{min-height:38px!important}
+}
+@media(max-width:390px){
+  .pos-workspace .pos-heading{padding:9px!important}
+  .pos-workspace .pos-heading .pos-tabs button{padding:6px 7px!important;font-size:9px!important}
+  .pos-workspace .pos-catalog,.pos-workspace .pos-bill,.pos-workspace .pos-payment-page{padding:10px!important}
+  .pos-workspace .bill-item-row-bottom{grid-template-columns:minmax(0,1fr) 80px 62px minmax(0,1fr) 20px!important;gap:3px!important}
+  .pos-workspace .qty-control button{width:23px!important;min-width:23px!important}
+  .pos-workspace .qty-control input.qty-entry{width:28px!important;min-width:28px!important;max-width:28px!important}
+}
