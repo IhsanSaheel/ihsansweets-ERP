@@ -6,6 +6,7 @@ import { PeopleWorkspace, ReportsWorkspace, SettingsWorkspace } from "./manageme
 import { CustomerWorkspace, SupplierWorkspace, PurchaseWorkspace, ReturnsWorkspace, PaymentWorkspace, TransferWorkspace, ExpenseWorkspace, BranchWorkspace, CashRegisterWorkspace, RecycleBinWorkspace } from "./commerce";
 import type { Session } from "@supabase/supabase-js";
 import { getSupabase } from "@/lib/supabase";
+import TurnstileCaptcha from "./components/TurnstileCaptcha";
 import { getOfflineBusinessSnapshot, saveOfflineBusinessSnapshot, OFFLINE_SNAPSHOT_MAX_AGE_MS, type OfflineBusinessRow } from "@/lib/offline-business";
 import { listPendingRecordMutations, removePendingRecordMutation } from "@/lib/offline-records";
 import { listPendingSales, updatePendingSale, removePendingSale } from "@/lib/offline-sales";
@@ -33,6 +34,28 @@ const OFFLINE_LAST_USER_KEY = "etihad-prime-offline-user";
 const OFFLINE_LAST_EMAIL_KEY = "etihad-prime-offline-email";
 const isNetworkFailure = (error:any) => !navigator.onLine || /fetch|network|timeout|offline|load failed|connection|request failed|temporarily unavailable/i.test(String(error?.message||error||""));
 
+const isSupabaseReachable = async () => {
+  const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://njzhtxrmrqhuxhytxaay.supabase.co";
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "";
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 5000);
+  try {
+    // Any HTTP response confirms the Supabase host is reachable; a 401/404
+    // is still different from a network failure.
+    await fetch(baseUrl + "/rest/v1/", {
+      method: "GET",
+      headers: publishableKey ? { apikey: publishableKey } : {},
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    return true;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(timeout);
+  }
+};
+
 export default function Home() {
   const supabase = useMemo(() => getSupabase(), []);
   const [session,setSession] = useState<Session|null>(null);
@@ -42,6 +65,9 @@ export default function Home() {
   const [authMode,setAuthMode] = useState<"signin"|"signup">("signin");
   const [registrationName,setRegistrationName] = useState("");
   const [registrationBusiness,setRegistrationBusiness] = useState("");
+  const [captchaToken,setCaptchaToken] = useState("");
+  const [captchaResetKey,setCaptchaResetKey] = useState(0);
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
   const [busy,setBusy] = useState(false);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
@@ -301,8 +327,13 @@ export default function Home() {
         setUserEmail(localStorage.getItem(OFFLINE_LAST_EMAIL_KEY)||"");
         void loadBusiness(cachedUserId,true);
       } else {
-        setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setLoading(false);
+        setRows([]); setOrgId(""); setBranchIds([]); setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false);
       }
+    };
+    const showSignInForExpiredSession = () => {
+      setSession(null); setOfflineUserId(""); setRows([]); setOrgId(""); setBranchIds([]);
+      setRole(""); setPermissions({}); setOfflineMode(false); setLoading(false);
+      setError("Your sign-in session has expired. Please sign in again to reconnect to your business. Your saved offline records have not been deleted.");
     };
     const {data:{subscription}} = supabase.auth.onAuthStateChange((_event,next) => {
       authEventSeen = true;
@@ -310,25 +341,43 @@ export default function Home() {
       setSession(next);
       setUserEmail(next?.user.email || "");
       setLoading(Boolean(next?.user.id));
-      window.setTimeout(() => {
+      window.setTimeout(async () => {
         if(next?.user.id) {
           localStorage.setItem(OFFLINE_LAST_USER_KEY,next.user.id);
           localStorage.setItem(OFFLINE_LAST_EMAIL_KEY,next.user.email || "");
           setOfflineUserId("");
           void loadBusiness(next.user.id,false,String(next.user.user_metadata?.business_name||""));
         } else {
-          // Supabase may have no restorable session offline (or the browser may
-          // report itself online while the auth service is unreachable). Only
-          // the encrypted, previously saved device snapshot is available here.
-          restoreRememberedDevice();
+          // Only enter offline mode when the device is genuinely disconnected
+          // or the Supabase host cannot be reached. A reachable service plus a
+          // missing session means the user needs to sign in again.
+          const reachable = navigator.onLine ? await isSupabaseReachable() : false;
+          if(!navigator.onLine || !reachable) restoreRememberedDevice();
+          else if(localStorage.getItem(OFFLINE_LAST_USER_KEY)) showSignInForExpiredSession();
+          else { setOfflineMode(false); setLoading(false); }
         }
       },0);
     });
-    // If auth initialisation itself stalls, do not strand the installed POS on
-    // a secure-startup screen. Fall back to local encrypted data only.
-    startupFallbackTimer = window.setTimeout(() => {
-      if(!authEventSeen) restoreRememberedDevice();
-    },3000);
+    // Recover gracefully if auth initialisation itself stalls. Verify service
+    // reachability before choosing between the saved offline workspace and sign-in.
+    startupFallbackTimer = window.setTimeout(async () => {
+      if(authEventSeen) return;
+      const reachable = navigator.onLine ? await isSupabaseReachable() : false;
+      if(authEventSeen) return;
+      if(!navigator.onLine || !reachable) restoreRememberedDevice();
+      else {
+        const {data:{session:restoredSession}} = await supabase.auth.getSession();
+        if(authEventSeen) return;
+        if(restoredSession?.user?.id) {
+          setSession(restoredSession);
+          setUserEmail(restoredSession.user.email || "");
+          localStorage.setItem(OFFLINE_LAST_USER_KEY,restoredSession.user.id);
+          localStorage.setItem(OFFLINE_LAST_EMAIL_KEY,restoredSession.user.email || "");
+          void loadBusiness(restoredSession.user.id,false,String(restoredSession.user.user_metadata?.business_name||""));
+        } else if(localStorage.getItem(OFFLINE_LAST_USER_KEY)) showSignInForExpiredSession();
+        else { setOfflineMode(false); setLoading(false); }
+      }
+    },5000);
     return () => {
       if(startupFallbackTimer!==undefined) window.clearTimeout(startupFallbackTimer);
       subscription.unsubscribe();
@@ -336,10 +385,12 @@ export default function Home() {
   },[supabase,loadBusiness]);
 
   async function signIn(e:FormEvent) {
-    e.preventDefault(); setBusy(true); setError(""); setResetNotice("");
-    const {error} = await supabase.auth.signInWithPassword({email:email.trim(),password});
+    e.preventDefault(); setError(""); setResetNotice("");
+    if(!captchaToken){setError("Complete the security check before signing in.");return;}
+    setBusy(true);
+    const {error} = await supabase.auth.signInWithPassword({email:email.trim(),password,options:{captchaToken}});
     if(error) setError(error.message);
-    setBusy(false);
+    setBusy(false); setCaptchaToken(""); setCaptchaResetKey(value=>value+1);
   }
   async function registerBusiness(e:FormEvent) {
     e.preventDefault();
@@ -347,9 +398,11 @@ export default function Home() {
     if(company.length<2){setError("Enter your business name.");return;}
     if(person.length<2){setError("Enter your full name.");return;}
     if(password.length<8){setError("Choose a password with at least 8 characters.");return;}
+    if(!captchaToken){setError("Complete the security check before creating your business account.");return;}
     setBusy(true);setError("");setResetNotice("");
-    const {data,error}=await supabase.auth.signUp({email:mail,password,options:{emailRedirectTo:window.location.origin+"/",data:{full_name:person,business_name:company,username:person}}});
-    if(error){setError(error.message);setBusy(false);return;}
+    const {data,error}=await supabase.auth.signUp({email:mail,password,options:{captchaToken,emailRedirectTo:window.location.origin+"/",data:{full_name:person,business_name:company,username:person}}});
+    if(error){setError(error.message);setBusy(false);setCaptchaToken("");setCaptchaResetKey(value=>value+1);return;}
+    setCaptchaToken("");setCaptchaResetKey(value=>value+1);
     if(data.session){
       // The authenticated session listener provisions the tenant through the
       // existing SECURITY DEFINER RPC, avoiding duplicate organisation rows.
@@ -360,7 +413,7 @@ export default function Home() {
     }
     setBusy(false);
   }
-  async function sendPasswordReset(){if(!email.trim()){setError("Enter your employee email address first.");return;}setBusy(true);setError("");setResetNotice("");const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+"/reset-password"});if(error)setError(error.message);else setResetNotice("If this email belongs to an active account, a password reset link has been sent. Open it on this device, then change your password in Settings.");setBusy(false);}
+  async function sendPasswordReset(){if(!email.trim()){setError("Enter your email address first.");return;}if(!captchaToken){setError("Complete the security check before requesting a password reset.");return;}setBusy(true);setError("");setResetNotice("");const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{captchaToken,redirectTo:window.location.origin+"/reset-password"});if(error)setError(error.message);else setResetNotice("If this email belongs to an active account, a password reset link has been sent. Open it on this device, then change your password in Settings.");setBusy(false);setCaptchaToken("");setCaptchaResetKey(value=>value+1);}
   useEffect(()=>{
     const handleOffline=()=>setOfflineMode(true);
     const handleOnline=()=>{if(session?.user.id) void loadBusiness(activeUserId); else setOfflineMode(false);};
@@ -543,11 +596,12 @@ export default function Home() {
         {authMode==="signup"&&<><label htmlFor="register-person">Your full name</label><input id="register-person" type="text" autoComplete="name" required minLength={2} placeholder="e.g. Ahmed Khan" value={registrationName} onChange={e=>setRegistrationName(e.target.value)}/><label htmlFor="register-business">Business name</label><input id="register-business" type="text" autoComplete="organization" required minLength={2} placeholder="e.g. ABC Traders" value={registrationBusiness} onChange={e=>setRegistrationBusiness(e.target.value)}/></>}
         <label htmlFor="login-email">Email address</label><input id="login-email" type="email" autoComplete="username" autoCapitalize="none" inputMode="email" required placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}/>
         <label htmlFor="login-password">Password</label><input id="login-password" type="password" autoComplete={authMode==="signup"?"new-password":"current-password"} required minLength={authMode==="signup"?8:1} placeholder={authMode==="signup"?"At least 8 characters":"Enter your password"} value={password} onChange={e=>setPassword(e.target.value)}/>
+        <TurnstileCaptcha key={captchaResetKey} siteKey={turnstileSiteKey} onToken={setCaptchaToken}/>
         {error&&<div className="error-box" role="alert">{error}</div>}{resetNotice&&<div className="pos-success" role="status">{resetNotice}</div>}
         <button className="primary-btn" disabled={busy}>{busy?(authMode==="signup"?"Creating workspace…":"Signing in…"):(authMode==="signup"?"Create my business workspace":"Sign in securely")} <span>→</span></button>
         {authMode==="signin"&&<button type="button" className="login-reset-link" disabled={busy} onClick={sendPasswordReset}>Forgot password? Send a reset link</button>}
       </form>
-      <div className="mbc-auth-switch">{authMode==="signup"?"Already have an account?":"New to My Business Choice?"} <button type="button" disabled={busy} onClick={()=>{setAuthMode(authMode==="signup"?"signin":"signup");setError("");setResetNotice("");}}>{authMode==="signup"?"Sign in":"Create a business account"}</button></div>
+      <div className="mbc-auth-switch">{authMode==="signup"?"Already have an account?":"New to My Business Choice?"} <button type="button" disabled={busy} onClick={()=>{setAuthMode(authMode==="signup"?"signin":"signup");setError("");setResetNotice("");setCaptchaToken("");setCaptchaResetKey(value=>value+1);}}>{authMode==="signup"?"Sign in":"Create a business account"}</button></div>
       <div className="login-security"><span>⌑</span> Secure sign-in · Each business has a separate private workspace</div>
       <div className="login-help">Your business data is isolated from every other registered business. Existing Ihsan Sweets & Supplies records remain in their own workspace.</div>
     </div><div className="login-bottom">© {new Date().getFullYear()} My Business Choice · Business management, made clear</div></section></main>;
