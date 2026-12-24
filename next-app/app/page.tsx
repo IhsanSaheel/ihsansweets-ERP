@@ -348,7 +348,7 @@ export default function Home() {
     if(person.length<2){setError("Enter your full name.");return;}
     if(password.length<8){setError("Choose a password with at least 8 characters.");return;}
     setBusy(true);setError("");setResetNotice("");
-    const {data,error}=await supabase.auth.signUp({email:mail,password,options:{data:{full_name:person,business_name:company,username:person}}});
+    const {data,error}=await supabase.auth.signUp({email:mail,password,options:{emailRedirectTo:window.location.origin+"/",data:{full_name:person,business_name:company,username:person}}});
     if(error){setError(error.message);setBusy(false);return;}
     if(data.session){
       // The authenticated session listener provisions the tenant through the
@@ -360,7 +360,7 @@ export default function Home() {
     }
     setBusy(false);
   }
-  async function sendPasswordReset(){if(!email.trim()){setError("Enter your employee email address first.");return;}setBusy(true);setError("");setResetNotice("");const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:"https://ihsan-sweets-supplies.vercel.app/reset-password"});if(error)setError(error.message);else setResetNotice("If this email belongs to an active account, a password reset link has been sent. Open it on this device, then change your password in Settings.");setBusy(false);}
+  async function sendPasswordReset(){if(!email.trim()){setError("Enter your employee email address first.");return;}setBusy(true);setError("");setResetNotice("");const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+"/reset-password"});if(error)setError(error.message);else setResetNotice("If this email belongs to an active account, a password reset link has been sent. Open it on this device, then change your password in Settings.");setBusy(false);}
   useEffect(()=>{
     const handleOffline=()=>setOfflineMode(true);
     const handleOnline=()=>{if(session?.user.id) void loadBusiness(activeUserId); else setOfflineMode(false);};
