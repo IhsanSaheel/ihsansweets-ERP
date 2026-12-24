@@ -71,7 +71,7 @@ export default function PlatformAdminPage() {
             <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}><strong style={{fontSize:16}}>{row.business_name}</strong><span style={{fontSize:11,color:"#8a6b32",fontWeight:800}}>PENDING</span></div>
             <div style={{fontSize:13,color:"#526071",lineHeight:1.7}}>{row.contact_name} · {row.contact_email}{row.contact_phone?" · "+row.contact_phone:""}<br/>Submitted {new Date(row.created_at).toLocaleString()}</div>
             <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:4}}>
-              <button disabled={busy===row.id||!selectedPlan} onClick={()=>void review(row,"approve")} style={{...buttonPrimary,opacity:busy===row.id||!selectedPlan?.55:1}}>{busy===row.id?"Processing…":"Approve & activate"}</button>
+              <button disabled={busy===row.id||!selectedPlan} onClick={()=>void review(row,"approve")} style={{...buttonPrimary,opacity:(busy===row.id || !selectedPlan) ? 0.55 : 1}}>{busy===row.id?"Processing…":"Approve & activate"}</button>
               <button disabled={busy===row.id} onClick={()=>void review(row,"reject")} style={buttonSecondary}>Reject</button>
             </div>
           </article>)}
