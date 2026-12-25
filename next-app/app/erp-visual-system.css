@@ -656,3 +656,14 @@ body [role="button"]:not(.nav-item) {
   }
   .top-actions .top-date { font-size: 8px; }
 }
+
+
+/* Refined account/profile avatar: circular, image-ready and clearly interactive. */
+.top-actions .profile-trigger{position:relative;display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;padding:0;overflow:visible;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#e8edf4,#d7e0ec);color:#233a58;box-shadow:0 0 0 1px #d7dee8,0 3px 10px rgba(27,43,66,.12);cursor:pointer;transition:box-shadow .18s ease,transform .18s ease}
+.top-actions .profile-trigger:hover,.top-actions .profile-trigger[aria-expanded="true"]{transform:translateY(-1px);box-shadow:0 0 0 2px #c5a66b,0 5px 14px rgba(27,43,66,.16)}
+.profile-trigger-image{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.profile-trigger-initial{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font:800 14px Manrope,sans-serif;letter-spacing:-.3px;color:#29415f;background:linear-gradient(145deg,#f3f6fa,#dce5ef)}
+.profile-trigger-status{position:absolute;right:-1px;bottom:0;width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:#28a17d}
+.profile-menu-avatar{width:50px;height:50px;flex:0 0 50px;overflow:hidden;display:grid;place-items:center;border:1px solid #e0e6ee;border-radius:50%;background:linear-gradient(145deg,#f0f4f8,#dce5ef);color:#29415f;font:800 18px Manrope,sans-serif}
+.profile-menu-avatar img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.top-actions .profile-trigger{flex-basis:36px;width:36px;height:36px;min-width:36px}.profile-trigger-status{width:10px;height:10px}}
