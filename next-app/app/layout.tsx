@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./pos-premium.css";
 import "./stitch-design.css";
+import "./erp-accessibility.css";
 import { PWARegister } from "./pwa-register";
 
 export const metadata: Metadata = {
