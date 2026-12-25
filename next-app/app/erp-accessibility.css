@@ -582,3 +582,78 @@ body button[class*="danger"] {
     line-height: 1.2 !important;
   }
 }
+
+
+/* ============================================================
+   Full-page contrast audit follow-up.
+   Fixes a cascade gap: older controls often put inline color styles
+   on nested <b>, <strong>, <small>, <em> and other child elements.
+   A color on the button itself does not override those child styles.
+   ============================================================ */
+
+/* Neutral controls: force every nested label/icon to inherit the
+   readable foreground, not just span/svg/i. Primary and destructive
+   actions, navigation and the login reset link retain their own palette. */
+body button:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]):not(.nav-item):not(.login-reset-link) :where(*) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+body [role="button"]:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]):not(.nav-item) :where(*) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+body [role="tab"]:not([aria-selected="true"]) :where(*) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Selected neutral controls stay readable even when a nested element
+   carries an old inline white/gold color from the legacy theme. */
+body button.selected:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]),
+body button.active:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]),
+body button[aria-pressed="true"]:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]),
+body button[aria-selected="true"]:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]) {
+  color: #17324f !important;
+  -webkit-text-fill-color: #17324f !important;
+  background-color: #e8eef6 !important;
+  border-color: #9eb2ca !important;
+}
+body button.selected:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]) :where(*),
+body button.active:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]) :where(*),
+body button[aria-pressed="true"]:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]) :where(*),
+body button[aria-selected="true"]:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]) :where(*) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Heading normalization is applied to every page heading, including
+   headings not wrapped in one of the legacy page-header class names. */
+body .page-content :is(h1,h2,h3,h4) {
+  color: #172b45 !important;
+  font-family: Manrope, "DM Sans", sans-serif !important;
+  text-align: left !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.02em !important;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+body .page-content h1 { font-size: clamp(1.35rem, 2.1vw, 1.85rem) !important; font-weight: 800 !important; }
+body .page-content h2 { font-size: clamp(1.2rem, 1.8vw, 1.55rem) !important; font-weight: 800 !important; }
+body .page-content h3 { font-size: clamp(1rem, 1.35vw, 1.15rem) !important; font-weight: 750 !important; }
+body .page-content h4 { font-size: .96rem !important; font-weight: 700 !important; }
+
+/* Prevent content-width overflow on small phones without shrinking form
+   controls below a usable touch size. */
+@media (max-width: 760px) {
+  body, body #__next, body .app-shell, body .main-area, body .page-content {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  body .page-content :is(.panel,.data-panel,.product-editor,.hr-form,.data-toolbar,.panel-head) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  body .page-content :is(button,input,select,textarea) {
+    max-width: 100%;
+  }
+}
