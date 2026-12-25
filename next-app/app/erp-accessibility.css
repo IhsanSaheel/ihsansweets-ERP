@@ -292,3 +292,78 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible {
   background: var(--erp-brand) !important;
   border-color: var(--erp-brand) !important;
 }
+
+
+/* ERP-wide final pass: default (unselected) actions must never inherit white text. */
+.page-content button:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]) {
+  color: #26364b !important;
+  -webkit-text-fill-color: #26364b !important;
+}
+.page-content button:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]) *,
+.page-content button:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]) svg {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.page-content button:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]):not(.selected):not(.active):not([aria-pressed="true"]):not([aria-selected="true"]) {
+  background-color: #fff;
+  border-color: #d5deea;
+}
+.page-content button:not(:disabled):not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]):hover {
+  color: #173b63 !important;
+  -webkit-text-fill-color: #173b63 !important;
+}
+
+/* Headings: consistent hierarchy, wrapping and spacing across every ERP module. */
+.page-content :is(h1,h2,h3,h4) {
+  color: #172b45;
+  font-family: Manrope, "DM Sans", sans-serif;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.page-content h1 { font-size: clamp(1.35rem, 2.1vw, 1.85rem); font-weight: 800; margin-block: 0  .55rem; }
+.page-content h2 { font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 800; }
+.page-content h3 { font-size: clamp(1rem, 1.35vw, 1.15rem); font-weight: 750; }
+.page-content h4 { font-size: .96rem; font-weight: 700; }
+.page-content :is(.welcome-row,.pos-heading,.data-toolbar,.panel-head) { min-width: 0; }
+.page-content :is(.welcome-row h1,.pos-heading h2,.data-toolbar h3,.panel-head h3) { max-width: 100%; }
+
+/* Mobile layout: prevent fixed-width panels and long labels from forcing page overflow. */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .app-shell, .main-area, .page-content { min-width: 0; max-width: 100%; }
+  .page-content { padding: 18px 12px 26px; }
+  .page-content :is(.welcome-row,.pos-heading,.panel-head) {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .page-content :is(.welcome-row h1,.pos-heading h2) {
+    font-size: clamp(1.25rem, 5.4vw, 1.55rem);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+  }
+  .page-content :is(.panel,.data-panel,.pos-catalog,.pos-bill,.product-editor) {
+    min-width: 0;
+    max-width: 100%;
+    padding: 13px;
+    border-radius: 12px;
+  }
+  .page-content :is(.metrics-grid,.dashboard-grid,.pos-layout) {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .page-content :is(.table-wrap,.table-responsive,.overflow-x-auto) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .page-content :is(input,select,textarea) { max-width: 100%; min-width: 0; font-size: 16px; }
+  .page-content button { max-width: 100%; overflow-wrap: anywhere; }
+  .page-content :is(.pos-tabs,.tabs,.tab-list) { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 390px) {
+  .page-content { padding-inline: 10px; }
+  .page-content :is(.panel,.data-panel,.pos-catalog,.pos-bill,.product-editor) { padding: 11px; }
+}
