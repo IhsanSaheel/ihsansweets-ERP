@@ -1,0 +1,292 @@
+/*
+ * Etihad ERP professional visual system
+ * Presentation-only layer. Does not change workflows, data, permissions or calculations.
+ */
+:root {
+  --visual-ink: #172b45;
+  --visual-body: #34465d;
+  --visual-muted: #617187;
+  --visual-border: #d9e2ec;
+  --visual-border-strong: #b9c8d8;
+  --visual-canvas: #f4f7fb;
+  --visual-surface: #ffffff;
+  --visual-soft: #edf3f9;
+  --visual-soft-strong: #e2ebf5;
+  --visual-primary: #173b63;
+  --visual-primary-hover: #102d4c;
+  --visual-primary-pressed: #0b233d;
+  --visual-primary-text: #ffffff;
+  --visual-gold: #d6b46d;
+  --visual-gold-soft: #f7f0e2;
+  --visual-gold-ink: #62491f;
+  --visual-success: #176b50;
+  --visual-success-bg: #e8f5ef;
+  --visual-warning: #85520d;
+  --visual-warning-bg: #fff4df;
+  --visual-danger: #a32936;
+  --visual-danger-bg: #fff0f1;
+  --visual-focus: #2563eb;
+}
+
+body {
+  color: var(--visual-body);
+  background: var(--visual-canvas);
+  font-family: "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page-content {
+  color: var(--visual-body);
+  background: transparent;
+}
+
+.page-content :is(p, li, label, dt, dd, figcaption, .muted, .description, .helper-text) {
+  color: var(--visual-body);
+}
+.page-content :is(small, .subtle, .secondary-text, .field-hint, .help-text) {
+  color: var(--visual-muted);
+}
+.page-content :is(h1,h2,h3,h4,h5,h6) {
+  color: var(--visual-ink) !important;
+  font-family: Manrope, "DM Sans", sans-serif !important;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.page-content h1 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 800; }
+.page-content h2 { font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 800; }
+.page-content h3 { font-size: clamp(1rem, 1.4vw, 1.18rem); font-weight: 750; }
+.page-content h4, .page-content h5, .page-content h6 { font-weight: 700; }
+
+.page-content :is(.panel,.data-panel,.metric-card,.pos-catalog,.pos-bill,.product-editor,.hr-form,.module-placeholder,.loading-panel) {
+  background-color: var(--visual-surface);
+  border: 1px solid #e1e8f0;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(23, 43, 69, .045);
+}
+.page-content :is(.panel-head,.data-toolbar,.pos-catalog-head,.bill-title) {
+  color: var(--visual-ink);
+  min-width: 0;
+}
+.page-content :is(.panel-head,.data-toolbar,.pos-catalog-head,.bill-title) :is(h2,h3,h4) {
+  color: var(--visual-ink) !important;
+}
+
+/* All interactive controls have explicit readable foreground/background pairs. */
+.page-content button,
+body [role="button"]:not(.nav-item) {
+  -webkit-text-fill-color: currentColor;
+  text-rendering: optimizeLegibility;
+}
+.page-content button:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]) {
+  color: #26384f !important;
+  background-color: #fff;
+  border: 1px solid var(--visual-border);
+}
+.page-content button:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]) :is(span,small,strong,svg,i) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.page-content button:not(:disabled):not(.primary-btn):not(.checkout-btn):not(.submit-btn):not(.danger-action):not([class*="primary"]):not([class*="danger"]):hover {
+  color: var(--visual-primary) !important;
+  background-color: #edf4fb;
+  border-color: #a9bfd5;
+}
+.page-content button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+.page-content button:disabled:not(.primary-btn):not(.checkout-btn):not(.submit-btn):not([class*="primary"]) {
+  color: #66758a !important;
+  background: #edf1f5 !important;
+  border-color: #d8e0e8 !important;
+}
+.page-content :is(.primary-btn,.checkout-btn,.submit-btn,button[class*="primary"]) {
+  color: var(--visual-primary-text) !important;
+  -webkit-text-fill-color: var(--visual-primary-text) !important;
+  background: var(--visual-primary) !important;
+  border: 1px solid var(--visual-primary) !important;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(23,59,99,.14);
+}
+.page-content :is(.primary-btn,.checkout-btn,.submit-btn,button[class*="primary"]) :is(span,small,strong,svg,i) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+.page-content :is(.primary-btn,.checkout-btn,.submit-btn,button[class*="primary"]):hover:not(:disabled) {
+  background: var(--visual-primary-hover) !important;
+  border-color: var(--visual-primary-hover) !important;
+}
+.page-content :is(.primary-btn,.checkout-btn,.submit-btn,button[class*="primary"]):disabled {
+  background: #64748b !important;
+  border-color: #64748b !important;
+  color: #fff !important;
+}
+.page-content :is(.danger-action,button[class*="danger"]) {
+  color: var(--visual-danger) !important;
+  -webkit-text-fill-color: var(--visual-danger) !important;
+  background: #fff !important;
+  border-color: #efc6ca !important;
+}
+.page-content :is(.danger-action,button[class*="danger"]):hover:not(:disabled) {
+  background: var(--visual-danger-bg) !important;
+  border-color: #df9da4 !important;
+}
+
+/* Tabs, segmented controls and section navigation: distinct selected and idle states. */
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid #e0e7ef;
+  border-radius: 12px;
+  background: #edf2f7;
+}
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button,
+.page-content [role="tab"] {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid transparent !important;
+  border-radius: 9px;
+  color: #42546b !important;
+  -webkit-text-fill-color: #42546b !important;
+  background: transparent !important;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button :is(span,small,strong,svg),
+.page-content [role="tab] :is(span,small,strong,svg) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button:hover:not(:disabled),
+.page-content [role="tab"]:hover:not(:disabled) {
+  color: var(--visual-primary) !important;
+  -webkit-text-fill-color: var(--visual-primary) !important;
+  background: #e2ebf5 !important;
+  border-color: #c7d6e5 !important;
+}
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button.selected,
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button.active,
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button[aria-selected="true"],
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button[aria-pressed="true"],
+.page-content [role="tab"][aria-selected="true"],
+.page-content button.selected,
+.page-content button.active {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: var(--visual-primary) !important;
+  border-color: var(--visual-primary) !important;
+  box-shadow: 0 2px 7px rgba(23,59,99,.16);
+}
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button.selected :is(span,small,strong,svg),
+.page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button.active :is(span,small,strong,svg),
+.page-content [role="tab"][aria-selected="true"] :is(span,small,strong,svg) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* Form fields and dropdowns: consistent white surfaces and clear focus rings. */
+.page-content :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  min-height: 42px;
+  color: #172b45 !important;
+  -webkit-text-fill-color: #172b45 !important;
+  background: #fff !important;
+  border: 1px solid #cbd6e2 !important;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 2px rgba(23,43,69,.025);
+}
+.page-content :is(input,textarea)::placeholder {
+  color: #6b7b90 !important;
+  -webkit-text-fill-color: #6b7b90 !important;
+  opacity: 1;
+}
+.page-content select option {
+  color: #172b45 !important;
+  background: #fff !important;
+}
+.page-content :is(input,select,textarea):focus-visible {
+  outline: 3px solid rgba(37,99,235,.2) !important;
+  outline-offset: 1px !important;
+  border-color: #5b86b3 !important;
+}
+.page-content input[type="checkbox"], .page-content input[type="radio"] {
+  accent-color: var(--visual-primary);
+}
+
+/* Tables and status labels remain readable at a glance. */
+.page-content table { color: var(--visual-body); }
+.page-content table thead th {
+  color: #344b65 !important;
+  background: #edf2f7 !important;
+  font-weight: 750;
+}
+.page-content table tbody td { color: #34465d; }
+.page-content table tbody tr:hover td { background: #f7f9fc; }
+.page-content :is(.status,.badge,.pill,.panel-badge,.record-count) {
+  font-weight: 700;
+}
+.page-content .status.paid { color: #176b50 !important; background: #e8f5ef !important; }
+.page-content .status.pending { color: #85520d !important; background: #fff4df !important; }
+.page-content :is(.status.cancelled,.status.failed,.status.overdue) { color: #a32936 !important; background: #fff0f1 !important; }
+
+/* Keep the intentional dark sidebar and login artwork untouched. */
+.sidebar, .sidebar :is(button,a,.nav-item,.workspace-switch,.user-card) {
+  color: inherit;
+}
+.sidebar .nav-item { color: #c1ccda !important; }
+.sidebar .nav-item.active { color: #f5dfb5 !important; }
+.sidebar .nav-item .nav-icon { color: #aebbd0 !important; }
+.sidebar .nav-item.active .nav-icon { color: #f0d28e !important; }
+
+/* Desktop rhythm and mobile-safe layout. */
+@media (min-width: 761px) {
+  .page-content { padding: 30px clamp(22px, 2.5vw, 38px) 38px; }
+  .page-content :is(.panel,.data-panel,.metric-card,.pos-catalog,.pos-bill) { border-radius: 15px; }
+}
+@media (max-width: 760px) {
+  .page-content { padding: 18px 12px 28px !important; }
+  .page-content :is(.welcome-row,.pos-heading,.data-toolbar,.panel-head,.reports-page-header) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: flex-start !important;
+    gap: 10px;
+  }
+  .page-content :is(.welcome-row h1,.pos-heading h2,.reports-page-header h1) {
+    font-size: clamp(1.3rem, 5.4vw, 1.65rem) !important;
+    line-height: 1.2 !important;
+  }
+  .page-content :is(.panel,.data-panel,.metric-card,.pos-catalog,.pos-bill,.product-editor,.hr-form) {
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 13px;
+  }
+  .page-content :is(.table-wrap,.table-responsive,.overflow-x-auto) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    max-width: 100%;
+  }
+  .page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button,
+  .page-content [role="tab"] {
+    flex: 0 0 auto;
+    min-height: 42px;
+  }
+  .page-content :is(input,select,textarea) { max-width: 100%; min-width: 0; font-size: 16px; }
+  .page-content button { min-height: 40px; max-width: 100%; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-content *, .sidebar * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
