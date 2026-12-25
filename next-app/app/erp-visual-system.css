@@ -515,3 +515,144 @@ body [role="button"]:not(.nav-item) {
   .top-actions > label { flex-basis: 100%; }
   .page-content { padding-inline: 12px !important; }
 }
+
+
+/* Compact, intentional application chrome: branch control and navigation icon tiles. */
+.topbar {
+  min-width: 0;
+  gap: 16px;
+}
+.top-left { min-width: 0; }
+.top-actions {
+  min-width: 0;
+  gap: 10px !important;
+}
+.branch-selector {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 9px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: min(360px, 42vw) !important;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 5px 9px 5px 11px !important;
+  border: 1px solid #dce4ed !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #53647a !important;
+  box-shadow: 0 1px 2px rgba(23,43,69,.035);
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+}
+.branch-selector > span {
+  flex: 0 0 auto;
+  color: #65758a;
+  font-size: 11px;
+  font-weight: 700;
+}
+.branch-selector .branch-selector-select {
+  display: block;
+  flex: 0 1 170px !important;
+  width: auto !important;
+  min-width: 90px !important;
+  max-width: 190px !important;
+  min-height: 28px !important;
+  padding: 3px 22px 3px 7px !important;
+  border: 0 !important;
+  border-left: 1px solid #e8edf3 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background-color: transparent !important;
+  color: #203650 !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  box-shadow: none !important;
+}
+.branch-selector .branch-selector-select:focus-visible {
+  outline: 2px solid rgba(37,99,235,.28) !important;
+  outline-offset: 2px !important;
+  border-radius: 5px !important;
+}
+.sidebar .nav-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(193,204,218,.13);
+  border-radius: 8px;
+  background: rgba(193,204,218,.075);
+  color: #d0d9e5 !important;
+  font-size: 14px;
+  line-height: 1;
+}
+.sidebar .nav-item.active .nav-icon {
+  border-color: rgba(240,210,142,.34);
+  background: rgba(214,180,109,.18);
+  color: #f4d99e !important;
+}
+.sidebar .nav-item:hover .nav-icon {
+  border-color: rgba(214,180,109,.25);
+  background: rgba(214,180,109,.12);
+  color: #fff !important;
+}
+.sidebar .nav-item {
+  min-height: 42px;
+  gap: 11px;
+  border-radius: 9px;
+}
+@media (min-width: 761px) {
+  .topbar { flex-wrap: nowrap; }
+  .top-actions { flex-wrap: nowrap; }
+  .branch-selector { max-width: 340px !important; }
+}
+@media (max-width: 760px) {
+  .topbar {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 9px 12px !important;
+    gap: 8px !important;
+  }
+  .top-left { flex: 1 1 100%; }
+  .top-actions {
+    display: flex !important;
+    width: 100%;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    flex-wrap: wrap !important;
+  }
+  .branch-selector {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: min(100%, 310px) !important;
+    min-height: 36px;
+    gap: 7px !important;
+    padding: 4px 8px !important;
+  }
+  .branch-selector > span { font-size: 10px; }
+  .branch-selector .branch-selector-select {
+    flex: 0 1 145px !important;
+    min-width: 75px !important;
+    max-width: 155px !important;
+    font-size: 11px !important;
+  }
+  .top-actions .live-pill { min-height: 30px; padding: 6px 9px; }
+  .top-actions .top-date { flex: 1 1 auto; min-width: 0; font-size: 9px; }
+  .top-actions > div:has(> .top-avatar) { flex: 0 0 auto; }
+}
+@media (max-width: 390px) {
+  .top-actions { column-gap: 6px !important; }
+  .branch-selector { max-width: 100% !important; }
+  .branch-selector .branch-selector-select {
+    flex-basis: 118px !important;
+    max-width: 125px !important;
+  }
+  .top-actions .top-date { font-size: 8px; }
+}
