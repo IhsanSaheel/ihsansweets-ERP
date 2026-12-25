@@ -3,6 +3,7 @@ import "./globals.css";
 import "./pos-premium.css";
 import "./stitch-design.css";
 import "./erp-accessibility.css";
+import "./erp-visual-system.css";
 import { PWARegister } from "./pwa-register";
 
 export const metadata: Metadata = {
