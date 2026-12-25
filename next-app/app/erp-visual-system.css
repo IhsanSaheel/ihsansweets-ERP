@@ -161,7 +161,7 @@ body [role="button"]:not(.nav-item) {
   white-space: nowrap;
 }
 .page-content :is(.pos-tabs,.tabs,.tab-list,.reports-analytics-tabs,.product-stock-nav,[role="tablist"]) > button :is(span,small,strong,svg),
-.page-content [role="tab] :is(span,small,strong,svg) {
+.page-content [role="tab"] :is(span,small,strong,svg) {
   color: inherit !important;
   -webkit-text-fill-color: currentColor !important;
 }
