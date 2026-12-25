@@ -279,3 +279,16 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible {
     transition: none !important;
   }
 }
+
+/* Primary action foreground wins over generic selected-state styling. */
+.page-content button.primary-btn.selected,
+.page-content button.primary-btn.active,
+.page-content button.primary-btn[aria-pressed="true"],
+.page-content button.checkout-btn.selected,
+.page-content button.checkout-btn.active,
+.page-content button.checkout-btn[aria-pressed="true"] {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: var(--erp-brand) !important;
+  border-color: var(--erp-brand) !important;
+}
