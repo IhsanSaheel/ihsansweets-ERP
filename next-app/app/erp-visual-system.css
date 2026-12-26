@@ -838,3 +838,19 @@ body [role="button"]:not(.nav-item) {
     touch-action: pan-y;
   }
 }
+
+
+/* Final workspace canvas normalization.
+   Legacy global theme declarations used !important backgrounds on the app shell.
+   Keep the executive ivory canvas consistent while retaining the charcoal sidebar and white topbar. */
+html,
+body,
+.app-shell,
+.main-area {
+  background: #f4f3ef !important;
+  color: #25241f !important;
+}
+.page-content {
+  background: transparent !important;
+  color: #25241f !important;
+}
