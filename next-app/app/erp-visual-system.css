@@ -815,3 +815,26 @@ body [role="button"]:not(.nav-item) {
   .top-actions .live-pill{font-size:8px!important;padding-inline:8px!important}
   .dashboard-welcome-row{padding:18px 14px!important}
 }
+
+
+/* POS current bill: keep the item list independently scrollable on touch and desktop. */
+.page-content .pos-workspace .pos-one-screen-bill .bill-items {
+  min-height: 0 !important;
+  max-height: min(520px, 58vh) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-gutter: stable;
+}
+@media (max-width: 760px) {
+  .page-content .pos-workspace .pos-one-screen-layout .pos-one-screen-bill .bill-items {
+    max-height: min(440px, 55vh) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+}
